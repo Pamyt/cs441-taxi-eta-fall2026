@@ -1,13 +1,15 @@
-% CS441 final project report, draft of November 21, 2026 (revision of the draft of November 16, 2026).
+% CS441 final project report, version of December 8, 2026 (revision of the drafts of November 16 and 21, 2026).
 % The tables (generated/tab_*.tex), Figure 1 (fig_validation.pdf) and every number in the text (\fact{key},
 % defined in generated/facts.tex) are written by build_report_draft.py from the stored results of the taxi project,
-% of the frozen final evaluation (../plan) and of its independent check (../independent_check).
+% of the frozen final evaluation (../plan), of its independent check (../independent_check) and of the command-line
+% demo (../../demo_2026-12-08).
 % Rebuild:  python3 -I -B build_report_draft.py
 %           latexmk -pdf report.tex
 %           python3 -I -B build_report_draft.py --check
-% This revision adds the June 2025 test (box E5) and answers the staff feedback on the proposal
-% (../../Proposal_Feedback_2026-11-21.txt) in Sections 2.1 and 4 (E6). Comments "OPEN (Rn)" mark places that still
-% depend on the student (see open_items.txt).
+% The November 21 revision added the June 2025 test (box E5) and answered the staff feedback on the proposal
+% (../../Proposal_Feedback_2026-11-21.txt) in Sections 2.1 and 4 (E6). This revision describes the command-line demo
+% (Section 5), adds the code and data links and the direct link of citation [2], and removes the draft markers.
+% The video link (Section 6) was added on December 8, 2026: a UIUC Box shared link that plays without signing in.
 \documentclass[10pt,letterpaper]{article}
 \usepackage[margin=0.75in,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
 \usepackage[T1]{fontenc}
@@ -18,7 +20,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Jinwu Hu},pdftitle={CS441 Final Project Report (draft)}}
+\hypersetup{pdfauthor={Jinwu Hu},pdftitle={CS441 Final Project Report}}
 \setlist{nosep,leftmargin=1.5em}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -40,9 +42,9 @@
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small CS441 | Final Project Report (draft)}
+\fancyhead[L]{\small CS441 | Final Project Report}
 \fancyhead[R]{\small Jinwu Hu (jinwuhu2)}
-\fancyfoot[L]{\small Draft, November 21, 2026}\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small December 2026}\fancyfoot[R]{\small\thepage}
 \makeatletter
 \newcommand{\fact}[1]{\@ifundefined{fact@#1}{\textbf{??#1??}\PackageWarning{report}{Undefined fact #1}}{\csname fact@#1\endcsname}}
 \makeatother
@@ -61,13 +63,9 @@
 
 {\fontsize{14.4}{17.3}\selectfont\bfseries Pre-Trip Taxi Travel Time Estimation in Manhattan\par}
 \vspace{3pt}
-Jinwu Hu (jinwuhu2) \textbar{} CS441 final project \textbar{} Draft
+Jinwu Hu (jinwuhu2) \textbar{} CS441 final project \textbar{} Fall 2026
 
 \textbf{Group members.} Jinwu Hu, NetID jinwuhu2 (individual project).
-
-{\small\textbf{Status of this draft.} Sections~\ref{sec:approach}--\ref{sec:exp} report the development results
-(January--May 2025) and the single held-out test on June 2025, run once on \fact{final-run-date} under an evaluation plan that was frozen before any June
-record was read (box E5 in Section~\ref{sec:exp-list}). The video, code and data links are still to be added.}
 
 % ======================================================================================================
 \section{Problem Description}
@@ -497,59 +495,70 @@ before the freeze (E6), without changing the model selected in development.
 
 % ======================================================================================================
 \section{Application}
+\label{sec:app}
 
 \subsection{Application}
-% OPEN (R6): the staff feedback did not ask for a working demonstration; no interface has been built yet.
-The application would be a pre-trip travel-time estimator, run as a command-line tool or a notebook cell. The user
-selects the pickup and destination zones by name from the TLC zone lookup table and enters the departure date and
-time. The tool derives the hour, weekday and month, applies the trained M3 model and returns
-the estimated duration in minutes. It also reports how many training trips exist for the route and flags routes with
-fewer than \fact{thr-route} training trips, where errors are much larger (Table~\ref{tab:support}). Every stored
-boosting fit, on up to \fact{j-train-n} training trips, took between \fact{fit-min} and \fact{fit-max} seconds on the
-development computer (\fact{threads}~CPU threads), so the model can be retrained whenever TLC publishes a new month
-of records.
+The application is a pre-trip travel-time estimator for Manhattan taxi trips: the command-line tool
+\code{taxi\_eta.py} in the code repository (Section~\ref{sec:code}). The user names the pickup and destination zones
+as they appear in the TLC zone lookup table and gives the departure date and time. The tool derives the hour, weekday
+and month, fits M3 with the settings frozen for the June test on the same \fact{j-train-n} January--May training trips,
+and prints the estimated duration in minutes, the number of training trips on the zone pair, and a low-support warning
+when the pair has fewer than \fact{thr-route} training trips, where errors are much larger (Table~\ref{tab:support}).
+The fit took \fact{demo-fit-s} seconds on the development computer, and every stored boosting fit took between
+\fact{fit-min} and \fact{fit-max} seconds (\fact{threads}~CPU threads), so the model can be retrained whenever TLC
+publishes a new month of records.
+
+Two June test trips show the output, one on a busy zone pair at the evening rush hour and one on a rarely seen pair.
+Each was chosen by a fixed rule as a typical case of its group: the trip whose M3 error is closest to the group's
+median error. A trip from \fact{demo-a-from} to \fact{demo-a-to} on \fact{demo-a-when}, a zone pair with
+\fact{demo-a-support} training trips, is estimated at \fact{demo-a-m3} minutes; it took \fact{demo-a-actual} minutes,
+and B4 gives \fact{demo-a-b4} minutes. A trip from \fact{demo-b-from} to \fact{demo-b-to} on \fact{demo-b-when}, a
+zone pair with only \fact{demo-b-support} training trip, is estimated at \fact{demo-b-m3} minutes with the low-support
+warning; it took \fact{demo-b-actual} minutes, while B4 falls back to the global median, \fact{demo-b-b4} minutes.
 
 \subsection{Development effort and innovation}
-The interface is deliberately minimal. The development effort went into the pipeline behind it: a streaming sampler
-for the published monthly files, hierarchical back-off baselines, a rolling-origin backtest with a label cutoff,
-written plans and input hashes, independent verification checks, and a build script that produces the tables, the
-figure and the tests of this report directly from the stored results.
+The interface is deliberately minimal: one script that runs on a laptop from a copy of the repository, with no service
+to deploy. The development effort went into the pipeline behind it: a streaming sampler for the published monthly
+files, hierarchical back-off baselines, a rolling-origin backtest with a label cutoff, written plans and input hashes,
+independent verification checks, and a build script that produces the tables, the figure and the tests of this report
+directly from the stored results. A verification option ties the tool to the reported test: it refits M3 and
+recomputes all \fact{june-n} June test predictions, which equal the stored predictions of the final run of
+\fact{final-run-date} exactly.
 
 % ======================================================================================================
 \section{Application Video}
-\begin{placeholder}{Video link - to be added}
-Link to the publicly viewable video: \emph{to be added}.
-\end{placeholder}
+Link to the publicly viewable video (UIUC Box, no sign-in required):\newline
+\url{https://uofi.box.com/s/g7m4kjjnxkt0zmhf90yrctn6omvhdu48}
 
 % ======================================================================================================
 \section{Acknowledgments / Attribution}
 
 \subsection{Link to your code (required)}
-\begin{placeholder}{Code repository link - to be added}
-Repository URL: \emph{to be added}. Planned contents: \code{run\_development.py} (download, filtering, sampling and
-development models), \code{run\_contrasts.py} (time-aware baselines, feature controls and training sizes),
-\code{run\_rolling\_backtest.py} and \code{verify\_rolling\_backtest.py} (rolling-origin validation and its
-independent check), \code{run\_final\_evaluation.py} with the frozen evaluation plan and \code{independent\_check.py}
-(the June test and its check), and \code{build\_report\_draft.py} (tables, figure and statistical tests of this
-report).
-\end{placeholder}
+\label{sec:code}
+\url{https://github.com/Pamyt/cs441-taxi-eta-fall2026} (public). The repository contains \code{run\_development.py}
+(download, filtering, sampling and development models), \code{run\_contrasts.py} (time-aware baselines, feature
+controls and training sizes), \code{run\_rolling\_backtest.py} and \code{verify\_rolling\_backtest.py} (rolling-origin
+validation and its independent check), \code{run\_final\_evaluation.py} with the frozen evaluation plan and
+\code{independent\_check.py} (the June test and its check), \code{build\_report\_draft.py} (tables, figure and
+statistical tests of this report) and the demo \code{taxi\_eta.py} (Section~\ref{sec:app}). Its README lists the
+software versions and the commands for the demo, the final evaluation and this report.
 
 \subsection{Link to your data}
 Raw data: TLC Trip Record Data~[1], \url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}
-(yellow-taxi files for January--June 2025 and the taxi-zone lookup table).
-\begin{placeholder}{Derived data link - to be added}
-URL: \emph{to be added}. Planned contents: the five monthly development samples, the June 2025 test sample, the
-per-trip validation and test predictions, and the experiment plans, results and verification files, with their
-SHA-256 hashes.
-\end{placeholder}
+(yellow-taxi files for January--June 2025 and the taxi-zone lookup table); the raw files are not redistributed.
+Derived data, in the code repository (\url{https://github.com/Pamyt/cs441-taxi-eta-fall2026}): the five monthly
+development samples (\code{taxi/development/}), the June 2025 test sample and the per-trip test predictions
+(\code{plan/final\_run/} in the folder of the final evaluation), the per-trip validation predictions, and the
+experiment plans, results and verification files, with their SHA-256 hashes.
 
 \subsection{External citations or resources}
 \begin{enumerate}[label={[\arabic*]},leftmargin=2.2em]
 \item NYC Taxi and Limousine Commission. TLC Trip Record Data: yellow taxi trip records, January--June 2025, and the
 taxi zone lookup table. \url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}. January--May files
 downloaded on \fact{download-date}, the June file on \fact{june-download-date}.
-\item NYC Taxi and Limousine Commission. Data Dictionary -- Yellow Taxi Trip Records. Linked from the TLC Trip Record
-Data page~[1].
+\item NYC Taxi and Limousine Commission. Data Dictionary -- Yellow Taxi Trip Records. Linked as ``Yellow Trips Data
+Dictionary'' from the TLC Trip Record Data page~[1].\newline
+{\small\url{https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf}}
 \item scikit-learn developers. sklearn.ensemble.HistGradientBoostingRegressor, scikit-learn documentation; version
 \fact{sklearn} was used.\newline
 {\small\url{https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html}}

@@ -1,4 +1,4 @@
-Sources of the numbers in report.pdf (CS441 final project report, draft of November 21, 2026)
+Sources of the numbers in report.pdf (CS441 final project report, version of December 8, 2026)
 
 All paths are relative to the CS441 course folder. Every table, the figure and every number in the text
 are written by build_report_draft.py from the files below. No number in report.tex is typed by hand except
@@ -78,6 +78,10 @@ to refresh this file.
       37ba0e2847aa99be1eeed7907527a817f9b3a0d276acdbbbf5f09549ed4dba17  (no earlier hash recorded)
    Final_Project/final_2026-11-21/independent_check/independent_check_output.json
       8f624b386d4fb7cf1233b657ced8c5e470228fac37b5edb135432dc0f028c335  (no earlier hash recorded)
+   Final_Project/demo_2026-12-08/Verification.json
+      00c582e5b2198ffdd48b30d1fe580fd3397a2e2f08317019eeb90b591c048b78  (no earlier hash recorded; content checked against the final run)
+   Final_Project/demo_2026-12-08/Demo_Examples.json
+      61577844cd3b69daa99fc02fbd68892980777c47a11146261086251b625402ef  (no earlier hash recorded; content checked against the final run)
 
 2. Tables and figure
    Table 1 (generated/tab_data.tex): monthly raw, eligible and sample counts
@@ -317,6 +321,21 @@ to refresh this file.
    j-gap-q                  0.976                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].mean_difference_minutes (sign reversed: M3's advantage)
    j-gap-f                  0.543                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/1].mean_difference_minutes (sign reversed: M3's advantage)
    j-lc-spread              0.059                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve, largest primary_model_mae_max - primary_model_mae_min (the 1/4 subsets)
+   demo-fit-s               1.4                          Final_Project/demo_2026-12-08/Verification.json: fit_seconds (one refit on the development computer, 2026-12-08)
+   demo-a-when              Tuesday, June 10, 2025, at 17:15 Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.pickup_time (2025-06-10 17:15:43) and weekday
+   demo-a-from              Upper West Side North        Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.pickup_zone
+   demo-a-to                Upper East Side North        Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.dropoff_zone
+   demo-a-support           238                          Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.route_training_trips
+   demo-a-actual            12.6                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.actual_minutes
+   demo-a-m3                10.0                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.m3_minutes
+   demo-a-b4                10.6                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.b4_minutes
+   demo-b-when              Wednesday, June 18, 2025, at 17:49 Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.pickup_time (2025-06-18 17:49:43) and weekday
+   demo-b-from              Sutton Place/Turtle Bay North Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.pickup_zone
+   demo-b-to                Central Harlem               Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.dropoff_zone
+   demo-b-support           1                            Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.route_training_trips
+   demo-b-actual            27.4                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.actual_minutes
+   demo-b-m3                24.0                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.m3_minutes
+   demo-b-b4                11.3                         Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.b4_minutes
 
    Further numbers kept in generated/facts.tex (shown only in the tables, or available for revision)
    mae-b1                   6.477                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.mae_minutes

@@ -1,4 +1,4 @@
-"""Tables, figure, numbers and statistical comparisons of the CS441 final project report (draft of November 21, 2026).
+"""Tables, figure, numbers and statistical comparisons of the CS441 final project report (version of December 8, 2026).
 
 Every number is read from stored results.
 Development (the taxi project, ../../taxi):
@@ -15,6 +15,9 @@ Final test on June 2025 (the frozen evaluation of November 21, 2026, ../plan):
                                    Summary.md, Run_Record.json, Test_Sample_2025_06.parquet
   dry_run_2026-11-21_v3/           DRY_RUN_Completed.json, DRY_RUN_Results.json (May standing in for June)
   ../independent_check/independent_check_output.json  (independent recomputation of the final run)
+Command-line demo of Section 5 (../../demo_2026-12-08; no earlier hash recorded, so the content is checked against
+final_run/Results.json and final_run/Test_Predictions.parquet):
+  Verification.json (refit of M3, compared with final_run/Test_Predictions.parquet), Demo_Examples.json
 and from the submitted proposal (targets and planned test size). Before use, each input is compared with the
 SHA-256 value recorded by the run that wrote it (taxi/Package_Manifest.json, the rolling Verification.json,
 FROZEN.json, final_run/Completed.json and DRY_RUN_Completed.json). No model is fitted. The June 2025 trip file and
@@ -64,6 +67,7 @@ PLAN = HERE.parent / "plan"                                # final_2026-11-21/pl
 RUN = PLAN / "final_run"
 DRY = PLAN / "dry_run_2026-11-21_v3"                       # the binding dry run named in FROZEN.json
 ICHECK = HERE.parent / "independent_check" / "independent_check_output.json"
+DEMO = FINAL / "demo_2026-12-08"                          # the command-line demo of Section 5
 LOCAL = ZoneInfo("America/Chicago")                        # dates in the text are local (CST) dates
 OUT = HERE / "generated"
 FIGURE = HERE / "fig_validation.pdf"
@@ -656,6 +660,9 @@ def build():
     june(final, peak=peak, draws_n=draws_n, seed=seed, target=target, june_n=june_n, thr=thr,
          con_sum=con_sum, con_plan=con_plan, reductions=reductions, roll_res=roll_res)
 
+    # ---------------------------------------------------------------- Section 5: the command-line demo
+    demo_hashes = demo(final, june_n=june_n, thr=thr)
+
     # ---------------------------------------------------------------- figure
     make_figure(roll_res["folds"], hm, lc)
 
@@ -666,7 +673,7 @@ def build():
     lines += [r"\makeatother"]
     write("facts.tex", lines)
     (OUT / "facts.json").write_text(json.dumps(FACTS, indent=1) + "\n")
-    write_sources(hashes + final_hashes)
+    write_sources(hashes + final_hashes + demo_hashes)
     print(f"wrote {len(FACTS)} numbers, {len(list(OUT.glob('tab_*.tex')))} tables, {FIGURE.name}; pairs significant (bootstrap, Holm): "
           f"{int(pw['significant_bootstrap_holm'].sum())} of {len(pw)}")
 
@@ -1018,6 +1025,52 @@ def june(F, *, peak, draws_n, seed, target, june_n, thr, con_sum, con_plan, redu
     write("tab_feedback.tex", rows)
 
 
+def demo(F, *, june_n, thr):
+    """Section 5: the demo's own verification and its two example trips. The refit must match the training set and the
+    stored June predictions of the final run, and each example must be a row of final_run/Test_Predictions.parquet
+    (whose SHA-256 was checked against final_run/Completed.json). Nothing is fitted here."""
+    rows = [(rel(DEMO / name), sha(DEMO / name), "no earlier hash recorded; content checked against the final run")
+            for name in ("Verification.json", "Demo_Examples.json")]
+    ver = json.loads((DEMO / "Verification.json").read_text())
+    exs = json.loads((DEMO / "Demo_Examples.json").read_text())["examples"]
+    R, tp = F["results"], F["tp"]
+    VER, EXS = f"{rel(DEMO)}/Verification.json", f"{rel(DEMO)}/Demo_Examples.json"
+    # the demo refits M3 on the training set of the final run and reproduces every stored June prediction
+    assert ver["training_rows"] == ver["expected_training_rows_frozen_plan"] == R["training_sets"]["primary_expanding_window"]["rows"]
+    assert f"{ver['june_trips_compared']:,}" == june_n == f"{len(tp):,}"
+    assert ver["identical_predictions"] is True and ver["max_abs_difference_minutes"] == 0.0
+    assert ver["route_support_equals_stored_training_route_count"] is True
+    assert ver["stored_file"] == f"{RUN.relative_to(FINAL).as_posix()}/Test_Predictions.parquet"
+    fact("demo-fit-s", f"{ver['fit_seconds']:.1f}", f"{VER}: fit_seconds (one refit on the development computer, {ver['checked'][:10]})")
+    days = dict(zip(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]))
+    for key, short in (("A_busy_route_weekday_17h", "a"), ("B_low_support_route_1_to_4_trips", "b")):
+        e, src = exs[key], f"{EXS}: examples.{key}"
+        when = pd.Timestamp(e["pickup_time"])
+        (frm, pu), (to, do) = (re.fullmatch(r"(.+) \((\d+)\)", e[z]).groups() for z in ("pickup_zone", "dropoff_zone"))
+        row = tp[(tp["tpep_pickup_datetime"] == when) & (tp["PULocationID"] == int(pu)) & (tp["DOLocationID"] == int(do))]
+        assert len(row) == 1, key
+        r = row.iloc[0]
+        assert list(days)[when.weekday()] == e["weekday"] and int(r["weekday"]) == when.weekday() and int(r["hour"]) == when.hour
+        assert int(r["training_route_count"]) == e["route_training_trips"] and str(r["baseline_level"]) == e["b4_fallback_level"]
+        for col, field in (("duration_minutes", "actual_minutes"), ("boosting_leaves31", "m3_minutes"),
+                           ("route_block_weekend_median", "b4_minutes")):
+            assert round(float(r[col]), 1) == e[field], (key, col)
+        fact(f"demo-{short}-when", f"{days[e['weekday']]}, {when:%B} {when.day}, {when.year}, at {when:%H:%M}",
+             f"{src}.pickup_time ({e['pickup_time']}) and weekday")
+        fact(f"demo-{short}-from", frm, f"{src}.pickup_zone")
+        fact(f"demo-{short}-to", to, f"{src}.dropoff_zone")
+        fact(f"demo-{short}-support", n0(e["route_training_trips"]), f"{src}.route_training_trips")
+        fact(f"demo-{short}-actual", f"{e['actual_minutes']:.1f}", f"{src}.actual_minutes")
+        fact(f"demo-{short}-m3", f"{e['m3_minutes']:.1f}", f"{src}.m3_minutes")
+        fact(f"demo-{short}-b4", f"{e['b4_minutes']:.1f}", f"{src}.b4_minutes")
+    # "a busy pair" and "flagged as low support": the warning threshold separates the two examples
+    a, b = exs["A_busy_route_weekday_17h"], exs["B_low_support_route_1_to_4_trips"]
+    assert a["route_training_trips"] >= thr["route"] > b["route_training_trips"] == 1
+    assert b["b4_fallback_level"] == "global"                     # "B4 falls back to the global median"
+    return rows
+
+
 def make_figure(folds, hm, lc):
     plt.rcParams.update({
         "font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"], "mathtext.fontset": "stix",
@@ -1074,7 +1127,7 @@ def make_figure(folds, hm, lc):
 
 
 def write_sources(hashes):
-    L = ["Sources of the numbers in report.pdf (CS441 final project report, draft of November 21, 2026)",
+    L = ["Sources of the numbers in report.pdf (CS441 final project report, version of December 8, 2026)",
          "",
          "All paths are relative to the CS441 course folder. Every table, the figure and every number in the text",
          "are written by build_report_draft.py from the files below. No number in report.tex is typed by hand except",

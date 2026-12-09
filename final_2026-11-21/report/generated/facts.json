@@ -1443,5 +1443,80 @@
   "tex": "0.059",
   "text": "0.059",
   "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve, largest primary_model_mae_max - primary_model_mae_min (the 1/4 subsets)"
+ },
+ "demo-fit-s": {
+  "tex": "1.4",
+  "text": "1.4",
+  "source": "Final_Project/demo_2026-12-08/Verification.json: fit_seconds (one refit on the development computer, 2026-12-08)"
+ },
+ "demo-a-when": {
+  "tex": "Tuesday, June 10, 2025, at 17:15",
+  "text": "Tuesday, June 10, 2025, at 17:15",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.pickup_time (2025-06-10 17:15:43) and weekday"
+ },
+ "demo-a-from": {
+  "tex": "Upper West Side North",
+  "text": "Upper West Side North",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.pickup_zone"
+ },
+ "demo-a-to": {
+  "tex": "Upper East Side North",
+  "text": "Upper East Side North",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.dropoff_zone"
+ },
+ "demo-a-support": {
+  "tex": "238",
+  "text": "238",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.route_training_trips"
+ },
+ "demo-a-actual": {
+  "tex": "12.6",
+  "text": "12.6",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.actual_minutes"
+ },
+ "demo-a-m3": {
+  "tex": "10.0",
+  "text": "10.0",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.m3_minutes"
+ },
+ "demo-a-b4": {
+  "tex": "10.6",
+  "text": "10.6",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.A_busy_route_weekday_17h.b4_minutes"
+ },
+ "demo-b-when": {
+  "tex": "Wednesday, June 18, 2025, at 17:49",
+  "text": "Wednesday, June 18, 2025, at 17:49",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.pickup_time (2025-06-18 17:49:43) and weekday"
+ },
+ "demo-b-from": {
+  "tex": "Sutton Place/Turtle Bay North",
+  "text": "Sutton Place/Turtle Bay North",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.pickup_zone"
+ },
+ "demo-b-to": {
+  "tex": "Central Harlem",
+  "text": "Central Harlem",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.dropoff_zone"
+ },
+ "demo-b-support": {
+  "tex": "1",
+  "text": "1",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.route_training_trips"
+ },
+ "demo-b-actual": {
+  "tex": "27.4",
+  "text": "27.4",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.actual_minutes"
+ },
+ "demo-b-m3": {
+  "tex": "24.0",
+  "text": "24.0",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.m3_minutes"
+ },
+ "demo-b-b4": {
+  "tex": "11.3",
+  "text": "11.3",
+  "source": "Final_Project/demo_2026-12-08/Demo_Examples.json: examples.B_low_support_route_1_to_4_trips.b4_minutes"
  }
 }

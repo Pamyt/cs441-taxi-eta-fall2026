@@ -3,6 +3,9 @@
 CS 441 Applied Machine Learning, Fall 2026, final project.
 Jinwu Hu (NetID jinwuhu2), individual project.
 
+- **Video:** <https://uofi.box.com/s/g7m4kjjnxkt0zmhf90yrctn6omvhdu48> (5 min 23 s, narrated, with English captions; on UIUC Box, plays without signing in).
+- **Report:** `final_2026-11-21/report/report.pdf`.
+
 The model estimates how many minutes a Manhattan yellow-taxi trip will take. It sees only what is known before departure: the pickup zone, the destination zone and the departure time. The final model, M3, is histogram gradient boosting (scikit-learn) with these settings:
 - absolute-error loss;
 - pickup and drop-off zones as categorical features;
@@ -32,7 +35,7 @@ The model estimates how many minutes a Manhattan yellow-taxi trip will take. It 
 | `final_2026-11-21/provenance/` | Records of scratch tests run before the freeze. |
 | `final_2026-11-21/report/` | The report source. `build_report_draft.py` writes every number, table and figure from the stored results. |
 | `demo_2026-12-08/` | `taxi_eta.py`, a command-line estimator. |
-| `video_2026-12-08/` | The slides of the video (`CS441_FinalProject_Slides_JinwuHu.pdf`), their source (`slides.tex`) and the table generator (`gen_tables.py`). |
+| `video_2026-12-08/` | The slides of the video (`CS441_FinalProject_Slides_JinwuHu.pdf`), their source (`slides.tex`) and the table generator (`gen_tables.py`). The video itself is on UIUC Box (link at the top). |
 
 ## Data
 
@@ -78,9 +81,10 @@ python3 demo_2026-12-08/taxi_eta.py --pickup "Upper West Side North" --dropoff "
 
 ```sh
 cd final_2026-11-21/report
-python3 build_report_draft.py
 latexmk -pdf report.tex
 ```
+
+The tables, the figure and every number in the text are committed (`generated/`, `fig_validation.pdf`), so this rebuilds `report.pdf` without running any analysis. `python3 build_report_draft.py` writes them again from the stored results. It also reads the submitted project proposal (the targets and the planned test size), which is not in this repository, so it runs only in the original project folder. `sources_of_numbers.txt` lists the source file and field of every number.
 
 **Slides.**
 
