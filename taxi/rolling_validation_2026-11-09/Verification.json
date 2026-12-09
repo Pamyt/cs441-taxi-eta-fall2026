@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-11-09T17:01:45.941255+00:00",
+  "source_hashes_match_frozen_plan": true,
+  "all_four_folds_verified": [
+    {
+      "month": "2025-02",
+      "prediction_rows_verified": 25000,
+      "training_cutoff_and_disjointness_passed": true,
+      "baseline_predictions_and_fallbacks_rebuilt": true,
+      "metrics_and_bootstrap_recomputed": true
+    },
+    {
+      "month": "2025-03",
+      "prediction_rows_verified": 25000,
+      "training_cutoff_and_disjointness_passed": true,
+      "baseline_predictions_and_fallbacks_rebuilt": true,
+      "metrics_and_bootstrap_recomputed": true
+    },
+    {
+      "month": "2025-04",
+      "prediction_rows_verified": 25000,
+      "training_cutoff_and_disjointness_passed": true,
+      "baseline_predictions_and_fallbacks_rebuilt": true,
+      "metrics_and_bootstrap_recomputed": true
+    },
+    {
+      "month": "2025-05",
+      "prediction_rows_verified": 25000,
+      "training_cutoff_and_disjointness_passed": true,
+      "baseline_predictions_and_fallbacks_rebuilt": true,
+      "metrics_and_bootstrap_recomputed": true
+    }
+  ],
+  "prior_unpurged_may_baseline_reconstructed": true,
+  "prior_and_current_may_validation_rows_identical": true,
+  "source_scope": "The five named January\u2013May files and four listed May/development references.",
+  "booster_scores_verified_from_actual_saved_predictions": true,
+  "model_retraining_used_in_verifier": false,
+  "predictions_sha256": "2fa91497e6949e1c55b0163ea5e443b589b799a193f8e77565acc67bd29a3980",
+  "results_sha256": "706d0858b2ce42f9367b5ce1029e674bf68ed91747f56f03ff847f8ced8ef92e"
+}

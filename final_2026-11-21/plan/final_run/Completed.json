@@ -1,0 +1,16 @@
+{
+  "run_mode": "FINAL",
+  "label": "FINAL - held-out evaluation on the June 2025 test month under the frozen plan.",
+  "completed_utc": "2026-11-21T22:10:01.147387+00:00",
+  "script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8",
+  "plan_sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+  "plan_sha256_without_status_line": "365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504",
+  "outputs_sha256": {
+    "Group_Metrics.csv": "dff68967e5a5f417c0790acd53da996167b4cc353d2e0bcc7a1519028d6dd613",
+    "Results.json": "c5b533dbb8634fb026a262d4f83f692b65c20331c1076243b35149e2cbc9376d",
+    "Run_Record.json": "783aa8e886dd645664df1170c2892249a9c2ba0fb1e65a3fc85042bd9d88615d",
+    "Summary.md": "eedc81ed9aa525a3801d490efdbc2e78749534f17c10404153d4e607cf70d5e6",
+    "Test_Predictions.parquet": "1884d1fa23ebeecb1952546a132a74d5e762d629f6ddd7c8dc145a99937d5079",
+    "Test_Sample_2025_06.parquet": "e7649e20a77612f84cd8497fafd907d4e6034c297cbddfed3786919ec36bf0d3"
+  }
+}

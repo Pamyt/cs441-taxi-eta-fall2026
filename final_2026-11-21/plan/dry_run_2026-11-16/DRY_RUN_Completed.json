@@ -1,0 +1,16 @@
+{
+  "run_mode": "DRY RUN",
+  "label": "DRY RUN - May 2025 development data stand in for the June 2025 test month. These are development numbers, not test results. No June 2025 data were read.",
+  "completed_utc": "2026-11-16T18:09:49.004240+00:00",
+  "script_sha256": "9e279f52f0e8e7eec6fca1c0f0516839a9ca984bfd3c474383be6b8e291ef8ee",
+  "plan_sha256": "2172ea743777f1796cb70c84a298b2c9abccebda6ccd3860564f1e305a56ee1e",
+  "outputs_sha256": {
+    "DRY_RUN_Final_Mode_Refusal.txt": "913d4cfc5d23f5071dacc31e030b5191b6cab1e650d8f595afecc7051a7a504f",
+    "DRY_RUN_Group_Metrics.csv": "9a1f8049c4e0d4da2f3b1dc6200026b3ddeb46b446b58bd82fe932d1d443932e",
+    "DRY_RUN_Results.json": "93285798370cb2c7c20af10bb88a6565d3b1bc17e2bb095debab35b28e81010a",
+    "DRY_RUN_Run_Record.json": "7c6c32b1d6876445cae9789d03b77364aa630e0b0baef2789df4d54bed813d74",
+    "DRY_RUN_Summary.md": "3a512c50ab200054bd1b4a0be81e0d37ffe0ae5b695eddda8aeab345b8c37b20",
+    "DRY_RUN_Test_Predictions.parquet": "249589f640c12e159f15f5960729dc4a70e5621bd2290037d4fa9438b6c5e621"
+  },
+  "dry_run_cross_checks_all_passed": true
+}

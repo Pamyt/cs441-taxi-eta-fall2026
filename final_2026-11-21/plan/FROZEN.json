@@ -1,0 +1,33 @@
+{
+  "plan_file": "Final_Evaluation_Plan.md",
+  "plan_sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+  "plan_sha256_without_status_line": "365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504",
+  "plan_status_line": "Status: FROZEN on 2026-11-21 at 16:09 CST (22:09 UTC), by a Claude Code agent in a workflow run from the student's Claude Code session, after the staff feedback and the plan review and before any June 2025 trip record was read. Revised on November 21, 2026 after the staff feedback on the proposal was read (Section 9) and again after the plan review (Section 12, part B). FROZEN.json records the freeze (Section 8).",
+  "script_file": "run_final_evaluation.py",
+  "script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8",
+  "dry_run_evidence": "dry_run_2026-11-21_v3/DRY_RUN_Completed.json",
+  "dry_run_cross_checks_all_passed": true,
+  "dry_run_plan_equals_this_plan_apart_from_status_line": true,
+  "frozen_utc": "2026-11-21T22:08:55.715195+00:00",
+  "frozen_by": "Claude Code agent (model claude-opus-5-5) in a workflow run from the student's Claude Code session; workflow step: Freeze the plan and run the final evaluation once",
+  "staff_feedback": "Proposal_Feedback_2026-11-21.txt (pasted by the student on 2026-11-21); plan Section 9",
+  "test_file_download_record": {
+    "name": "yellow_tripdata_2025-06.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+    "bytes": 73542954,
+    "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+    "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+    "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+    "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+  },
+  "sealed_test_file_at_freeze": {
+    "path": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet",
+    "present": true,
+    "bytes_from_file_metadata": 73542954,
+    "mode": "0o444",
+    "size_equals_download_record": true
+  },
+  "test_copy_present_at_freeze": false,
+  "refreeze": null,
+  "statement": "Frozen after the staff proposal feedback had been read and before any June 2025 trip record was read. The June file had been downloaded on 2026-11-21 (about 07:59 CST) and sealed unopened; see plan Section 2."
+}

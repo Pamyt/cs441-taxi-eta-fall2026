@@ -1,0 +1,13 @@
+$ python3 taxi_eta.py --pickup "Upper West Side North" --dropoff "Upper East Side North" --when "2025-06-10 17:15"
+Pickup    Upper West Side North (zone 238)
+Dropoff   Upper East Side North (zone 236)
+Depart    Tue 2025-06-10 17:15
+Estimate  10.0 min   (model M3, fitted on 124,989 trips, Jan-May 2025, in 1.3 s)
+Support   238 training trips on this zone pair
+
+$ python3 taxi_eta.py --pickup "Sutton Place/Turtle Bay North" --dropoff "Central Harlem" --when "2025-06-18 17:49"
+Pickup    Sutton Place/Turtle Bay North (zone 229)
+Dropoff   Central Harlem (zone 41)
+Depart    Wed 2025-06-18 17:49
+Estimate  24.0 min   (model M3, fitted on 124,989 trips, Jan-May 2025, in 1.3 s)
+Support   1 training trip on this zone pair   LOW SUPPORT: estimate leans on zone-level patterns

@@ -1,0 +1,170 @@
+# CS441 taxi travel time | Final held-out evaluation, June 2025
+
+> FINAL - held-out evaluation on the June 2025 test month under the frozen plan.
+
+Created 2026-11-21T22:00:11.317490+00:00 (UTC). Plan SHA-256 at run time: `2c70365e427f949d3b7b1a62f5a1930988f3ad76d87f2872f178e0a46572a942`. Script SHA-256: `fbe441c1939b6ab8973f5b6b8683e0c4f570e6c45051d7154119b149b2b24b9a`.
+
+## Gates
+
+| Check | Result |
+|---|---|
+| Library versions equal development | passed |
+| Development inputs match recorded SHA-256 | passed |
+| Stored development predictions reproduced exactly (17 fits: 7 main models, 4 feature controls, 6 learning-curve subsets; subset row IDs equal) | passed |
+| Final (June) training-set sizes equal the plan, from the development samples | passed |
+| June file size and SHA-256 match Test_Source_Record.json and the download record | passed |
+| Test_Source_Record.json was written after the freeze that FROZEN.json names | passed |
+| FROZEN.json matches the plan and this script | passed |
+| No completed final run exists in this folder | passed |
+
+## Training sets
+
+- Primary (expanding window): pickup months 2025-01, 2025-02, 2025-03, 2025-04, 2025-05; 125,000 candidate rows, 11 removed because the drop-off was at or after 2025-06-01T00:00:00, 124,989 used.
+- Anchor (January-April): pickup months 2025-01, 2025-02, 2025-03, 2025-04; 100,000 candidate rows, 0 removed because the drop-off was at or after 2025-06-01T00:00:00, 100,000 used.
+- Learning-curve subsets of the primary rows: 1/4 = 31,247 rows, 1/2 = 62,494 rows, 1/1 = 124,989 rows.
+
+Test sample: 25,000 trips on 30 pickup dates from 65 pickup zones; 82 trips on routes unseen in training; 4 duplicated trip keys.
+
+## Main comparison (all models scored on the same trips)
+
+| Model | MAE (min) | 90th pct. abs. error | Peak MAE | Off-peak MAE | Mean signed error | Boosting-31 minus model, 95% CI by trip | 95% CI by day |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Global median | 6.425 | 13.933 | 6.639 | 6.293 | −2.569 | −2.419 [−2.474, −2.363] | [−2.561, −2.257] |
+| Route median | 4.247 | 9.483 | 4.313 | 4.206 | −1.928 | −0.241 [−0.273, −0.209] | [−0.344, −0.129] |
+| Route + hour median | 4.225 | 9.308 | 4.294 | 4.183 | −1.775 | −0.219 [−0.251, −0.187] | [−0.310, −0.124] |
+| Route + 3-hour block + weekend median | 4.224 | 9.283 | 4.308 | 4.172 | −1.749 | −0.218 [−0.249, −0.187] | [−0.296, −0.133] |
+| Ridge, one-hot inputs | 6.107 | 12.726 | 6.317 | 5.978 | −1.258 | −2.101 [−2.151, −2.051] | [−2.207, −1.989] |
+| Boosting, 15 leaves | 4.079 | 8.724 | 4.244 | 3.977 | −1.339 | −0.073 [−0.085, −0.060] | [−0.097, −0.045] |
+| Boosting, 31 leaves | 4.006 | 8.544 | 4.161 | 3.911 | −1.262 | reference | reference |
+
+Peak hours are 07:00-09:59 and 16:00-19:59 on all days. A negative difference favors the boosting model. Mean signed error is prediction minus actual; a negative value means trips took longer than predicted on average.
+
+## Primary comparison: boosting (31 leaves) versus route + 3-hour block + weekend median
+
+- MAE 4.006 versus 4.224 minutes; relative reduction 5.2%.
+- Paired by trip (primary test): mean difference −0.218 minutes, 95% t-interval [−0.249, −0.187], two-sided p < 1e-16 (n = 25,000).
+- Trip bootstrap (10,000 draws): difference [−0.249, −0.187]; relative reduction [4.4%, 5.9%].
+- Clustered by pickup dates (R1), 30 clusters: difference [−0.296, −0.133]; relative reduction [3.2%, 6.9%]; boosting has the lower error in 23 of 30 clusters and the higher error in 7 (two-sided sign test p 0.005).
+- Clustered by pickup zones (R2), 65 clusters: difference [−0.312, −0.148]; relative reduction [3.5%, 7.2%]; boosting has the lower error in 55 of 65 clusters and the higher error in 10 (two-sided sign test p 1.2e-08).
+
+## Pre-specified criteria
+
+| Criterion | Met |
+|---|---|
+| C1_primary_model_mae_at_most_5_minutes | yes |
+| C2_relative_mae_reduction_at_least_10_percent | no |
+| C3_significantly_better_paired_by_trip | yes |
+| R1_day_cluster_interval_below_zero | yes |
+| R2_pickup_zone_cluster_interval_below_zero | yes |
+| C2_supplementary_trip_bootstrap_lower_bound_at_least_10_percent | no |
+
+Pre-specified result statement (plan Section 7, chosen by the script): **The boosting model is significantly better than the strongest simple baseline on held-out June 2025 data, but falls short of the proposed target: C2 (relative MAE reduction of at least 10% against the comparator) is not met. Robust to day and zone clustering: R1 and R2 also hold.**
+
+## Pre-specified secondary comparison: the month input (plan Section 6.3)
+
+- Boosting, 31 leaves (with month) versus Boosting, without month, both fitted on the primary training set: MAE 4.006 versus 4.082 minutes.
+- Paired by trip: mean difference (with month minus without) −0.075 minutes, 95% t-interval [−0.088, −0.062], two-sided p < 1e-16.
+- Clustered by pickup dates: [−0.156, 0.011] (includes zero).
+- Pre-specified statement: The month input helped on the test month: the primary model has a significantly lower MAE than the same model without month (paired t-test by trip).
+
+## Pairwise paired t-tests among the seven main models (Holm-adjusted)
+
+| Model A | Model B | Mean A minus B (min) | 95% CI | Holm p | Significantly better |
+|---|---|---:|---:|---:|---|
+| Global median | Route median | 2.178 | [2.126, 2.229] | < 1e-16 | Route median |
+| Global median | Route + hour median | 2.200 | [2.147, 2.252] | < 1e-16 | Route + hour median |
+| Global median | Route + 3-hour block + weekend median | 2.201 | [2.148, 2.253] | < 1e-16 | Route + 3-hour block + weekend median |
+| Global median | Ridge, one-hot inputs | 0.318 | [0.287, 0.349] | < 1e-16 | Ridge, one-hot inputs |
+| Global median | Boosting, 15 leaves | 2.346 | [2.294, 2.397] | < 1e-16 | Boosting, 15 leaves |
+| Global median | Boosting, 31 leaves | 2.419 | [2.363, 2.474] | < 1e-16 | Boosting, 31 leaves |
+| Route median | Route + hour median | 0.022 | [0.007, 0.036] | 0.006 | Route + hour median |
+| Route median | Route + 3-hour block + weekend median | 0.023 | [0.009, 0.037] | 0.005 | Route + 3-hour block + weekend median |
+| Route median | Ridge, one-hot inputs | −1.860 | [−1.913, −1.807] | < 1e-16 | Route median |
+| Route median | Boosting, 15 leaves | 0.168 | [0.137, 0.198] | < 1e-16 | Boosting, 15 leaves |
+| Route median | Boosting, 31 leaves | 0.241 | [0.209, 0.273] | < 1e-16 | Boosting, 31 leaves |
+| Route + hour median | Route + 3-hour block + weekend median | 0.001 | [−0.013, 0.015] | 0.878 | neither |
+| Route + hour median | Ridge, one-hot inputs | −1.882 | [−1.935, −1.829] | < 1e-16 | Route + hour median |
+| Route + hour median | Boosting, 15 leaves | 0.146 | [0.115, 0.177] | < 1e-16 | Boosting, 15 leaves |
+| Route + hour median | Boosting, 31 leaves | 0.219 | [0.187, 0.251] | < 1e-16 | Boosting, 31 leaves |
+| Route + 3-hour block + weekend median | Ridge, one-hot inputs | −1.883 | [−1.936, −1.830] | < 1e-16 | Route + 3-hour block + weekend median |
+| Route + 3-hour block + weekend median | Boosting, 15 leaves | 0.145 | [0.115, 0.175] | < 1e-16 | Boosting, 15 leaves |
+| Route + 3-hour block + weekend median | Boosting, 31 leaves | 0.218 | [0.187, 0.249] | < 1e-16 | Boosting, 31 leaves |
+| Ridge, one-hot inputs | Boosting, 15 leaves | 2.028 | [1.982, 2.074] | < 1e-16 | Boosting, 15 leaves |
+| Ridge, one-hot inputs | Boosting, 31 leaves | 2.101 | [2.051, 2.151] | < 1e-16 | Boosting, 31 leaves |
+| Boosting, 15 leaves | Boosting, 31 leaves | 0.073 | [0.060, 0.085] | < 1e-16 | Boosting, 31 leaves |
+
+## Robustness family: the 21 pairs with the method of the report's Table 2 (plan Section 6.4)
+
+Paired date bootstrap (10,000 draws, seed 4411025) with two-sided bootstrap p-values, Holm-adjusted, and exact sign tests over dates, Holm-adjusted. "Significantly better" uses the Holm-adjusted bootstrap p-value; the trip-level family above remains the pre-specified one.
+
+| Model A | Model B | Mean A minus B (min) | 95% CI by day | Holm bootstrap p | Dates A lower / B lower | Holm sign-test p | Significantly better |
+|---|---|---:|---:|---:|---:|---:|---|
+| Global median | Route median | 2.178 | [2.096, 2.252] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Route median |
+| Global median | Route + hour median | 2.200 | [2.111, 2.276] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Route + hour median |
+| Global median | Route + 3-hour block + weekend median | 2.201 | [2.105, 2.285] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Route + 3-hour block + weekend median |
+| Global median | Ridge, one-hot inputs | 0.318 | [0.240, 0.386] | 0.004 | 3 / 27 of 30 | 9.3e-05 | Ridge, one-hot inputs |
+| Global median | Boosting, 15 leaves | 2.346 | [2.208, 2.468] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Boosting, 15 leaves |
+| Global median | Boosting, 31 leaves | 2.419 | [2.257, 2.561] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Boosting, 31 leaves |
+| Route median | Route + hour median | 0.022 | [−0.008, 0.049] | 0.414 | 11 / 19 of 30 | 0.401 | neither |
+| Route median | Route + 3-hour block + weekend median | 0.023 | [−0.015, 0.059] | 0.469 | 9 / 21 of 30 | 0.128 | neither |
+| Route median | Ridge, one-hot inputs | −1.860 | [−1.929, −1.788] | 0.004 | 30 / 0 of 30 | 3.9e-08 | Route median |
+| Route median | Boosting, 15 leaves | 0.168 | [0.079, 0.254] | 0.004 | 8 / 22 of 30 | 0.081 | Boosting, 15 leaves |
+| Route median | Boosting, 31 leaves | 0.241 | [0.129, 0.344] | 0.004 | 5 / 25 of 30 | 0.003 | Boosting, 31 leaves |
+| Route + hour median | Route + 3-hour block + weekend median | 0.001 | [−0.024, 0.027] | 0.927 | 18 / 12 of 30 | 0.401 | neither |
+| Route + hour median | Ridge, one-hot inputs | −1.882 | [−1.941, −1.821] | 0.004 | 30 / 0 of 30 | 3.9e-08 | Route + hour median |
+| Route + hour median | Boosting, 15 leaves | 0.146 | [0.068, 0.222] | 0.004 | 8 / 22 of 30 | 0.081 | Boosting, 15 leaves |
+| Route + hour median | Boosting, 31 leaves | 0.219 | [0.124, 0.310] | 0.004 | 7 / 23 of 30 | 0.042 | Boosting, 31 leaves |
+| Route + 3-hour block + weekend median | Ridge, one-hot inputs | −1.883 | [−1.945, −1.819] | 0.004 | 30 / 0 of 30 | 3.9e-08 | Route + 3-hour block + weekend median |
+| Route + 3-hour block + weekend median | Boosting, 15 leaves | 0.145 | [0.078, 0.207] | 0.004 | 7 / 23 of 30 | 0.042 | Boosting, 15 leaves |
+| Route + 3-hour block + weekend median | Boosting, 31 leaves | 0.218 | [0.133, 0.296] | 0.004 | 7 / 23 of 30 | 0.042 | Boosting, 31 leaves |
+| Ridge, one-hot inputs | Boosting, 15 leaves | 2.028 | [1.933, 2.121] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Boosting, 15 leaves |
+| Ridge, one-hot inputs | Boosting, 31 leaves | 2.101 | [1.989, 2.207] | 0.004 | 0 / 30 of 30 | 3.9e-08 | Boosting, 31 leaves |
+| Boosting, 15 leaves | Boosting, 31 leaves | 0.073 | [0.045, 0.097] | 0.004 | 6 / 24 of 30 | 0.013 | Boosting, 31 leaves |
+
+Pairs whose verdict differs from the trip-level family: Route median versus Route + hour median; Route median versus Route + 3-hour block + weekend median.
+
+## Additional models (secondary and exploratory)
+
+| Model | MAE (min) | 90th pct. abs. error | Peak MAE | Off-peak MAE | Mean signed error |
+|---|---:|---:|---:|---:|---:|
+| Boosting, without month | 4.082 | 8.943 | 4.258 | 3.973 | −1.959 |
+| Route + hour-of-week median (cyclical) | 4.226 | 9.283 | 4.310 | 4.173 | −1.748 |
+| Route median x city-wide hour-of-week factor (pooled weekly cycle) | 4.296 | 9.651 | 4.416 | 4.222 | −2.111 |
+| Boosting, 31 leaves, January-April training | 4.090 | 8.961 | 4.262 | 3.984 | −1.849 |
+| Route + block + weekend median, January-April training | 4.333 | 9.708 | 4.429 | 4.273 | −2.028 |
+| Boosting, without month, January-April training | 4.131 | 9.156 | 4.320 | 4.015 | −2.123 |
+
+## Exploratory analyses (reported, never used for selection)
+
+| Comparison | Model MAE | Comparator MAE | Mean difference, 95% CI by trip | 95% CI by day |
+|---|---:|---:|---:|---:|
+| Full boosting minus Boosting, zones only | 4.006 | 4.054 | −0.047 [−0.073, −0.021] | [−0.151, 0.067] |
+| Full boosting minus Boosting, without destination zone | 4.006 | 6.323 | −2.316 [−2.368, −2.264] | [−2.416, −2.208] |
+| Full boosting minus Boosting, without pickup zone | 4.006 | 6.238 | −2.232 [−2.282, −2.181] | [−2.331, −2.124] |
+| January-April boosting minus January-April baseline | 4.090 | 4.333 | −0.242 [−0.273, −0.211] | [−0.344, −0.135] |
+| Primary boosting minus January-April boosting | 4.006 | 4.090 | −0.084 [−0.098, −0.070] | [−0.161, −0.003] |
+| January-April boosting (with month) minus January-April boosting without month (F1, reviewer's setting) | 4.090 | 4.131 | −0.041 [−0.050, −0.033] | [−0.067, −0.012] |
+| Full boosting minus Route + hour-of-week median (cyclical) | 4.006 | 4.226 | −0.219 [−0.250, −0.188] | [−0.298, −0.135] |
+| Route + hour-of-week median (cyclical) minus Route + 3-hour block + weekend median | 4.226 | 4.224 | 0.001 [0.000, 0.003] | [−0.000, 0.003] |
+| Full boosting minus Route median x city-wide hour-of-week factor (pooled weekly cycle) | 4.006 | 4.296 | −0.290 [−0.316, −0.264] | [−0.354, −0.218] |
+| Route median x city-wide hour-of-week factor (pooled weekly cycle) minus Route + 3-hour block + weekend median | 4.296 | 4.224 | 0.072 [0.050, 0.094] | [−0.016, 0.159] |
+| Route median x city-wide hour-of-week factor (pooled weekly cycle) minus Route median | 4.296 | 4.247 | 0.049 [0.028, 0.070] | [−0.054, 0.147] |
+
+Cyclical baseline levels used: route 9,547, route_block_weekend 8,819, route_block 5,793, global 592, route_hour_of_week 249.
+
+Pooled weekly factor: estimated from 124,989 training trips; 168 of 168 hour-of-week slots have at least 10 training trips (fewest 23, median 830, most 1,657); factors range from 0.608 to 1.241. Base level in the test sample: route 24,408, global 592.
+
+### Learning curve (primary model configuration and primary comparator on nested subsets)
+
+| Share of primary rows | Training rows | Boosting MAE, mean [min, max] | Comparator MAE, mean [min, max] | Mean difference (min) |
+|---|---:|---:|---:|---:|
+| 1/4 | 31,247 | 4.138 [4.088, 4.177] | 4.851 [4.837, 4.873] | −0.712 |
+| 1/2 | 62,494 | 4.052 [4.048, 4.059] | 4.477 [4.472, 4.481] | −0.426 |
+| 1/1 | 124,989 | 4.006 [4.006, 4.006] | 4.224 [4.224, 4.224] | −0.218 |
+
+Ranges are over the three subsample seeds (441, 442, 443), not confidence intervals; the 1/1 row is the primary fit itself.
+
+Month diagnostic: replacing the test month value 6 by the latest training month 5 leaves every primary prediction unchanged.
+
+Code checks: cyclical_equals_comparator_outside_hour_of_week_cells passed, learning_curve_subsets_nested_within_primary_rows passed, pooled_weekly_equals_route_median_times_factor passed.
+

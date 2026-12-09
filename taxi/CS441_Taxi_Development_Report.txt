@@ -1,0 +1,170 @@
+October 25, 2026
+1
+Pre-Trip Taxi Travel Time Estimation in Manhattan
+Jinwu Hu (jinwuhu2) | October 25, 2026 | Local development contrasts
+Question and controlled data split
+Does the model still improve on a time-aware route baseline, and which inputs explain its validation performance? The
+fixed data contain 100,000 January-April 2025 training trips (25,000 per month) and 25,000 May validation trips from
+NYC TLC [1]. June remains unopened. This follow-up reuses the exact saved samples and checks their hashes; no
+additional data were downloaded.
+Eligibility requires both zones in Manhattan, a pickup timestamp within its source month, all required fields, and duration
+in (0,180] minutes. Inputs are pickup zone, planned destination zone, departure hour, weekday and month. Recorded
+destination is a proxy for a destination known before departure. Dropoff time defines the target only; actual distance, fares,
+tips and other trip outcomes are excluded.
+Stronger simple baselines
+Route median requires at least five training trips and otherwise uses the global median. Route + hour first requires five
+trips in the route-hour cell. Route + block + weekend first requires ten trips in the route/three-hour-block/weekend cell,
+then backs off to route/block with ten trips, route with five, and finally global median. All medians and support counts use
+training data only. These thresholds were written into the contrast plan before the run.
+Method
+MAE (min)
+90th abs. error
+Peak MAE
+Off-peak MAE
+Global median
+6.477
+14.200
+6.783
+6.286
+Route median
+4.369
+9.842
+4.532
+4.268
+Route + hour
+4.358
+9.717
+4.524
+4.255
+Route + block + weekend
+4.303
+9.559
+4.495
+4.184
+Ridge
+6.039
+12.527
+6.319
+5.864
+Boosting, 15 leaves
+3.756
+8.123
+4.015
+3.594
+Boosting, 31 leaves
+3.648
+7.892
+3.882
+3.502
+Peak means hours 07:00-09:59 or 16:00-19:59, including weekends. Metrics are on the same May validation trips; smaller is better.
+Main finding
+The existing 31-leaf model has MAE 3.648 minutes, compared with 4.303 for the strongest new simple baseline: a
+0.656-minute or 15.2% reduction. Its paired date-bootstrap interval for the MAE difference is [-0.697, -0.611] minutes.
+This is exploratory uncertainty on development data, not an independent final-test result.
+The strongest baseline reaches its most specific route/block/weekend cell for 8,826/25,000 trips (35.3%), falls back to
+route/block for 4,174, to route for 11,100, and to the global median for 900. Sparse support limits simple lookup tables; the
+result should not be attributed entirely to the choice of learning algorithm.
+
+
+October 25, 2026
+2
+Feature controls and training-size sensitivity
+Fixed estimator settings
+Every new learned-model fit uses scikit-learn 1.7.2 histogram gradient boosting [2], absolute-error loss, 31 leaves, 250
+iterations, learning rate 0.1, no early stopping and random state 441. Zone IDs remain categorical; time fields are numeric.
+The complete five-feature model reproduces every original prediction exactly. All new fits ran locally on Apple M3 with
+two numerical threads.
+Features retained
+May MAE
+Change from full
+All five inputs
+3.648
++0.000
+All except month
+3.713
++0.066
+Pickup and destination zones only
+4.104
++0.457
+Destination and time only
+6.086
++2.438
+Pickup and time only
+6.157
++2.509
+Removing either endpoint substantially worsens MAE. Keeping both zones but removing time raises MAE from 3.648 to
+4.104; time contributes useful conditional information. Month adds a smaller 0.066-minute improvement on May. These
+are retrained-model comparisons, not causal feature effects or guarantees about future months.
+Nested training subsets
+For each seed 441, 442 and 443, a random permutation within each training month creates nested 25,000- and 50,000-row
+samples, balanced across months. The 100,000-row point uses the complete training set once. May validation rows never
+enter training.
+Training rows
+Runs
+Mean May MAE
+Observed min-max
+25000
+3
+3.856
+3.846-3.868
+50000
+3
+3.768
+3.759-3.782
+100000
+1
+3.648
+3.648-3.648
+Error bars show the minimum and maximum over three training subsamples, not confidence intervals. The 100,000-row point has no
+replicate spread. More training data improves this fixed configuration across the tested range; further gains are not established.
+
+
+October 25, 2026
+3
+Where errors remain
+All 24 hourly strata use the same May validation sample. Small strata have noisier estimates; no model was selected separately by hour.
+Exact counts and errors by hour, weekday and route support are saved in group_metrics.csv.
+Route support
+Training observations on route
+Validation n
+Route median MAE
+Time baseline MAE
+Model MAE
+20+
+20748
+3.896
+3.818
+3.437
+5-19
+3352
+4.978
+4.973
+4.357
+1-4
+783
+12.340
+12.340
+5.306
+unseen
+117
+17.458
+17.458
+9.515
+Uncertainty and limitations
+The 95% paired intervals resample the 31 May pickup dates with replacement for 10,000 draws (seed 4411025),
+recomputing the difference in weighted mean absolute error. Grouping by date accounts for dependence within a date, but
+does not model serial dependence across dates. Intervals are descriptive, with no multiple-comparison adjustment, and do
+not correct for prior model selection on May.
+The filtered population excludes trips longer than 180 minutes and non-Manhattan routes. TLC records may contain
+provider errors [1]. The recorded destination is retrospective and may differ from a destination intended at departure. One
+validation month and sample-size contrasts do not establish seasonal stability or out-of-city generalization. The observed
+May improvement is retained as development evidence; June stays untouched until the complete final method is frozen.
+Reproduction and next step
+run_development.py reconstructs the original chronological samples. contrasts_2026-10-25/run_contrasts.py reproduces
+the fixed contrasts from those local samples. The package includes source hashes, the pre-run plan, training-subset row
+IDs, all validation predictions and checks. The original development logs remain unchanged. The next step is to freeze the
+final specification and perform the reserved June evaluation, then report both improvements and failures.
+References
+[1] NYC Taxi and Limousine Commission. TLC Trip Record Data. 2025 yellow-taxi files and zone lookup; accessed October 25, 2026.
+[2] scikit-learn 1.7.2. HistGradientBoostingRegressor documentation. Absolute-error loss and categorical-feature support.
+

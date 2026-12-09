@@ -1,0 +1,11 @@
+{
+  "checked": "2026-12-08T18:29:17-06:00",
+  "training_rows": 124989,
+  "expected_training_rows_frozen_plan": 124989,
+  "fit_seconds": 1.36,
+  "june_trips_compared": 25000,
+  "max_abs_difference_minutes": 0.0,
+  "identical_predictions": true,
+  "route_support_equals_stored_training_route_count": true,
+  "stored_file": "final_2026-11-21/plan/final_run/Test_Predictions.parquet"
+}

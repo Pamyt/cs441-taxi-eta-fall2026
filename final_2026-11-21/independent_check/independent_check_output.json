@@ -1,0 +1,3906 @@
+{
+ "created_utc": "2026-11-21T22:38:46.062131+00:00",
+ "started_utc": "2026-11-21T22:38:35.330271+00:00",
+ "checker": "Independent checker (Claude Code subagent in a workflow run); script independent_check.py",
+ "environment": {
+  "python": "3.12.9",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "pyarrow": "21.0.0",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.7.2",
+  "threadpoolctl": "3.7.0",
+  "numeric_threads": 2
+ },
+ "integrity": {
+  "current_hashes": {
+   "frozen_json_sha256": "5250bdc31c65ffc149ad98d4b82c21d191e8d5afe1571fb695e26367ea133f10",
+   "plan_sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+   "plan_sha256_without_status_line": "365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504",
+   "script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8"
+  },
+  "timeline": [
+   {
+    "event": "dry run v3 completed (DRY_RUN_Completed.json)",
+    "utc": "2026-11-21T22:07:49.901979+00:00"
+   },
+   {
+    "event": "script last modified (mtime)",
+    "utc": "2026-11-21T22:05:39.248854+00:00"
+   },
+   {
+    "event": "plan last modified (mtime; status line edit)",
+    "utc": "2026-11-21T22:08:55.618121+00:00"
+   },
+   {
+    "event": "freeze console stamp (UTC, 1 s resolution)",
+    "utc": "2026-11-21T22:08:55+00:00"
+   },
+   {
+    "event": "FROZEN.json frozen_utc",
+    "utc": "2026-11-21T22:08:55.715195+00:00"
+   },
+   {
+    "event": "FROZEN.json birth time",
+    "utc": "2026-11-21T22:08:55.715487+00:00"
+   },
+   {
+    "event": "copy started (copy console)",
+    "utc": "2026-11-21T22:09:03+00:00"
+   },
+   {
+    "event": "test_data/ folder created (birth time)",
+    "utc": "2026-11-21T22:09:03.104775+00:00"
+   },
+   {
+    "event": "sealed file ctime (iCloud materialization during cp)",
+    "utc": "2026-11-21T22:09:09.318222+00:00"
+   },
+   {
+    "event": "copy finished (copy console)",
+    "utc": "2026-11-21T22:09:10+00:00"
+   },
+   {
+    "event": "Test_Source_Record recorded_utc",
+    "utc": "2026-11-21T22:09:15.593947+00:00"
+   },
+   {
+    "event": "attempt 1 entry written (Final_Run_Attempts.log)",
+    "utc": "2026-11-21T22:09:23+00:00"
+   },
+   {
+    "event": "final command started (final console)",
+    "utc": "2026-11-21T22:09:29+00:00"
+   },
+   {
+    "event": "final_run/ folder created (birth time)",
+    "utc": "2026-11-21T22:09:31.274602+00:00"
+   },
+   {
+    "event": "RUN START (Console.log)",
+    "utc": "2026-11-21T22:09:31.274669+00:00"
+   },
+   {
+    "event": "Run_Record created_utc (written before June records are read)",
+    "utc": "2026-11-21T22:09:44.377974+00:00"
+   },
+   {
+    "event": "Test_Sample_2025_06.parquet birth time (first June-derived file)",
+    "utc": "2026-11-21T22:09:44.770084+00:00"
+   },
+   {
+    "event": "Results created_utc",
+    "utc": "2026-11-21T22:10:01.106392+00:00"
+   },
+   {
+    "event": "Completed completed_utc",
+    "utc": "2026-11-21T22:10:01.147387+00:00"
+   },
+   {
+    "event": "RUN COMPLETE (Console.log)",
+    "utc": "2026-11-21T22:10:01.152604+00:00"
+   },
+   {
+    "event": "README.md last modified (after the run; not covered by FROZEN.json)",
+    "utc": "2026-11-21T22:12:27.360929+00:00"
+   }
+  ],
+  "june_files": {
+   "copy": {
+    "before_this_read": {
+     "size": 73542954,
+     "mode": "0o444",
+     "flags": 64,
+     "dataless": false,
+     "atime_utc": "2026-11-21T22:18:15.663453+00:00",
+     "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+     "ctime_utc": "2026-11-21T22:09:13.373951+00:00",
+     "birthtime_utc": "2026-11-21T13:59:27.431135+00:00"
+    },
+    "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+    "after_this_read": {
+     "size": 73542954,
+     "mode": "0o444",
+     "flags": 64,
+     "dataless": false,
+     "atime_utc": "2026-11-21T22:18:15.663453+00:00",
+     "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+     "ctime_utc": "2026-11-21T22:09:13.373951+00:00",
+     "birthtime_utc": "2026-11-21T13:59:27.431135+00:00"
+    }
+   },
+   "sealed": {
+    "before_this_read": {
+     "size": 73542954,
+     "mode": "0o444",
+     "flags": 64,
+     "dataless": false,
+     "atime_utc": "2026-11-21T22:18:16.375412+00:00",
+     "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+     "ctime_utc": "2026-11-21T22:09:09.318222+00:00",
+     "birthtime_utc": "2026-11-21T13:59:23.796844+00:00"
+    },
+    "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+    "after_this_read": {
+     "size": 73542954,
+     "mode": "0o444",
+     "flags": 64,
+     "dataless": false,
+     "atime_utc": "2026-11-21T22:18:16.375412+00:00",
+     "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+     "ctime_utc": "2026-11-21T22:09:09.318222+00:00",
+     "birthtime_utc": "2026-11-21T13:59:23.796844+00:00"
+    }
+   }
+  },
+  "access_time_analysis": {
+   "pre_check_snapshot_utc": "2026-11-21T22:14:28.810113+00:00",
+   "june_atime_at_pre_check": {
+    "copy": "2026-11-21T13:59:27.494089+00:00",
+    "sealed": "2026-11-21T13:59:27.494089+00:00"
+   },
+   "atime_unchanged_immediately_after_this_checkers_own_read": true,
+   "after_first_check_run_snapshot_utc": "2026-11-21T22:36:25.364569+00:00",
+   "june_atime_after_first_check_run": {
+    "copy": "2026-11-21T22:18:15.663453+00:00",
+    "sealed": "2026-11-21T22:18:16.375412+00:00"
+   },
+   "files_with_atime_between_22_18_10_and_22_18_20_utc": 53,
+   "burst_span_utc": [
+    "2026-11-21T22:18:14.038796+00:00",
+    "2026-11-21T22:18:16.436141+00:00"
+   ],
+   "may_raw_file_in_burst": true,
+   "burst_files": [
+    {
+     "atime_utc": "2026-11-21T22:18:14.038796+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/superseded_reviewed_version_2026-11-21/run_final_evaluation.py"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.039864+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Summary.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.063529+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Run_Record.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.344764+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Completed.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.372900+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/sample_2025_05.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.374840+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Run_Record.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.481647+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/Final_Run_Attempts.log"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.500494+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Final_Mode_Refusal.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.508634+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/data/raw/yellow_tripdata_2025-05.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.635491+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Completed.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.635558+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/tools/patch_script.py"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.635575+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/tools/make_synthetic_june.py"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:14.665297+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/development_summary.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.195293+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Test_Sample_2025_06.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.206094+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Test_Predictions.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.307379+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Test_Predictions.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.307621+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Summary.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.307914+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/data/raw/taxi_zone_lookup.csv"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.335393+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/record_test_source_console_2026-11-21.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.346189+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/Test_Source_Record.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.446766+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Run_Record.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.446918+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Console.log"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.466734+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/independent_check/stat_snapshot_before_check.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.663453+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/test_data/yellow_tripdata_2025-06.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.663569+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/copy_june_console_2026-11-21.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.663703+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Test_Predictions.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.791981+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Results.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.792018+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/final_console_2026-11-21.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.792198+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Console.log"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.795521+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/source_manifest.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:15.802389+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/Final_Evaluation_Plan.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.062847+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/run_final_evaluation.py"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.072528+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Console.log"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.072607+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Completed.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.073812+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/READ_THIS_FIRST_SYNTHETIC_DATA.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.084552+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Test_Predictions.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.092802+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/FROZEN.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.093063+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Run_Record.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.093216+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/validation_predictions.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.109197+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Summary.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.140860+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Results.json.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.141055+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Completed.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.168975+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Summary.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.169155+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/sample_2025_04.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.169174+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/sample_2025_03.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.169194+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/sample_2025_02.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.169216+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/development/sample_2025_01.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.170449+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Completed.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.241193+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/SCRATCH_Test_Source_Record.json.txt"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.241544+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.375412+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.428521+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/README.md"
+    },
+    {
+     "atime_utc": "2026-11-21T22:18:16.436141+00:00",
+     "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/freeze_console_2026-11-21.txt"
+    }
+   ]
+  }
+ },
+ "headline": {
+  "boosting_leaves31_mae": 3.324227692740233,
+  "comparator_mae": 3.867655,
+  "relative_reduction": 0.14050563125712268,
+  "paired_by_trip": {
+   "n": 25000,
+   "mean_difference_minutes": -0.5434273072597672,
+   "ci95_minutes": [
+    -0.5739316941208537,
+    -0.5129229203986807
+   ],
+   "t_statistic": -34.91791282651068,
+   "df": 24999,
+   "p_value_two_sided": 7.306579028319417e-261,
+   "_p_scipy": 7.306579028300386e-261
+  },
+  "trip_bootstrap": {
+   "draws": 10000,
+   "seed": 4411025,
+   "difference_ci95_minutes": [
+    -0.5744087745689384,
+    -0.5127164358008631
+   ],
+   "relative_reduction_ci95": [
+    0.13359192898520814,
+    0.1475354326452781
+   ]
+  },
+  "day_cluster_bootstrap": {
+   "clusters": 30,
+   "draws": 10000,
+   "seed": 4411025,
+   "difference_ci95_minutes": [
+    -0.5923224252406503,
+    -0.4983461352422813
+   ],
+   "relative_reduction_ci95": [
+    0.13011617355843044,
+    0.15233865172630373
+   ],
+   "clusters_model_better": 30,
+   "clusters_model_worse": 0,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09
+  },
+  "pickup_zone_cluster_bootstrap": {
+   "clusters": 64,
+   "draws": 10000,
+   "seed": 4411025,
+   "difference_ci95_minutes": [
+    -0.6450326421245863,
+    -0.46510861299409734
+   ],
+   "relative_reduction_ci95": [
+    0.12296542635529047,
+    0.16247355254629
+   ],
+   "clusters_model_better": 63,
+   "clusters_model_worse": 1,
+   "sign_test_p_value_two_sided": 7.047314121155779e-18
+  },
+  "month_comparison": {
+   "model": "boosting_leaves31",
+   "comparator": "no_month",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.3203250415230956,
+   "relative_mae_reduction": -0.001175382279846815,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": 0.003902651217137485,
+    "ci95_minutes": [
+     -0.009196404497335706,
+     0.017001706931610676
+    ],
+    "t_statistic": 0.583967757286101,
+    "df": 24999,
+    "p_value_two_sided": 0.5592472738590064,
+    "_p_scipy": 0.5592472738609818
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.020973390784656834,
+     0.028107829143121554
+    ],
+    "relative_reduction_ci95": [
+     -0.008652176161580238,
+     0.006192071798553771
+    ],
+    "clusters_model_better": 12,
+    "clusters_model_worse": 18,
+    "sign_test_p_value_two_sided": 0.361594608053565
+   }
+  },
+  "criteria": {
+   "C1_primary_model_mae_at_most_5_minutes": true,
+   "C2_relative_mae_reduction_at_least_10_percent": true,
+   "C3_significantly_better_paired_by_trip": true,
+   "R1_day_cluster_interval_below_zero": true,
+   "R2_pickup_zone_cluster_interval_below_zero": true,
+   "C2_supplementary_trip_bootstrap_lower_bound_at_least_10_percent": true
+  }
+ },
+ "mae_by_model": {
+  "global_median": 6.076355333333333,
+  "route_median": 3.9342376666666667,
+  "route_hour_median": 3.9298123333333335,
+  "route_block_weekend_median": 3.867655,
+  "ridge": 5.733580173347019,
+  "boosting_leaves15": 3.4354358228945547,
+  "boosting_leaves31": 3.324227692740233,
+  "route_hour_of_week_median": 3.8686343333333335,
+  "route_median_weekly_factor": 3.60107891223673,
+  "zones_only": 3.7290314345850506,
+  "no_destination": 5.861735077911788,
+  "no_origin": 5.746675362168957,
+  "no_month": 3.3203250415230956,
+  "anchor_route_block_weekend_median": 3.9801706666666665,
+  "anchor_boosting_leaves31": 3.3573807157746436,
+  "anchor_no_month": 3.3859208806899357,
+  "lc_boosting_leaves31_1of4_seed441": 3.5189215793087367,
+  "lc_route_block_weekend_median_1of4_seed441": 4.5258020000000005,
+  "lc_boosting_leaves31_1of2_seed441": 3.4245963364928977,
+  "lc_route_block_weekend_median_1of2_seed441": 4.172496,
+  "lc_boosting_leaves31_1of4_seed442": 3.578192656816948,
+  "lc_route_block_weekend_median_1of4_seed442": 4.505966,
+  "lc_boosting_leaves31_1of2_seed442": 3.42926189516598,
+  "lc_route_block_weekend_median_1of2_seed442": 4.163634,
+  "lc_boosting_leaves31_1of4_seed443": 3.5315037605019524,
+  "lc_route_block_weekend_median_1of4_seed443": 4.525442666666667,
+  "lc_boosting_leaves31_1of2_seed443": 3.4154583917104113,
+  "lc_route_block_weekend_median_1of2_seed443": 4.157357666666667
+ },
+ "metrics": {
+  "global_median": {
+   "n": 25000,
+   "mae_minutes": 6.076355333333333,
+   "p90_absolute_error_minutes": 12.783333333333331,
+   "peak_mae_minutes": 6.219188864126782,
+   "offpeak_mae_minutes": 5.989950996126768,
+   "mean_signed_error_minutes": -2.086131333333333
+  },
+  "route_median": {
+   "n": 25000,
+   "mae_minutes": 3.9342376666666667,
+   "p90_absolute_error_minutes": 8.516666666666667,
+   "peak_mae_minutes": 3.923608015847748,
+   "offpeak_mae_minutes": 3.9406678650146585,
+   "mean_signed_error_minutes": -1.3505863333333332
+  },
+  "route_hour_median": {
+   "n": 25000,
+   "mae_minutes": 3.9298123333333335,
+   "p90_absolute_error_minutes": 8.391666666666664,
+   "peak_mae_minutes": 3.933395238600587,
+   "offpeak_mae_minutes": 3.927644925210246,
+   "mean_signed_error_minutes": -1.1756856666666666
+  },
+  "route_block_weekend_median": {
+   "n": 25000,
+   "mae_minutes": 3.867655,
+   "p90_absolute_error_minutes": 8.266666666666667,
+   "peak_mae_minutes": 3.88378966358909,
+   "offpeak_mae_minutes": 3.8578946523720874,
+   "mean_signed_error_minutes": -1.1212923333333333
+  },
+  "ridge": {
+   "n": 25000,
+   "mae_minutes": 5.733580173347019,
+   "p90_absolute_error_minutes": 11.6664732000218,
+   "peak_mae_minutes": 5.901066951108798,
+   "offpeak_mae_minutes": 5.632262338921314,
+   "mean_signed_error_minutes": -0.5948652153164187
+  },
+  "boosting_leaves15": {
+   "n": 25000,
+   "mae_minutes": 3.4354358228945547,
+   "p90_absolute_error_minutes": 7.04947943411975,
+   "peak_mae_minutes": 3.6017612164475983,
+   "offpeak_mae_minutes": 3.3348205450201034,
+   "mean_signed_error_minutes": -0.4758311475942697
+  },
+  "boosting_leaves31": {
+   "n": 25000,
+   "mae_minutes": 3.324227692740233,
+   "p90_absolute_error_minutes": 6.799826587473846,
+   "peak_mae_minutes": 3.4867149876166956,
+   "offpeak_mae_minutes": 3.225934197226276,
+   "mean_signed_error_minutes": -0.3759540733138509
+  },
+  "route_hour_of_week_median": {
+   "n": 25000,
+   "mae_minutes": 3.8686343333333335,
+   "p90_absolute_error_minutes": 8.266666666666667,
+   "peak_mae_minutes": 3.885605256641551,
+   "offpeak_mae_minutes": 3.858368106824164,
+   "mean_signed_error_minutes": -1.1195603333333333
+  },
+  "route_median_weekly_factor": {
+   "n": 25000,
+   "mae_minutes": 3.60107891223673,
+   "p90_absolute_error_minutes": 7.647999019232354,
+   "peak_mae_minutes": 3.687938367811126,
+   "offpeak_mae_minutes": 3.548534991720743,
+   "mean_signed_error_minutes": -1.2884985524262031
+  },
+  "zones_only": {
+   "n": 25000,
+   "mae_minutes": 3.7290314345850506,
+   "p90_absolute_error_minutes": 7.907800936542943,
+   "peak_mae_minutes": 3.7412829831283556,
+   "offpeak_mae_minutes": 3.7216201010854313,
+   "mean_signed_error_minutes": -1.130611529791635
+  },
+  "no_destination": {
+   "n": 25000,
+   "mae_minutes": 5.861735077911788,
+   "p90_absolute_error_minutes": 11.994648914479422,
+   "peak_mae_minutes": 6.0096359398581045,
+   "offpeak_mae_minutes": 5.772265358317505,
+   "mean_signed_error_minutes": -0.8387884029205533
+  },
+  "no_origin": {
+   "n": 25000,
+   "mae_minutes": 5.746675362168957,
+   "p90_absolute_error_minutes": 11.627192340315837,
+   "peak_mae_minutes": 5.917754759155153,
+   "offpeak_mae_minutes": 5.643184243352694,
+   "mean_signed_error_minutes": -0.7928029114899987
+  },
+  "no_month": {
+   "n": 25000,
+   "mae_minutes": 3.3203250415230956,
+   "p90_absolute_error_minutes": 6.931624848211135,
+   "peak_mae_minutes": 3.4478610845929927,
+   "offpeak_mae_minutes": 3.2431746188584203,
+   "mean_signed_error_minutes": -1.088292730530474
+  },
+  "anchor_route_block_weekend_median": {
+   "n": 25000,
+   "mae_minutes": 3.9801706666666665,
+   "p90_absolute_error_minutes": 8.65,
+   "peak_mae_minutes": 4.003062542007145,
+   "offpeak_mae_minutes": 3.9663226765958357,
+   "mean_signed_error_minutes": -1.4174093333333333
+  },
+  "anchor_boosting_leaves31": {
+   "n": 25000,
+   "mae_minutes": 3.3573807157746436,
+   "p90_absolute_error_minutes": 6.946950627266467,
+   "peak_mae_minutes": 3.4837662827990106,
+   "offpeak_mae_minutes": 3.2809262509822825,
+   "mean_signed_error_minutes": -0.9840631186372868
+  },
+  "anchor_no_month": {
+   "n": 25000,
+   "mae_minutes": 3.3859208806899357,
+   "p90_absolute_error_minutes": 7.147007151678303,
+   "peak_mae_minutes": 3.51512990451581,
+   "offpeak_mae_minutes": 3.307758421197658,
+   "mean_signed_error_minutes": -1.2800084159057301
+  },
+  "lc_boosting_leaves31_1of4_seed441": {
+   "n": 25000,
+   "mae_minutes": 3.5189215793087367,
+   "p90_absolute_error_minutes": 7.229452423121787,
+   "peak_mae_minutes": 3.663026208607989,
+   "offpeak_mae_minutes": 3.4317483160432265,
+   "mean_signed_error_minutes": -0.46100467225743813
+  },
+  "lc_route_block_weekend_median_1of4_seed441": {
+   "n": 25000,
+   "mae_minutes": 4.5258020000000005,
+   "p90_absolute_error_minutes": 10.391666666666666,
+   "peak_mae_minutes": 4.541769252538116,
+   "offpeak_mae_minutes": 4.516142924397081,
+   "mean_signed_error_minutes": -2.0373426666666665
+  },
+  "lc_boosting_leaves31_1of2_seed441": {
+   "n": 25000,
+   "mae_minutes": 3.4245963364928977,
+   "p90_absolute_error_minutes": 6.99752689759335,
+   "peak_mae_minutes": 3.553982922135795,
+   "offpeak_mae_minutes": 3.3463264644692075,
+   "mean_signed_error_minutes": -0.45984909237166177
+  },
+  "lc_route_block_weekend_median_1of2_seed441": {
+   "n": 25000,
+   "mae_minutes": 4.172496,
+   "p90_absolute_error_minutes": 9.24250000000002,
+   "peak_mae_minutes": 4.184051434433478,
+   "offpeak_mae_minutes": 4.16550576704971,
+   "mean_signed_error_minutes": -1.5224386666666667
+  },
+  "lc_boosting_leaves31_1of4_seed442": {
+   "n": 25000,
+   "mae_minutes": 3.578192656816948,
+   "p90_absolute_error_minutes": 7.350407880629085,
+   "peak_mae_minutes": 3.730927170731933,
+   "offpeak_mae_minutes": 3.485798914464704,
+   "mean_signed_error_minutes": -0.49599352822877124
+  },
+  "lc_route_block_weekend_median_1of4_seed442": {
+   "n": 25000,
+   "mae_minutes": 4.505966,
+   "p90_absolute_error_minutes": 10.351666666666704,
+   "peak_mae_minutes": 4.570355336234037,
+   "offpeak_mae_minutes": 4.467014936551753,
+   "mean_signed_error_minutes": -2.012998
+  },
+  "lc_boosting_leaves31_1of2_seed442": {
+   "n": 25000,
+   "mae_minutes": 3.42926189516598,
+   "p90_absolute_error_minutes": 6.996915936017138,
+   "peak_mae_minutes": 3.5803067664432806,
+   "offpeak_mae_minutes": 3.337890268919206,
+   "mean_signed_error_minutes": -0.3695254376718039
+  },
+  "lc_route_block_weekend_median_1of2_seed442": {
+   "n": 25000,
+   "mae_minutes": 4.163634,
+   "p90_absolute_error_minutes": 9.259166666666687,
+   "peak_mae_minutes": 4.19834624500336,
+   "offpeak_mae_minutes": 4.1426355096188825,
+   "mean_signed_error_minutes": -1.5024953333333333
+  },
+  "lc_boosting_leaves31_1of4_seed443": {
+   "n": 25000,
+   "mae_minutes": 3.5315037605019524,
+   "p90_absolute_error_minutes": 7.34517601365437,
+   "peak_mae_minutes": 3.677684318256896,
+   "offpeak_mae_minutes": 3.4430747051174224,
+   "mean_signed_error_minutes": -0.46166571771475307
+  },
+  "lc_route_block_weekend_median_1of4_seed443": {
+   "n": 25000,
+   "mae_minutes": 4.525442666666667,
+   "p90_absolute_error_minutes": 10.333333333333334,
+   "peak_mae_minutes": 4.558762248399307,
+   "offpeak_mae_minutes": 4.5052866405598,
+   "mean_signed_error_minutes": -2.011176
+  },
+  "lc_boosting_leaves31_1of2_seed443": {
+   "n": 25000,
+   "mae_minutes": 3.4154583917104113,
+   "p90_absolute_error_minutes": 6.941939448649373,
+   "peak_mae_minutes": 3.571175735913012,
+   "offpeak_mae_minutes": 3.3212602448001523,
+   "mean_signed_error_minutes": -0.45887834524547844
+  },
+  "lc_route_block_weekend_median_1of2_seed443": {
+   "n": 25000,
+   "mae_minutes": 4.157357666666667,
+   "p90_absolute_error_minutes": 9.166666666666668,
+   "peak_mae_minutes": 4.19170557854894,
+   "offpeak_mae_minutes": 4.136579572446556,
+   "mean_signed_error_minutes": -1.4907376666666667
+  }
+ },
+ "comparisons": {
+  "primary_comparison": {
+   "model": "boosting_leaves31",
+   "comparator": "route_block_weekend_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.867655,
+   "relative_mae_reduction": 0.14050563125712268,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.5434273072597672,
+    "ci95_minutes": [
+     -0.5739316941208537,
+     -0.5129229203986807
+    ],
+    "t_statistic": -34.91791282651068,
+    "df": 24999,
+    "p_value_two_sided": 7.306579028319417e-261,
+    "_p_scipy": 7.306579028300386e-261
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.5923224252406503,
+     -0.4983461352422813
+    ],
+    "relative_reduction_ci95": [
+     0.13011617355843044,
+     0.15233865172630373
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   },
+   "pickup_zone_cluster_bootstrap": {
+    "clusters": 64,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.6450326421245863,
+     -0.46510861299409734
+    ],
+    "relative_reduction_ci95": [
+     0.12296542635529047,
+     0.16247355254629
+    ],
+    "clusters_model_better": 63,
+    "clusters_model_worse": 1,
+    "sign_test_p_value_two_sided": 7.047314121155779e-18
+   },
+   "trip_bootstrap": {
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.5744087745689384,
+     -0.5127164358008631
+    ],
+    "relative_reduction_ci95": [
+     0.13359192898520814,
+     0.1475354326452781
+    ]
+   }
+  },
+  "secondary_month_comparison": {
+   "model": "boosting_leaves31",
+   "comparator": "no_month",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.3203250415230956,
+   "relative_mae_reduction": -0.001175382279846815,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": 0.003902651217137485,
+    "ci95_minutes": [
+     -0.009196404497335706,
+     0.017001706931610676
+    ],
+    "t_statistic": 0.583967757286101,
+    "df": 24999,
+    "p_value_two_sided": 0.5592472738590064,
+    "_p_scipy": 0.5592472738609818
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.020973390784656834,
+     0.028107829143121554
+    ],
+    "relative_reduction_ci95": [
+     -0.008652176161580238,
+     0.006192071798553771
+    ],
+    "clusters_model_better": 12,
+    "clusters_model_worse": 18,
+    "sign_test_p_value_two_sided": 0.361594608053565
+   }
+  },
+  "comparisons_with_primary_model/global_median": {
+   "model": "boosting_leaves31",
+   "comparator": "global_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 6.076355333333333,
+   "relative_mae_reduction": 0.45292407859949047,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -2.7521276405931,
+    "ci95_minutes": [
+     -2.8054591275916607,
+     -2.6987961535945395
+    ],
+    "t_statistic": -101.14723092525138,
+    "df": 24999,
+    "p_value_two_sided": 0.0,
+    "_p_scipy": 0.0
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -2.818837696932485,
+     -2.681434758904781
+    ],
+    "relative_reduction_ci95": [
+     0.4450382673803565,
+     0.46095497507563343
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "comparisons_with_primary_model/route_median": {
+   "model": "boosting_leaves31",
+   "comparator": "route_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.9342376666666667,
+   "relative_mae_reduction": 0.15505163277115186,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.6100099739264339,
+    "ci95_minutes": [
+     -0.6418045028299475,
+     -0.5782154450229202
+    ],
+    "t_statistic": -37.60569852035498,
+    "df": 24999,
+    "p_value_two_sided": 4.1959810443178185e-301,
+    "_p_scipy": 4.195981044295467e-301
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.6723771459893149,
+     -0.5506594989319386
+    ],
+    "relative_reduction_ci95": [
+     0.14333996809306299,
+     0.16733213994815202
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "comparisons_with_primary_model/route_hour_median": {
+   "model": "boosting_leaves31",
+   "comparator": "route_hour_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.9298123333333335,
+   "relative_mae_reduction": 0.15410014250716986,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.6055846405931005,
+    "ci95_minutes": [
+     -0.6371246313800116,
+     -0.5740446498061893
+    ],
+    "t_statistic": -37.634175692958166,
+    "df": 24999,
+    "p_value_two_sided": 1.5212045493078687e-301,
+    "_p_scipy": 1.5212045493022019e-301
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.6602177287585806,
+     -0.553135724009102
+    ],
+    "relative_reduction_ci95": [
+     0.14290829852693562,
+     0.16608131973089754
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "comparisons_with_primary_model/route_block_weekend_median": {
+   "model": "boosting_leaves31",
+   "comparator": "route_block_weekend_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.867655,
+   "relative_mae_reduction": 0.14050563125712268,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.5434273072597672,
+    "ci95_minutes": [
+     -0.5739316941208537,
+     -0.5129229203986807
+    ],
+    "t_statistic": -34.91791282651068,
+    "df": 24999,
+    "p_value_two_sided": 7.306579028319417e-261,
+    "_p_scipy": 7.306579028300386e-261
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.5923224252406503,
+     -0.4983461352422813
+    ],
+    "relative_reduction_ci95": [
+     0.13011617355843044,
+     0.15233865172630373
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "comparisons_with_primary_model/ridge": {
+   "model": "boosting_leaves31",
+   "comparator": "ridge",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 5.733580173347019,
+   "relative_mae_reduction": 0.42021780593682867,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -2.409352480606787,
+    "ci95_minutes": [
+     -2.4570666081371817,
+     -2.3616383530763922
+    ],
+    "t_statistic": -98.9743075691388,
+    "df": 24999,
+    "p_value_two_sided": 0.0,
+    "_p_scipy": 0.0
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -2.465667596814301,
+     -2.351416168802096
+    ],
+    "relative_reduction_ci95": [
+     0.41088736298165984,
+     0.42959906868499514
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "comparisons_with_primary_model/boosting_leaves15": {
+   "model": "boosting_leaves31",
+   "comparator": "boosting_leaves15",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.4354358228945547,
+   "relative_mae_reduction": 0.03237089437479934,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.11120813015432163,
+    "ci95_minutes": [
+     -0.12356797797885861,
+     -0.09884828232978464
+    ],
+    "t_statistic": -17.63569313663443,
+    "df": 24999,
+    "p_value_two_sided": 3.442544928064838e-69,
+    "_p_scipy": 3.44254492805498e-69
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.12871745153566425,
+     -0.09311830899320427
+    ],
+    "relative_reduction_ci95": [
+     0.027924373823808774,
+     0.036428582411714185
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/feature_controls/zones_only": {
+   "model": "boosting_leaves31",
+   "comparator": "zones_only",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.7290314345850506,
+   "relative_mae_reduction": 0.10855466062593333,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.40480374184481754,
+    "ci95_minutes": [
+     -0.4305830087608917,
+     -0.3790244749287434
+    ],
+    "t_statistic": -30.77818981208574,
+    "df": 24999,
+    "p_value_two_sided": 3.3116072113124314e-204,
+    "_p_scipy": 3.31160721129706e-204
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.46469369984513487,
+     -0.3463594031500328
+    ],
+    "relative_reduction_ci95": [
+     0.09539036543252502,
+     0.12107471525067146
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/feature_controls/no_destination": {
+   "model": "boosting_leaves31",
+   "comparator": "no_destination",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 5.861735077911788,
+   "relative_mae_reduction": 0.4328935633296358,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -2.5375073851715557,
+    "ci95_minutes": [
+     -2.586870968375289,
+     -2.4881438019678224
+    ],
+    "t_statistic": -100.75573064138034,
+    "df": 24999,
+    "p_value_two_sided": 0.0,
+    "_p_scipy": 0.0
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -2.596598703913251,
+     -2.4814398332059877
+    ],
+    "relative_reduction_ci95": [
+     0.42334933451389267,
+     0.4426804731025802
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/feature_controls/no_origin": {
+   "model": "boosting_leaves31",
+   "comparator": "no_origin",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 5.746675362168957,
+   "relative_mae_reduction": 0.42153897980317157,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -2.422447669428724,
+    "ci95_minutes": [
+     -2.471216832996257,
+     -2.373678505861191
+    ],
+    "t_statistic": -97.35947322934148,
+    "df": 24999,
+    "p_value_two_sided": 0.0,
+    "_p_scipy": 0.0
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -2.4809967151672216,
+     -2.3611025775168706
+    ],
+    "relative_reduction_ci95": [
+     0.4124331649309076,
+     0.4309885149902385
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/anchor_january_april_training/booster_vs_baseline": {
+   "model": "anchor_boosting_leaves31",
+   "comparator": "anchor_route_block_weekend_median",
+   "mae_model_minutes": 3.3573807157746436,
+   "mae_comparator_minutes": 3.9801706666666665,
+   "relative_mae_reduction": 0.15647317742120848,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.6227899508920233,
+    "ci95_minutes": [
+     -0.6528295865431091,
+     -0.5927503152409375
+    ],
+    "t_statistic": -40.63647742288957,
+    "df": 24999,
+    "p_value_two_sided": 0.0,
+    "_p_scipy": 0.0
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.6642529086789601,
+     -0.5820455552352967
+    ],
+    "relative_reduction_ci95": [
+     0.14703566542489957,
+     0.1672987741323427
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/anchor_january_april_training/primary_booster_vs_anchor_booster": {
+   "model": "boosting_leaves31",
+   "comparator": "anchor_boosting_leaves31",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.3573807157746436,
+   "relative_mae_reduction": 0.009874668928263275,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.033153023034410554,
+    "ci95_minutes": [
+     -0.04690684445054069,
+     -0.019399201618280418
+    ],
+    "t_statistic": -4.724641636252014,
+    "df": 24999,
+    "p_value_two_sided": 2.317740907090194e-06,
+    "_p_scipy": 2.317740907077754e-06
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.057823594493467766,
+     -0.009511436875883999
+    ],
+    "relative_reduction_ci95": [
+     0.002919488437855522,
+     0.016889938453692133
+    ],
+    "clusters_model_better": 20,
+    "clusters_model_worse": 10,
+    "sign_test_p_value_two_sided": 0.09873714670538902
+   }
+  },
+  "exploratory/month_input_january_april_training/anchor_booster_vs_anchor_no_month": {
+   "model": "anchor_boosting_leaves31",
+   "comparator": "anchor_no_month",
+   "mae_model_minutes": 3.3573807157746436,
+   "mae_comparator_minutes": 3.3859208806899357,
+   "relative_mae_reduction": 0.008429070235532632,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.028540164915292262,
+    "ci95_minutes": [
+     -0.037024469167561164,
+     -0.02005586066302336
+    ],
+    "t_statistic": -6.593399072130362,
+    "df": 24999,
+    "p_value_two_sided": 4.3843811990903706e-11,
+    "_p_scipy": 4.3843811990739723e-11
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.04384570126464313,
+     -0.012053352031227484
+    ],
+    "relative_reduction_ci95": [
+     0.003638418555636955,
+     0.01264764358126263
+    ],
+    "clusters_model_better": 23,
+    "clusters_model_worse": 7,
+    "sign_test_p_value_two_sided": 0.005222879350185394
+   }
+  },
+  "exploratory/cyclical_baseline/primary_model_vs_cyclical": {
+   "model": "boosting_leaves31",
+   "comparator": "route_hour_of_week_median",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.8686343333333335,
+   "relative_mae_reduction": 0.1407232097131348,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.5444066405931005,
+    "ci95_minutes": [
+     -0.5749128617008595,
+     -0.5139004194853415
+    ],
+    "t_statistic": -34.97873658203716,
+    "df": 24999,
+    "p_value_two_sided": 9.612201604300311e-262,
+    "_p_scipy": 9.612201604252913e-262
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.5933593261942938,
+     -0.4995968330096518
+    ],
+    "relative_reduction_ci95": [
+     0.1303548963185311,
+     0.15246662393184185
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/cyclical_baseline/cyclical_vs_primary_comparator": {
+   "model": "route_hour_of_week_median",
+   "comparator": "route_block_weekend_median",
+   "mae_model_minutes": 3.8686343333333335,
+   "mae_comparator_minutes": 3.867655,
+   "relative_mae_reduction": -0.00025321114042831105,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": 0.0009793333333333336,
+    "ci95_minutes": [
+     -0.0003403920902773571,
+     0.0022990587569440245
+    ],
+    "t_statistic": 1.454507858805342,
+    "df": 24999,
+    "p_value_two_sided": 0.14581811120054622,
+    "_p_scipy": 0.14581811120415136
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.00037466915314599605,
+     0.002401839203379868
+    ],
+    "relative_reduction_ci95": [
+     -0.0006143706973898211,
+     9.807368639237188e-05
+    ],
+    "clusters_model_better": 14,
+    "clusters_model_worse": 15,
+    "sign_test_p_value_two_sided": 1.0
+   }
+  },
+  "exploratory/pooled_weekly_cycle_baseline/primary_model_vs_pooled_weekly": {
+   "model": "boosting_leaves31",
+   "comparator": "route_median_weekly_factor",
+   "mae_model_minutes": 3.324227692740233,
+   "mae_comparator_minutes": 3.60107891223673,
+   "relative_mae_reduction": 0.07688007573389632,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.27685121949649727,
+    "ci95_minutes": [
+     -0.30368843949264546,
+     -0.2500139995003491
+    ],
+    "t_statistic": -20.219854825355945,
+    "df": 24999,
+    "p_value_two_sided": 3.449371233121023e-90,
+    "_p_scipy": 3.4493712331091187e-90
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.3242774452919864,
+     -0.23189226231443308
+    ],
+    "relative_reduction_ci95": [
+     0.06471938992332561,
+     0.08949372103803188
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_primary_comparator": {
+   "model": "route_median_weekly_factor",
+   "comparator": "route_block_weekend_median",
+   "mae_model_minutes": 3.60107891223673,
+   "mae_comparator_minutes": 3.867655,
+   "relative_mae_reduction": 0.06892447432960547,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.2665760877632699,
+    "ci95_minutes": [
+     -0.2868503108874561,
+     -0.2463018646390837
+    ],
+    "t_statistic": -25.77187918880089,
+    "df": 24999,
+    "p_value_two_sided": 1.4175655725220098e-144,
+    "_p_scipy": 1.4175655725144958e-144
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.3052387768132095,
+     -0.22826569652265274
+    ],
+    "relative_reduction_ci95": [
+     0.059408656854864024,
+     0.07817770840509818
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  },
+  "exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_route_median": {
+   "model": "route_median_weekly_factor",
+   "comparator": "route_median",
+   "mae_model_minutes": 3.60107891223673,
+   "mae_comparator_minutes": 3.9342376666666667,
+   "relative_mae_reduction": 0.08468190858235813,
+   "paired_by_trip": {
+    "n": 25000,
+    "mean_difference_minutes": -0.33315875442993653,
+    "ci95_minutes": [
+     -0.35224913349709114,
+     -0.3140683753627819
+    ],
+    "t_statistic": -34.20627605176829,
+    "df": 24999,
+    "p_value_two_sided": 1.166303559962835e-250,
+    "_p_scipy": 1.1663035599585352e-250
+   },
+   "day_cluster_bootstrap": {
+    "clusters": 30,
+    "draws": 10000,
+    "seed": 4411025,
+    "difference_ci95_minutes": [
+     -0.3921598372080863,
+     -0.2721775507187469
+    ],
+    "relative_reduction_ci95": [
+     0.07077292294692898,
+     0.09738930493685627
+    ],
+    "clusters_model_better": 30,
+    "clusters_model_worse": 0,
+    "sign_test_p_value_two_sided": 1.862645149230957e-09
+   }
+  }
+ },
+ "pairwise": [
+  {
+   "model_a": "global_median",
+   "model_b": "route_median",
+   "mean_difference_a_minus_b_minutes": 2.1421176666666666,
+   "ci95_minutes": [
+    2.0916862039955317,
+    2.1925491293378014
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "route_hour_median",
+   "mean_difference_a_minus_b_minutes": 2.146543,
+   "ci95_minutes": [
+    2.095103633605613,
+    2.197982366394387
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_hour_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 2.2087003333333333,
+   "ci95_minutes": [
+    2.1574617641076363,
+    2.25993890255903
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": 0.34277515998631347,
+   "ci95_minutes": [
+    0.3104506596372908,
+    0.37509966033533615
+   ],
+   "p_value_two_sided": 3.789566784787806e-95,
+   "holm_adjusted_p_value": 1.894783392393903e-94,
+   "significantly_better": "ridge"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 2.6409195104387786,
+   "ci95_minutes": [
+    2.591077740181921,
+    2.6907612806956362
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 2.7521276405931,
+   "ci95_minutes": [
+    2.6987961535945395,
+    2.8054591275916607
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "route_hour_median",
+   "mean_difference_a_minus_b_minutes": 0.004425333333333327,
+   "ci95_minutes": [
+    -0.009891133453563905,
+    0.01874180012023056
+   ],
+   "p_value_two_sided": 0.5446067599495167,
+   "holm_adjusted_p_value": 0.5446067599495167,
+   "significantly_better": null
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 0.06658266666666668,
+   "ci95_minutes": [
+    0.05203173096835228,
+    0.08113360236498107
+   ],
+   "p_value_two_sided": 3.199657029197899e-19,
+   "holm_adjusted_p_value": 9.598971087593697e-19,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.7993425066803532,
+   "ci95_minutes": [
+    -1.8515200921454622,
+    -1.7471649212152442
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_median"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.4988018437721122,
+   "ci95_minutes": [
+    0.46810974242163933,
+    0.5294939451225851
+   ],
+   "p_value_two_sided": 2.6321392780384323e-218,
+   "holm_adjusted_p_value": 2.105711422430746e-217,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.6100099739264339,
+   "ci95_minutes": [
+    0.5782154450229202,
+    0.6418045028299475
+   ],
+   "p_value_two_sided": 4.1959810443178185e-301,
+   "holm_adjusted_p_value": 4.195981044317818e-300,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 0.06215733333333334,
+   "ci95_minutes": [
+    0.04826504511064171,
+    0.07604962155602497
+   ],
+   "p_value_two_sided": 1.9022525702238654e-18,
+   "holm_adjusted_p_value": 3.804505140447731e-18,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.8037678400136865,
+   "ci95_minutes": [
+    -1.856000953143201,
+    -1.751534726884172
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_hour_median"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.49437651043877884,
+   "ci95_minutes": [
+    0.46361763391171606,
+    0.5251353869658416
+   ],
+   "p_value_two_sided": 1.1737916840485016e-213,
+   "holm_adjusted_p_value": 8.216541788339512e-213,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.6055846405931005,
+   "ci95_minutes": [
+    0.5740446498061893,
+    0.6371246313800116
+   ],
+   "p_value_two_sided": 1.5212045493078687e-301,
+   "holm_adjusted_p_value": 1.6733250042386557e-300,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.86592517334702,
+   "ci95_minutes": [
+    -1.9178420724717289,
+    -1.814008274222311
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.43221917710544555,
+   "ci95_minutes": [
+    0.4023808581789129,
+    0.4620574960319782
+   ],
+   "p_value_two_sided": 1.4866947357978296e-174,
+   "holm_adjusted_p_value": 8.920168414786978e-174,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.5434273072597672,
+   "ci95_minutes": [
+    0.5129229203986807,
+    0.5739316941208537
+   ],
+   "p_value_two_sided": 7.306579028319417e-261,
+   "holm_adjusted_p_value": 6.575921125487476e-260,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "ridge",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 2.2981443504524655,
+   "ci95_minutes": [
+    2.253848607050174,
+    2.3424400938547567
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "ridge",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 2.409352480606787,
+   "ci95_minutes": [
+    2.3616383530763922,
+    2.4570666081371817
+   ],
+   "p_value_two_sided": 0.0,
+   "holm_adjusted_p_value": 0.0,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "boosting_leaves15",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.11120813015432163,
+   "ci95_minutes": [
+    0.09884828232978464,
+    0.12356797797885861
+   ],
+   "p_value_two_sided": 3.442544928064838e-69,
+   "holm_adjusted_p_value": 1.3770179712259352e-68,
+   "significantly_better": "boosting_leaves31"
+  }
+ ],
+ "table2": [
+  {
+   "model_a": "global_median",
+   "model_b": "route_median",
+   "mean_difference_a_minus_b_minutes": 2.1421176666666666,
+   "day_bootstrap_ci95_minutes": [
+    2.0780718367828617,
+    2.2060782920443955
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "route_hour_median",
+   "mean_difference_a_minus_b_minutes": 2.146543,
+   "day_bootstrap_ci95_minutes": [
+    2.0751119342945405,
+    2.2167061374254717
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_hour_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 2.2087003333333333,
+   "day_bootstrap_ci95_minutes": [
+    2.136288592196209,
+    2.27774184022002
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": 0.34277515998631347,
+   "day_bootstrap_ci95_minutes": [
+    0.30114633551599745,
+    0.3873184825157932
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "ridge"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 2.6409195104387786,
+   "day_bootstrap_ci95_minutes": [
+    2.5781588166936067,
+    2.699872859936506
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "global_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 2.7521276405931,
+   "day_bootstrap_ci95_minutes": [
+    2.681434758904781,
+    2.818837696932485
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "route_hour_median",
+   "mean_difference_a_minus_b_minutes": 0.004425333333333327,
+   "day_bootstrap_ci95_minutes": [
+    -0.022063869922654397,
+    0.02973983315425324
+   ],
+   "bootstrap_p_value_two_sided": 0.7495250474952505,
+   "dates": 30,
+   "dates_a_lower": 16,
+   "dates_b_lower": 14,
+   "sign_test_p_value_two_sided": 0.855535551905632,
+   "bootstrap_p_holm": 0.7495250474952505,
+   "sign_test_p_holm": 0.855535551905632,
+   "significant_bootstrap_holm": false,
+   "significant_sign_test_holm": false,
+   "significantly_better": null
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 0.06658266666666668,
+   "day_bootstrap_ci95_minutes": [
+    0.03318158555569629,
+    0.0995164811929826
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 9,
+   "dates_b_lower": 21,
+   "sign_test_p_value_two_sided": 0.04277394525706768,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 0.08554789051413536,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": false,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.7993425066803532,
+   "day_bootstrap_ci95_minutes": [
+    -1.876534059095434,
+    -1.7226642705208792
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 30,
+   "dates_b_lower": 0,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_median"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.4988018437721122,
+   "day_bootstrap_ci95_minutes": [
+    0.4470017049365409,
+    0.5536143682916431
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.6100099739264339,
+   "day_bootstrap_ci95_minutes": [
+    0.5506594989319386,
+    0.6723771459893149
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "route_block_weekend_median",
+   "mean_difference_a_minus_b_minutes": 0.06215733333333334,
+   "day_bootstrap_ci95_minutes": [
+    0.04667572396648511,
+    0.07756413184005141
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 3,
+   "dates_b_lower": 27,
+   "sign_test_p_value_two_sided": 8.430331945419312e-06,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 2.5290995836257935e-05,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.8037678400136865,
+   "day_bootstrap_ci95_minutes": [
+    -1.8830063286963525,
+    -1.7259294835320311
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 30,
+   "dates_b_lower": 0,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_hour_median"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.49437651043877884,
+   "day_bootstrap_ci95_minutes": [
+    0.44516163839635403,
+    0.5473395490374858
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_hour_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.6055846405931005,
+   "day_bootstrap_ci95_minutes": [
+    0.5531357240091019,
+    0.6602177287585806
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "ridge",
+   "mean_difference_a_minus_b_minutes": -1.86592517334702,
+   "day_bootstrap_ci95_minutes": [
+    -1.9414578343719384,
+    -1.7901989859884635
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 30,
+   "dates_b_lower": 0,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "route_block_weekend_median"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 0.43221917710544555,
+   "day_bootstrap_ci95_minutes": [
+    0.3874538373086205,
+    0.4816473083015155
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "route_block_weekend_median",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.5434273072597672,
+   "day_bootstrap_ci95_minutes": [
+    0.4983461352422813,
+    0.5923224252406502
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "ridge",
+   "model_b": "boosting_leaves15",
+   "mean_difference_a_minus_b_minutes": 2.2981443504524655,
+   "day_bootstrap_ci95_minutes": [
+    2.2451863745796254,
+    2.350878128556529
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves15"
+  },
+  {
+   "model_a": "ridge",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 2.409352480606787,
+   "day_bootstrap_ci95_minutes": [
+    2.351416168802096,
+    2.465667596814301
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  },
+  {
+   "model_a": "boosting_leaves15",
+   "model_b": "boosting_leaves31",
+   "mean_difference_a_minus_b_minutes": 0.11120813015432163,
+   "day_bootstrap_ci95_minutes": [
+    0.09311830899320427,
+    0.12871745153566425
+   ],
+   "bootstrap_p_value_two_sided": 0.00019998000199980003,
+   "dates": 30,
+   "dates_a_lower": 0,
+   "dates_b_lower": 30,
+   "sign_test_p_value_two_sided": 1.862645149230957e-09,
+   "bootstrap_p_holm": 0.004199580041995801,
+   "sign_test_p_holm": 3.91155481338501e-08,
+   "significant_bootstrap_holm": true,
+   "significant_sign_test_holm": true,
+   "significantly_better": "boosting_leaves31"
+  }
+ ],
+ "learning_curve": [
+  {
+   "fraction": "1/4",
+   "primary_model_mae_mean": 3.542872665542546,
+   "primary_model_mae_min": 3.5189215793087367,
+   "primary_model_mae_max": 3.578192656816948,
+   "comparator_mae_mean": 4.519070222222222,
+   "comparator_mae_min": 4.505966,
+   "comparator_mae_max": 4.5258020000000005,
+   "mean_difference_minutes": -0.9761975566796767
+  },
+  {
+   "fraction": "1/2",
+   "primary_model_mae_mean": 3.423105541123096,
+   "primary_model_mae_min": 3.4154583917104113,
+   "primary_model_mae_max": 3.42926189516598,
+   "comparator_mae_mean": 4.164495888888889,
+   "comparator_mae_min": 4.157357666666667,
+   "comparator_mae_max": 4.172496,
+   "mean_difference_minutes": -0.7413903477657926
+  },
+  {
+   "fraction": "1/1",
+   "primary_model_mae_mean": 3.324227692740233,
+   "comparator_mae_mean": 3.867655,
+   "mean_difference_minutes": -0.5434273072597668
+  }
+ ],
+ "test_sample": {
+  "rows": 25000,
+  "pickup_dates": 30,
+  "pickup_zones": 64,
+  "duplicate_trip_keys": 3,
+  "routes_unseen_in_primary_training": 74
+ },
+ "t_critical": {
+  "mine": 1.9600588837034971,
+  "scipy": 1.960058883701574
+ },
+ "reproduction": {
+  "weekly_factor": {
+   "slots_with_factor": 168,
+   "min_trips": 23,
+   "median_trips": 830.5,
+   "max_trips": 1657,
+   "factor_min": 0.6078431372549019,
+   "factor_max": 1.2407894736842107,
+   "training_rows": 124989,
+   "max_abs_factor_difference_vs_results": 0.0
+  },
+  "fit_seconds": 6.630008457694203,
+  "max_abs_difference_vs_stored_predictions": {
+   "global_median": 0.0,
+   "route_median": 0.0,
+   "route_hour_median": 0.0,
+   "route_block_weekend_median": 0.0,
+   "route_hour_of_week_median": 0.0,
+   "anchor_route_block_weekend_median": 0.0,
+   "route_median_weekly_factor": 0.0,
+   "ridge": 0.0,
+   "boosting_leaves15": 0.0,
+   "boosting_leaves31": 0.0,
+   "no_month": 0.0,
+   "anchor_boosting_leaves31": 0.0,
+   "anchor_no_month": 0.0
+  },
+  "month_diagnostic_max_abs_change": 0.0,
+  "training_structure": {
+   "distinct_routes": 3510,
+   "median_trips_per_route": 15.0,
+   "max_trips_per_route": 1051,
+   "route_how_cells": 83884,
+   "cells_with_10_plus": 157,
+   "trips_in_cells_with_10_plus": 1954
+  }
+ },
+ "may_dry_run": {
+  "boosting_leaves31": {
+   "mae": 3.662257324901521,
+   "mse": -1.5118496340069527
+  },
+  "route_block_weekend_median": {
+   "mae": 4.303245666666666,
+   "mse": -1.977621
+  },
+  "route_median_weekly_factor": {
+   "mae": 3.999645199099928,
+   "mse": -2.031002300487174
+  },
+  "reduction_vs_comparator": 0.1489546243502432,
+  "reduction_vs_pooled": 0.08435445080836979,
+  "rows": 25000,
+  "months": [
+   5
+  ]
+ },
+ "run_summary_claims": [
+  {
+   "claim": "test trips",
+   "printed_in_run_summary": "25000",
+   "recomputed": "25000",
+   "ok": true
+  },
+  {
+   "claim": "test pickup dates",
+   "printed_in_run_summary": "30",
+   "recomputed": "30",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 MAE",
+   "printed_in_run_summary": "3.324",
+   "recomputed": "3.324",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 MAE (6 d.p.)",
+   "printed_in_run_summary": "3.324228",
+   "recomputed": "3.324228",
+   "ok": true
+  },
+  {
+   "claim": "comparator MAE",
+   "printed_in_run_summary": "3.868",
+   "recomputed": "3.868",
+   "ok": true
+  },
+  {
+   "claim": "comparator MAE (6 d.p.)",
+   "printed_in_run_summary": "3.867655",
+   "recomputed": "3.867655",
+   "ok": true
+  },
+  {
+   "claim": "relative reduction",
+   "printed_in_run_summary": "14.1%",
+   "recomputed": "14.1%",
+   "ok": true
+  },
+  {
+   "claim": "relative reduction (5 d.p.)",
+   "printed_in_run_summary": "0.14051",
+   "recomputed": "0.14051",
+   "ok": true
+  },
+  {
+   "claim": "paired mean difference",
+   "printed_in_run_summary": "-0.543",
+   "recomputed": "-0.543",
+   "ok": true
+  },
+  {
+   "claim": "paired mean difference (5 d.p.)",
+   "printed_in_run_summary": "-0.54343",
+   "recomputed": "-0.54343",
+   "ok": true
+  },
+  {
+   "claim": "t-interval low",
+   "printed_in_run_summary": "-0.574",
+   "recomputed": "-0.574",
+   "ok": true
+  },
+  {
+   "claim": "t-interval high",
+   "printed_in_run_summary": "-0.513",
+   "recomputed": "-0.513",
+   "ok": true
+  },
+  {
+   "claim": "t statistic",
+   "printed_in_run_summary": "-34.92",
+   "recomputed": "-34.92",
+   "ok": true
+  },
+  {
+   "claim": "df",
+   "printed_in_run_summary": "24999",
+   "recomputed": "24999",
+   "ok": true
+  },
+  {
+   "claim": "two-sided p",
+   "printed_in_run_summary": "7.3e-261",
+   "recomputed": "7.3e-261",
+   "ok": true
+  },
+  {
+   "claim": "trip bootstrap difference low",
+   "printed_in_run_summary": "-0.574",
+   "recomputed": "-0.574",
+   "ok": true
+  },
+  {
+   "claim": "trip bootstrap difference high",
+   "printed_in_run_summary": "-0.513",
+   "recomputed": "-0.513",
+   "ok": true
+  },
+  {
+   "claim": "trip bootstrap reduction low",
+   "printed_in_run_summary": "13.4%",
+   "recomputed": "13.4%",
+   "ok": true
+  },
+  {
+   "claim": "trip bootstrap reduction high",
+   "printed_in_run_summary": "14.8%",
+   "recomputed": "14.8%",
+   "ok": true
+  },
+  {
+   "claim": "R1 day interval low",
+   "printed_in_run_summary": "-0.592",
+   "recomputed": "-0.592",
+   "ok": true
+  },
+  {
+   "claim": "R1 day interval high",
+   "printed_in_run_summary": "-0.498",
+   "recomputed": "-0.498",
+   "ok": true
+  },
+  {
+   "claim": "R1 days boosting better",
+   "printed_in_run_summary": "30",
+   "recomputed": "30",
+   "ok": true
+  },
+  {
+   "claim": "R1 days",
+   "printed_in_run_summary": "30",
+   "recomputed": "30",
+   "ok": true
+  },
+  {
+   "claim": "R1 sign test p",
+   "printed_in_run_summary": "1.9e-09",
+   "recomputed": "1.9e-09",
+   "ok": true
+  },
+  {
+   "claim": "R2 zone interval low",
+   "printed_in_run_summary": "-0.645",
+   "recomputed": "-0.645",
+   "ok": true
+  },
+  {
+   "claim": "R2 zone interval high",
+   "printed_in_run_summary": "-0.465",
+   "recomputed": "-0.465",
+   "ok": true
+  },
+  {
+   "claim": "R2 zones boosting better",
+   "printed_in_run_summary": "63",
+   "recomputed": "63",
+   "ok": true
+  },
+  {
+   "claim": "R2 zones",
+   "printed_in_run_summary": "64",
+   "recomputed": "64",
+   "ok": true
+  },
+  {
+   "claim": "R2 sign test p",
+   "printed_in_run_summary": "< 1e-16",
+   "recomputed": "< 1e-16",
+   "ok": true
+  },
+  {
+   "claim": "pooled baseline MAE",
+   "printed_in_run_summary": "3.601",
+   "recomputed": "3.601",
+   "ok": true
+  },
+  {
+   "claim": "reduction vs pooled baseline",
+   "printed_in_run_summary": "7.7%",
+   "recomputed": "7.7%",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus pooled",
+   "printed_in_run_summary": "-0.277",
+   "recomputed": "-0.277",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus pooled t low",
+   "printed_in_run_summary": "-0.304",
+   "recomputed": "-0.304",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus pooled t high",
+   "printed_in_run_summary": "-0.250",
+   "recomputed": "-0.250",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus pooled day low",
+   "printed_in_run_summary": "-0.324",
+   "recomputed": "-0.324",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus pooled day high",
+   "printed_in_run_summary": "-0.232",
+   "recomputed": "-0.232",
+   "ok": true
+  },
+  {
+   "claim": "month: with month MAE",
+   "printed_in_run_summary": "3.324",
+   "recomputed": "3.324",
+   "ok": true
+  },
+  {
+   "claim": "month: without month MAE",
+   "printed_in_run_summary": "3.320",
+   "recomputed": "3.320",
+   "ok": true
+  },
+  {
+   "claim": "month: difference",
+   "printed_in_run_summary": "0.004",
+   "recomputed": "0.004",
+   "ok": true
+  },
+  {
+   "claim": "month: t low",
+   "printed_in_run_summary": "-0.009",
+   "recomputed": "-0.009",
+   "ok": true
+  },
+  {
+   "claim": "month: t high",
+   "printed_in_run_summary": "0.017",
+   "recomputed": "0.017",
+   "ok": true
+  },
+  {
+   "claim": "month: p",
+   "printed_in_run_summary": "0.559",
+   "recomputed": "0.559",
+   "ok": true
+  },
+  {
+   "claim": "month: day low",
+   "printed_in_run_summary": "-0.021",
+   "recomputed": "-0.021",
+   "ok": true
+  },
+  {
+   "claim": "month: day high",
+   "printed_in_run_summary": "0.028",
+   "recomputed": "0.028",
+   "ok": true
+  },
+  {
+   "claim": "global_median MAE",
+   "printed_in_run_summary": "6.076",
+   "recomputed": "6.076",
+   "ok": true
+  },
+  {
+   "claim": "route_median MAE",
+   "printed_in_run_summary": "3.934",
+   "recomputed": "3.934",
+   "ok": true
+  },
+  {
+   "claim": "route_hour_median MAE",
+   "printed_in_run_summary": "3.930",
+   "recomputed": "3.930",
+   "ok": true
+  },
+  {
+   "claim": "route_block_weekend_median MAE",
+   "printed_in_run_summary": "3.868",
+   "recomputed": "3.868",
+   "ok": true
+  },
+  {
+   "claim": "ridge MAE",
+   "printed_in_run_summary": "5.734",
+   "recomputed": "5.734",
+   "ok": true
+  },
+  {
+   "claim": "boosting_leaves15 MAE",
+   "printed_in_run_summary": "3.435",
+   "recomputed": "3.435",
+   "ok": true
+  },
+  {
+   "claim": "boosting_leaves31 MAE",
+   "printed_in_run_summary": "3.324",
+   "recomputed": "3.324",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus global_median",
+   "printed_in_run_summary": "-2.752",
+   "recomputed": "-2.752",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus global_median day low",
+   "printed_in_run_summary": "-2.819",
+   "recomputed": "-2.819",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus global_median day high",
+   "printed_in_run_summary": "-2.681",
+   "recomputed": "-2.681",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_median",
+   "printed_in_run_summary": "-0.610",
+   "recomputed": "-0.610",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_median day low",
+   "printed_in_run_summary": "-0.672",
+   "recomputed": "-0.672",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_median day high",
+   "printed_in_run_summary": "-0.551",
+   "recomputed": "-0.551",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_hour_median",
+   "printed_in_run_summary": "-0.606",
+   "recomputed": "-0.606",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_hour_median day low",
+   "printed_in_run_summary": "-0.660",
+   "recomputed": "-0.660",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_hour_median day high",
+   "printed_in_run_summary": "-0.553",
+   "recomputed": "-0.553",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_block_weekend_median",
+   "printed_in_run_summary": "-0.543",
+   "recomputed": "-0.543",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_block_weekend_median day low",
+   "printed_in_run_summary": "-0.592",
+   "recomputed": "-0.592",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus route_block_weekend_median day high",
+   "printed_in_run_summary": "-0.498",
+   "recomputed": "-0.498",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus ridge",
+   "printed_in_run_summary": "-2.409",
+   "recomputed": "-2.409",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus ridge day low",
+   "printed_in_run_summary": "-2.466",
+   "recomputed": "-2.466",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus ridge day high",
+   "printed_in_run_summary": "-2.351",
+   "recomputed": "-2.351",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus boosting_leaves15",
+   "printed_in_run_summary": "-0.111",
+   "recomputed": "-0.111",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus boosting_leaves15 day low",
+   "printed_in_run_summary": "-0.129",
+   "recomputed": "-0.129",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 minus boosting_leaves15 day high",
+   "printed_in_run_summary": "-0.093",
+   "recomputed": "-0.093",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 p90",
+   "printed_in_run_summary": "6.800",
+   "recomputed": "6.800",
+   "ok": true
+  },
+  {
+   "claim": "comparator p90",
+   "printed_in_run_summary": "8.267",
+   "recomputed": "8.267",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 peak MAE",
+   "printed_in_run_summary": "3.487",
+   "recomputed": "3.487",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 off-peak MAE",
+   "printed_in_run_summary": "3.226",
+   "recomputed": "3.226",
+   "ok": true
+  },
+  {
+   "claim": "comparator peak MAE",
+   "printed_in_run_summary": "3.884",
+   "recomputed": "3.884",
+   "ok": true
+  },
+  {
+   "claim": "comparator off-peak MAE",
+   "printed_in_run_summary": "3.858",
+   "recomputed": "3.858",
+   "ok": true
+  },
+  {
+   "claim": "boosting-31 mean signed error",
+   "printed_in_run_summary": "-0.376",
+   "recomputed": "-0.376",
+   "ok": true
+  },
+  {
+   "claim": "comparator mean signed error",
+   "printed_in_run_summary": "-1.121",
+   "recomputed": "-1.121",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: boosting-31 mean signed error",
+   "printed_in_run_summary": "-1.512",
+   "recomputed": "-1.512",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: comparator mean signed error",
+   "printed_in_run_summary": "-1.978",
+   "recomputed": "-1.978",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: boosting-31 MAE",
+   "printed_in_run_summary": "3.662",
+   "recomputed": "3.662",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: comparator MAE",
+   "printed_in_run_summary": "4.303",
+   "recomputed": "4.303",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: pooled MAE",
+   "printed_in_run_summary": "4.000",
+   "recomputed": "4.000",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: reduction vs comparator",
+   "printed_in_run_summary": "14.9%",
+   "recomputed": "14.9%",
+   "ok": true
+  },
+  {
+   "claim": "May dry run: reduction vs pooled",
+   "printed_in_run_summary": "8.4%",
+   "recomputed": "8.4%",
+   "ok": true
+  },
+  {
+   "claim": "pairwise: significant pairs",
+   "printed_in_run_summary": "20",
+   "recomputed": "20",
+   "ok": true
+  },
+  {
+   "claim": "pairwise route vs route+hour difference",
+   "printed_in_run_summary": "0.004",
+   "recomputed": "0.004",
+   "ok": true
+  },
+  {
+   "claim": "pairwise route vs route+hour low",
+   "printed_in_run_summary": "-0.010",
+   "recomputed": "-0.010",
+   "ok": true
+  },
+  {
+   "claim": "pairwise route vs route+hour high",
+   "printed_in_run_summary": "0.019",
+   "recomputed": "0.019",
+   "ok": true
+  },
+  {
+   "claim": "pairwise route vs route+hour Holm p",
+   "printed_in_run_summary": "0.545",
+   "recomputed": "0.545",
+   "ok": true
+  },
+  {
+   "claim": "pairwise: models boosting-31 is significantly better than",
+   "printed_in_run_summary": "6",
+   "recomputed": "6",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs comparator dates route lower",
+   "printed_in_run_summary": "9",
+   "recomputed": "9",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs comparator dates comparator lower",
+   "printed_in_run_summary": "21",
+   "recomputed": "21",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs comparator Holm sign-test p",
+   "printed_in_run_summary": "0.086",
+   "recomputed": "0.086",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs route+hour day low",
+   "printed_in_run_summary": "-0.022",
+   "recomputed": "-0.022",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs route+hour day high",
+   "printed_in_run_summary": "0.030",
+   "recomputed": "0.030",
+   "ok": true
+  },
+  {
+   "claim": "Table 2: route vs route+hour Holm bootstrap p",
+   "printed_in_run_summary": "0.750",
+   "recomputed": "0.750",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: model MAE",
+   "printed_in_run_summary": "3.357",
+   "recomputed": "3.357",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: comparator MAE",
+   "printed_in_run_summary": "3.980",
+   "recomputed": "3.980",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: difference",
+   "printed_in_run_summary": "-0.623",
+   "recomputed": "-0.623",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: t low",
+   "printed_in_run_summary": "-0.653",
+   "recomputed": "-0.653",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: t high",
+   "printed_in_run_summary": "-0.593",
+   "recomputed": "-0.593",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: day low",
+   "printed_in_run_summary": "-0.664",
+   "recomputed": "-0.664",
+   "ok": true
+  },
+  {
+   "claim": "anchor boosting vs anchor baseline: day high",
+   "printed_in_run_summary": "-0.582",
+   "recomputed": "-0.582",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: model MAE",
+   "printed_in_run_summary": "3.324",
+   "recomputed": "3.324",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: comparator MAE",
+   "printed_in_run_summary": "3.357",
+   "recomputed": "3.357",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: difference",
+   "printed_in_run_summary": "-0.033",
+   "recomputed": "-0.033",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: t low",
+   "printed_in_run_summary": "-0.047",
+   "recomputed": "-0.047",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: t high",
+   "printed_in_run_summary": "-0.019",
+   "recomputed": "-0.019",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: day low",
+   "printed_in_run_summary": "-0.058",
+   "recomputed": "-0.058",
+   "ok": true
+  },
+  {
+   "claim": "primary vs anchor boosting: day high",
+   "printed_in_run_summary": "-0.010",
+   "recomputed": "-0.010",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: model MAE",
+   "printed_in_run_summary": "3.357",
+   "recomputed": "3.357",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: comparator MAE",
+   "printed_in_run_summary": "3.386",
+   "recomputed": "3.386",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: difference",
+   "printed_in_run_summary": "-0.029",
+   "recomputed": "-0.029",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: t low",
+   "printed_in_run_summary": "-0.037",
+   "recomputed": "-0.037",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: t high",
+   "printed_in_run_summary": "-0.020",
+   "recomputed": "-0.020",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: day low",
+   "printed_in_run_summary": "-0.044",
+   "recomputed": "-0.044",
+   "ok": true
+  },
+  {
+   "claim": "F1 anchor boosting vs anchor no-month: day high",
+   "printed_in_run_summary": "-0.012",
+   "recomputed": "-0.012",
+   "ok": true
+  },
+  {
+   "claim": "anchor reduction",
+   "printed_in_run_summary": "15.6%",
+   "recomputed": "15.6%",
+   "ok": true
+  },
+  {
+   "claim": "cyclical MAE",
+   "printed_in_run_summary": "3.869",
+   "recomputed": "3.869",
+   "ok": true
+  },
+  {
+   "claim": "cyclical minus comparator",
+   "printed_in_run_summary": "0.001",
+   "recomputed": "0.001",
+   "ok": true
+  },
+  {
+   "claim": "cyclical minus comparator t low",
+   "printed_in_run_summary": "-0.000",
+   "recomputed": "-0.000",
+   "ok": true
+  },
+  {
+   "claim": "cyclical minus comparator t high",
+   "printed_in_run_summary": "0.002",
+   "recomputed": "0.002",
+   "ok": true
+  },
+  {
+   "claim": "cyclical minus comparator day low",
+   "printed_in_run_summary": "-0.000",
+   "recomputed": "-0.000",
+   "ok": true
+  },
+  {
+   "claim": "cyclical minus comparator day high",
+   "printed_in_run_summary": "0.002",
+   "recomputed": "0.002",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus cyclical",
+   "printed_in_run_summary": "-0.544",
+   "recomputed": "-0.544",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus cyclical t low",
+   "printed_in_run_summary": "-0.575",
+   "recomputed": "-0.575",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus cyclical t high",
+   "printed_in_run_summary": "-0.514",
+   "recomputed": "-0.514",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus comparator: difference",
+   "printed_in_run_summary": "-0.267",
+   "recomputed": "-0.267",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus comparator: t low",
+   "printed_in_run_summary": "-0.287",
+   "recomputed": "-0.287",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus comparator: t high",
+   "printed_in_run_summary": "-0.246",
+   "recomputed": "-0.246",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus comparator: day low",
+   "printed_in_run_summary": "-0.305",
+   "recomputed": "-0.305",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus comparator: day high",
+   "printed_in_run_summary": "-0.228",
+   "recomputed": "-0.228",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus route median: difference",
+   "printed_in_run_summary": "-0.333",
+   "recomputed": "-0.333",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus route median: t low",
+   "printed_in_run_summary": "-0.352",
+   "recomputed": "-0.352",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus route median: t high",
+   "printed_in_run_summary": "-0.314",
+   "recomputed": "-0.314",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus route median: day low",
+   "printed_in_run_summary": "-0.392",
+   "recomputed": "-0.392",
+   "ok": true
+  },
+  {
+   "claim": "pooled minus route median: day high",
+   "printed_in_run_summary": "-0.272",
+   "recomputed": "-0.272",
+   "ok": true
+  },
+  {
+   "claim": "zones_only MAE",
+   "printed_in_run_summary": "3.729",
+   "recomputed": "3.729",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus zones_only",
+   "printed_in_run_summary": "-0.405",
+   "recomputed": "-0.405",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus zones_only t low",
+   "printed_in_run_summary": "-0.431",
+   "recomputed": "-0.431",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus zones_only t high",
+   "printed_in_run_summary": "-0.379",
+   "recomputed": "-0.379",
+   "ok": true
+  },
+  {
+   "claim": "no_destination MAE",
+   "printed_in_run_summary": "5.862",
+   "recomputed": "5.862",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_destination",
+   "printed_in_run_summary": "-2.538",
+   "recomputed": "-2.538",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_destination t low",
+   "printed_in_run_summary": "-2.587",
+   "recomputed": "-2.587",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_destination t high",
+   "printed_in_run_summary": "-2.488",
+   "recomputed": "-2.488",
+   "ok": true
+  },
+  {
+   "claim": "no_origin MAE",
+   "printed_in_run_summary": "5.747",
+   "recomputed": "5.747",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_origin",
+   "printed_in_run_summary": "-2.422",
+   "recomputed": "-2.422",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_origin t low",
+   "printed_in_run_summary": "-2.471",
+   "recomputed": "-2.471",
+   "ok": true
+  },
+  {
+   "claim": "boosting minus no_origin t high",
+   "printed_in_run_summary": "-2.374",
+   "recomputed": "-2.374",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: boosting mean",
+   "printed_in_run_summary": "3.543",
+   "recomputed": "3.543",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: boosting min",
+   "printed_in_run_summary": "3.519",
+   "recomputed": "3.519",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: boosting max",
+   "printed_in_run_summary": "3.578",
+   "recomputed": "3.578",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: comparator mean",
+   "printed_in_run_summary": "4.519",
+   "recomputed": "4.519",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: comparator min",
+   "printed_in_run_summary": "4.506",
+   "recomputed": "4.506",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: comparator max",
+   "printed_in_run_summary": "4.526",
+   "recomputed": "4.526",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/4: mean difference",
+   "printed_in_run_summary": "-0.976",
+   "recomputed": "-0.976",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: boosting mean",
+   "printed_in_run_summary": "3.423",
+   "recomputed": "3.423",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: boosting min",
+   "printed_in_run_summary": "3.415",
+   "recomputed": "3.415",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: boosting max",
+   "printed_in_run_summary": "3.429",
+   "recomputed": "3.429",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: comparator mean",
+   "printed_in_run_summary": "4.164",
+   "recomputed": "4.164",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: comparator min",
+   "printed_in_run_summary": "4.157",
+   "recomputed": "4.157",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: comparator max",
+   "printed_in_run_summary": "4.172",
+   "recomputed": "4.172",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/2: mean difference",
+   "printed_in_run_summary": "-0.741",
+   "recomputed": "-0.741",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/1: boosting",
+   "printed_in_run_summary": "3.324",
+   "recomputed": "3.324",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/1: comparator",
+   "printed_in_run_summary": "3.868",
+   "recomputed": "3.868",
+   "ok": true
+  },
+  {
+   "claim": "learning curve 1/1: difference",
+   "printed_in_run_summary": "-0.543",
+   "recomputed": "-0.543",
+   "ok": true
+  },
+  {
+   "claim": "unseen-route test trips",
+   "printed_in_run_summary": "74",
+   "recomputed": "74",
+   "ok": true
+  },
+  {
+   "claim": "duplicated trip keys",
+   "printed_in_run_summary": "3",
+   "recomputed": "3",
+   "ok": true
+  },
+  {
+   "claim": "cyclical level counts route_hour_of_week",
+   "printed_in_run_summary": "269",
+   "recomputed": "269",
+   "ok": true
+  },
+  {
+   "claim": "pooled factors min",
+   "printed_in_run_summary": "0.608",
+   "recomputed": "0.608",
+   "ok": true
+  },
+  {
+   "claim": "pooled factors max",
+   "printed_in_run_summary": "1.241",
+   "recomputed": "1.241",
+   "ok": true
+  },
+  {
+   "claim": "pooled factor training trips",
+   "printed_in_run_summary": "124989",
+   "recomputed": "124989",
+   "ok": true
+  },
+  {
+   "claim": "fewest training trips in a slot",
+   "printed_in_run_summary": "23",
+   "recomputed": "23",
+   "ok": true
+  }
+ ],
+ "checks": [
+  {
+   "section": "integrity",
+   "check": "FROZEN.json SHA-256 equals the value in the run summary",
+   "ok": true,
+   "detail": "5250bdc31c65ffc149ad98d4b82c21d191e8d5afe1571fb695e26367ea133f10"
+  },
+  {
+   "section": "integrity",
+   "check": "plan_sha256 of the file as it is now equals FROZEN.json",
+   "ok": true,
+   "detail": "now 771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5, FROZEN.json 771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5"
+  },
+  {
+   "section": "integrity",
+   "check": "plan_sha256 equals the run summary",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "plan_sha256_without_status_line of the file as it is now equals FROZEN.json",
+   "ok": true,
+   "detail": "now 365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504, FROZEN.json 365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504"
+  },
+  {
+   "section": "integrity",
+   "check": "plan_sha256_without_status_line equals the run summary",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "script_sha256 of the file as it is now equals FROZEN.json",
+   "ok": true,
+   "detail": "now e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8, FROZEN.json e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8"
+  },
+  {
+   "section": "integrity",
+   "check": "script_sha256 equals the run summary",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Plan status line starts with \"Status: FROZEN\" and equals FROZEN.json plan_status_line",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "FROZEN.json names the plan and script files of this folder",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "FROZEN.json frozen_utc equals the run summary",
+   "ok": true,
+   "detail": "2026-11-21T22:08:55.715195+00:00"
+  },
+  {
+   "section": "integrity",
+   "check": "FROZEN.json: no re-freeze, no June copy present at freeze, sealed file metadata recorded",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "FROZEN.json download record equals the sealed size and SHA-256",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "README_SEALED.txt (written at download) gives the same SHA-256 and size",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "The frozen script and plan carry the sealed size and SHA-256",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Binding dry run v3: same script, same plan apart from the status line, all cross-checks passed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Dry run v3 outputs still match the hashes in its DRY_RUN_Completed.json",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Dry run v3 Results: all 21 cross-checks recorded as passed",
+   "ok": true,
+   "detail": "21 cross-checks"
+  },
+  {
+   "section": "integrity",
+   "check": "Dry runs v2 and v3 prediction files are byte-identical (README claim, 6856d31f...)",
+   "ok": true,
+   "detail": "6856d31faa8697d69dcf29c5ad98174af0c9468d0acb16486e9cadaea6656a89"
+  },
+  {
+   "section": "integrity",
+   "check": "dry_run_2026-11-21: run record says the June file was not opened and no post-freeze copy existed",
+   "ok": true,
+   "detail": {
+    "created_utc": "2026-11-21T21:19:37.698629+00:00",
+    "final_mode_gate": {
+     "would_run": false,
+     "refusal": "FROZEN.json not found: the plan has not been frozen. Freezing is the student's step (README.md, section \"Freezing and running\")."
+    }
+   }
+  },
+  {
+   "section": "integrity",
+   "check": "dry_run_2026-11-21_v2: run record says the June file was not opened and no post-freeze copy existed",
+   "ok": true,
+   "detail": {
+    "created_utc": "2026-11-21T22:06:20.818306+00:00",
+    "final_mode_gate": {
+     "would_run": false,
+     "refusal": "FROZEN.json not found: the plan has not been frozen. Freezing is a separate, recorded step (README.md, section \"Freezing and running\")."
+    }
+   }
+  },
+  {
+   "section": "integrity",
+   "check": "dry_run_2026-11-21_v3: run record says the June file was not opened and no post-freeze copy existed",
+   "ok": true,
+   "detail": {
+    "created_utc": "2026-11-21T22:07:32.515282+00:00",
+    "final_mode_gate": {
+     "would_run": false,
+     "refusal": "FROZEN.json not found: the plan has not been frozen. Freezing is a separate, recorded step (README.md, section \"Freezing and running\")."
+    }
+   }
+  },
+  {
+   "section": "integrity",
+   "check": "Superseded reviewed plan and script hash to the prefixes given in README (3f5c7d15, 1bb2aec3)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Script and plan were last modified before the freeze, the plan 0.1 s before frozen_utc",
+   "ok": true,
+   "detail": "plan mtime 2026-11-21T22:08:55.618121+00:00"
+  },
+  {
+   "section": "integrity",
+   "check": "Binding dry run completed before the freeze",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "FROZEN.json was created at frozen_utc (birth time within 1 s)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "The sealed file was still an iCloud placeholder (\"dataless\") when the copy began after the freeze",
+   "ok": true,
+   "detail": "-r--r--r--  1 pamyt  staff  compressed,dataless 73542954 Nov 21 07:59 ../../final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet"
+  },
+  {
+   "section": "integrity",
+   "check": "Order: freeze < copy < record-test-source < final start < Run_Record < first June-derived file < Results < Completed < RUN COMPLETE",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "test_data/ was created after the freeze, and the sealed file was materialized (ctime) after it",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Test_Source_Record names this freeze and was written after it",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Exactly one completed final run exists (final_run/Completed.json)",
+   "ok": true,
+   "detail": [
+    "final_run/Completed.json"
+   ]
+  },
+  {
+   "section": "integrity",
+   "check": "No earlier-attempt run record and no superseded freeze marker exist",
+   "ok": true,
+   "detail": {
+    "earlier": [],
+    "superseded": []
+   }
+  },
+  {
+   "section": "integrity",
+   "check": "final_run/Console.log has one RUN START, one RUN COMPLETE and no RUN FAILED",
+   "ok": true,
+   "detail": {
+    "RUN START": 1,
+    "RUN COMPLETE": 1,
+    "RUN FAILED": 0
+   }
+  },
+  {
+   "section": "integrity",
+   "check": "The shell transcript of the final run equals Console.log between its header and footer",
+   "ok": true,
+   "detail": "exit code: 0"
+  },
+  {
+   "section": "integrity",
+   "check": "Final_Run_Attempts.log lists one attempt, exit code 0, no retry",
+   "ok": true,
+   "detail": [
+    "1"
+   ]
+  },
+  {
+   "section": "integrity",
+   "check": "final_run/ holds exactly the eight outputs of plan Section 8, all non-empty",
+   "ok": true,
+   "detail": [
+    "Completed.json",
+    "Console.log",
+    "Group_Metrics.csv",
+    "Results.json",
+    "Run_Record.json",
+    "Summary.md",
+    "Test_Predictions.parquet",
+    "Test_Sample_2025_06.parquet"
+   ]
+  },
+  {
+   "section": "integrity",
+   "check": "Every output still matches the SHA-256 in final_run/Completed.json",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "Completed.json and Run_Record.json carry the frozen plan and script hashes; freeze valid at run time",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "integrity",
+   "check": "June copy: 73,542,954 bytes, SHA-256 equals the sealed hash and Test_Source_Record, mode 444",
+   "ok": true,
+   "detail": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6"
+  },
+  {
+   "section": "integrity",
+   "check": "Sealed file: SHA-256 equals the download record, mode 444, time stamp 07:59:27 CST kept",
+   "ok": true,
+   "detail": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6"
+  },
+  {
+   "section": "integrity",
+   "check": "Access times cannot date or prove the first June access on this volume",
+   "ok": null,
+   "detail": "At the checker's pre-check snapshot (2026-11-21T22:14:28.810113+00:00) both June files still showed atime 2026-11-21T13:59:27.494089+00:00 / 2026-11-21T13:59:27.494089+00:00 (07:59:27 CST, the download), although cp (22:09:03), record-test-source (22:09:15) and the final run (22:09:31) had read them. Later both showed {'copy': '2026-11-21T22:18:15.663453+00:00', 'sealed': '2026-11-21T22:18:16.375412+00:00'}, set in one burst in which 53 files got access times within ['2026-11-21T22:18:14.038796+00:00', '2026-11-21T22:18:16.436141+00:00'], among them the May raw file that only the dry runs (22:06-22:07) read (in burst: True), and out of read order (the sealed file, read first by cp at 22:09:03, got the later stamp). Access times here were applied late and in batches, stamped with the batch time, so they neither date reads nor show them for several minutes. What they do show: no read of the sealed file was recorded between the download and the reads still pending at 22:14 UTC. The order therefore rests on the logs, the run records, the test_data/ birth time, the sealed file's ctime and its dataless state at 22:09:03 UTC."
+  },
+  {
+   "section": "environment",
+   "check": "Pinned library versions of the plan (numpy 2.2.6, pandas 2.2.3, pyarrow 21.0.0, scipy 1.18.1, scikit-learn 1.7.2, threadpoolctl 3.7.0)",
+   "ok": true,
+   "detail": {
+    "python": "3.12.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "21.0.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "threadpoolctl": "3.7.0",
+    "numeric_threads": 2
+   }
+  },
+  {
+   "section": "recompute",
+   "check": "Test_Predictions.parquet: 25,000 rows, run_mode FINAL, every model in Results.json has a column",
+   "ok": true,
+   "detail": "25000 rows, 28 prediction columns"
+  },
+  {
+   "section": "recompute",
+   "check": "Plan Section 8: the prediction file holds every pre-specified per-trip column",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Prediction rows equal the saved June test sample row for row",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Test sample meets the eligibility rules (Manhattan zones, June 2025 pickup, 0 < duration <= 180, duration = drop-off minus pickup, features consistent, sorted by pickup)",
+   "ok": true,
+   "detail": "69 Manhattan zone IDs"
+  },
+  {
+   "section": "recompute",
+   "check": "Test sample counts (25,000 trips, 30 dates, 64 zones, 3 duplicated keys, 74 unseen routes)",
+   "ok": true,
+   "detail": {
+    "rows": 25000,
+    "pickup_dates": 30,
+    "pickup_zones": 64,
+    "duplicate_trip_keys": 3,
+    "routes_unseen_in_primary_training": 74
+   }
+  },
+  {
+   "section": "recompute",
+   "check": "MAE, 90th percentile, peak/off-peak MAE and mean signed error of all 28 prediction columns equal Results.json (168 values)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "t critical value (df 24,999): bisection on the incomplete beta equals scipy",
+   "ok": true,
+   "detail": "1.960058883703 vs scipy 1.960058883702"
+  },
+  {
+   "section": "recompute",
+   "check": "primary_comparison: boosting_leaves31 vs route_block_weekend_median (38 values: MAE, reduction, t-test, day+zone cluster and trip bootstraps)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "secondary_month_comparison: boosting_leaves31 vs no_month (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/global_median: boosting_leaves31 vs global_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/route_median: boosting_leaves31 vs route_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/route_hour_median: boosting_leaves31 vs route_hour_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/route_block_weekend_median: boosting_leaves31 vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/ridge: boosting_leaves31 vs ridge (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "comparisons_with_primary_model/boosting_leaves15: boosting_leaves31 vs boosting_leaves15 (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/feature_controls/zones_only: boosting_leaves31 vs zones_only (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/feature_controls/no_destination: boosting_leaves31 vs no_destination (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/feature_controls/no_origin: boosting_leaves31 vs no_origin (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/anchor_january_april_training/booster_vs_baseline: anchor_boosting_leaves31 vs anchor_route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/anchor_january_april_training/primary_booster_vs_anchor_booster: boosting_leaves31 vs anchor_boosting_leaves31 (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/month_input_january_april_training/anchor_booster_vs_anchor_no_month: anchor_boosting_leaves31 vs anchor_no_month (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/cyclical_baseline/primary_model_vs_cyclical: boosting_leaves31 vs route_hour_of_week_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/cyclical_baseline/cyclical_vs_primary_comparator: route_hour_of_week_median vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/pooled_weekly_cycle_baseline/primary_model_vs_pooled_weekly: boosting_leaves31 vs route_median_weekly_factor (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_primary_comparator: route_median_weekly_factor vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_route_median: route_median_weekly_factor vs route_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Paired t p-values: incomplete-beta implementation equals scipy for every comparison",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Criteria C1, C2, C3, R1, R2 and the stricter C2 reading equal Results.json",
+   "ok": true,
+   "detail": {
+    "C1_primary_model_mae_at_most_5_minutes": true,
+    "C2_relative_mae_reduction_at_least_10_percent": true,
+    "C3_significantly_better_paired_by_trip": true,
+    "R1_day_cluster_interval_below_zero": true,
+    "R2_pickup_zone_cluster_interval_below_zero": true,
+    "C2_supplementary_trip_bootstrap_lower_bound_at_least_10_percent": true
+   }
+  },
+  {
+   "section": "recompute",
+   "check": "Result statement follows the plan Section 7 table for the recomputed criteria",
+   "ok": true,
+   "detail": "The proposal's targets were met on held-out June 2025 data, and the improvement over the strongest baseline selected on May in development (route + 3-hour block + weekend median) is statistically significant. Robust to day and zone clustering: R1 and R2 also hold."
+  },
+  {
+   "section": "recompute",
+   "check": "Month comparison reading follows plan Section 6.3 (p >= 0.05: no significant difference; day interval includes zero)",
+   "ok": true,
+   "detail": {
+    "direction": "no_significant_difference",
+    "p": 0.5592472738590064,
+    "statement": "No significant difference between the primary model and the same model without month on the test month (paired t-test by trip)."
+   }
+  },
+  {
+   "section": "recompute",
+   "check": "21 pairwise trip-level t-tests with Holm equal Results.json (168 values; 20 of 21 significant)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Table 2 robustness family (date bootstrap p, sign tests, Holm) equals Results.json (315 values); pairs whose verdict differs: none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Learning-curve means, minima, maxima and differences equal Results.json (20 values)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Comparator back-off counts and cyclical level counts equal Results.json",
+   "ok": true,
+   "detail": {
+    "comparator": {
+     "route_block_weekend": 10411,
+     "route": 9671,
+     "route_block": 4254,
+     "global": 664
+    },
+    "cyclical": {
+     "route_block_weekend": 10142,
+     "route": 9671,
+     "route_block": 4254,
+     "global": 664,
+     "route_hour_of_week": 269
+    }
+   }
+  },
+  {
+   "section": "recompute",
+   "check": "Cyclical baseline equals the comparator wherever its hour-of-week level is not used",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Pooled baseline = route median x weekly factor; each trip's factor is its hour-of-week factor",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Group_Metrics.csv: all 370 rows (hour, weekday, period, route support x 10 models) equal the recomputed n and MAE",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "recompute",
+   "check": "Group breakdowns cover the 7 main models, no-month and the two cyclical baselines (plan 6.5)",
+   "ok": null,
+   "detail": "the three anchor models have MAE, p90, peak/off-peak and mean signed error in Results.json but no hour/weekday/route-support rows; plan Section 5 says they are \"scored with the same metrics\", Section 6.5 lists the breakdown models without them"
+  },
+  {
+   "section": "reproduction",
+   "check": "The five development samples and the zone lookup match the SHA-256 recorded in the frozen script",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "reproduction",
+   "check": "Training sets: primary 124,989 rows (11 May trips removed by the cutoff), anchor 100,000 (0 removed); learning-curve subset sizes 31,247 and 62,494",
+   "ok": true,
+   "detail": {
+    "by_month": {
+     "1": 25000,
+     "2": 25000,
+     "3": 25000,
+     "4": 25000,
+     "5": 24989
+    },
+    "lc": {
+     "1/4": 31247,
+     "1/2": 62494
+    }
+   }
+  },
+  {
+   "section": "reproduction",
+   "check": "Leakage: no test trip key occurs in training; training drop-offs before June; test pickups in June",
+   "ok": true,
+   "detail": "0 overlapping keys"
+  },
+  {
+   "section": "reproduction",
+   "check": "Pooled weekly factors recomputed from training rows: 168 of 168 slots, fewest 23 trips, median 830.5, most 1,657, range 0.608-1.241, equal to Results.json and to each trip's stored factor",
+   "ok": true,
+   "detail": {
+    "slots_with_factor": 168,
+    "min_trips": 23,
+    "median_trips": 830.5,
+    "max_trips": 1657,
+    "factor_min": 0.6078431372549019,
+    "factor_max": 1.2407894736842107,
+    "training_rows": 124989,
+    "max_abs_factor_difference_vs_results": 0.0
+   }
+  },
+  {
+   "section": "reproduction",
+   "check": "Refitted 13 models with the frozen settings reproduce the stored June predictions exactly (max abs differences in minutes)",
+   "ok": true,
+   "detail": {
+    "global_median": 0.0,
+    "route_median": 0.0,
+    "route_hour_median": 0.0,
+    "route_block_weekend_median": 0.0,
+    "route_hour_of_week_median": 0.0,
+    "anchor_route_block_weekend_median": 0.0,
+    "route_median_weekly_factor": 0.0,
+    "ridge": 0.0,
+    "boosting_leaves15": 0.0,
+    "boosting_leaves31": 0.0,
+    "no_month": 0.0,
+    "anchor_boosting_leaves31": 0.0,
+    "anchor_no_month": 0.0
+   }
+  },
+  {
+   "section": "reproduction",
+   "check": "Comparator and cyclical back-off levels and supports, base levels of the pooled baseline and the training route counts equal the stored columns and Results.json",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "reproduction",
+   "check": "Month diagnostic: month 6 replaced by 5 leaves every primary prediction unchanged",
+   "ok": true,
+   "detail": 0.0
+  },
+  {
+   "section": "reproduction",
+   "check": "Plan Section 4 training-structure numbers (3,510 routes, median 15, busiest 1,051; 157 of 83,884 route x hour-of-week cells with >= 10 trips holding 1,954 trips)",
+   "ok": true,
+   "detail": {
+    "distinct_routes": 3510,
+    "median_trips_per_route": 15.0,
+    "max_trips_per_route": 1051,
+    "route_how_cells": 83884,
+    "cells_with_10_plus": 157,
+    "trips_in_cells_with_10_plus": 1954
+   }
+  },
+  {
+   "section": "may",
+   "check": "Dry run v3 predictions are May 2025 development trips (25,000 rows, month 5 only)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "summary",
+   "check": "Summary.md contains every table row and bullet rebuilt from the recomputed values (78 lines)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "run summary",
+   "check": "Numbers quoted in the run summary equal the recomputed values at their printed precision (173 numbers)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "section": "footprint",
+   "check": "No file under plan/, final_test_data/, taxi/, the 11/16 draft or provenance/ was added, removed or modified during this check",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "mismatches": [],
+ "files_changed_during_check": []
+}

@@ -1,0 +1,10 @@
+{
+  "all_checks_passed": true,
+  "all_metrics_recomputed_from_saved_predictions": true,
+  "time_aware_baselines_independently_reconstructed": true,
+  "nested_training_subsets_and_month_balance_verified": true,
+  "full_predictions_equal_original": true,
+  "input_hashes_unchanged": true,
+  "june_not_present_or_read": true,
+  "checked_utc": "2026-10-25T05:58:20.725380+00:00"
+}

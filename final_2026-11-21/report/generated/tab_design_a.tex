@@ -1,0 +1,12 @@
+\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Inputs of the boosting model & MAE & M3 $-$ control [95\% interval] \\
+\midrule
+All five inputs (M3) & 3.648 & -- \\
+All except month & 3.713 & $-0.066$ [$-0.084$, $-0.045$] \\
+Both zones, no time inputs & 4.104 & $-0.457$ [$-0.528$, $-0.381$] \\
+Destination and time only & 6.086 & $-2.438$ [$-2.507$, $-2.366$] \\
+Pickup and time only & 6.157 & $-2.509$ [$-2.576$, $-2.441$] \\
+\bottomrule
+\end{tabular}

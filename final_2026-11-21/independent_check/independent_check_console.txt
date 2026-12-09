@@ -1,0 +1,114 @@
+Independent check started 2026-11-21T22:38:35.330271+00:00 (UTC); python 3.12.9
+[PASS] integrity: FROZEN.json SHA-256 equals the value in the run summary | 5250bdc31c65ffc149ad98d4b82c21d191e8d5afe1571fb695e26367ea133f10
+[PASS] integrity: plan_sha256 of the file as it is now equals FROZEN.json | now 771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5, FROZEN.json 771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5
+[PASS] integrity: plan_sha256 equals the run summary
+[PASS] integrity: plan_sha256_without_status_line of the file as it is now equals FROZEN.json | now 365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504, FROZEN.json 365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504
+[PASS] integrity: plan_sha256_without_status_line equals the run summary
+[PASS] integrity: script_sha256 of the file as it is now equals FROZEN.json | now e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8, FROZEN.json e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8
+[PASS] integrity: script_sha256 equals the run summary
+[PASS] integrity: Plan status line starts with "Status: FROZEN" and equals FROZEN.json plan_status_line
+[PASS] integrity: FROZEN.json names the plan and script files of this folder
+[PASS] integrity: FROZEN.json frozen_utc equals the run summary | 2026-11-21T22:08:55.715195+00:00
+[PASS] integrity: FROZEN.json: no re-freeze, no June copy present at freeze, sealed file metadata recorded
+[PASS] integrity: FROZEN.json download record equals the sealed size and SHA-256
+[PASS] integrity: README_SEALED.txt (written at download) gives the same SHA-256 and size
+[PASS] integrity: The frozen script and plan carry the sealed size and SHA-256
+[PASS] integrity: Binding dry run v3: same script, same plan apart from the status line, all cross-checks passed
+[PASS] integrity: Dry run v3 outputs still match the hashes in its DRY_RUN_Completed.json
+[PASS] integrity: Dry run v3 Results: all 21 cross-checks recorded as passed | 21 cross-checks
+[PASS] integrity: Dry runs v2 and v3 prediction files are byte-identical (README claim, 6856d31f...) | 6856d31faa8697d69dcf29c5ad98174af0c9468d0acb16486e9cadaea6656a89
+[PASS] integrity: dry_run_2026-11-21: run record says the June file was not opened and no post-freeze copy existed | {'created_utc': '2026-11-21T21:19:37.698629+00:00', 'final_mode_gate': {'would_run': False, 'refusal': 'FROZEN.json not found: the plan has not been frozen. Freezing is the student\'s step (README.md, section "Freezing and running").'}}
+[PASS] integrity: dry_run_2026-11-21_v2: run record says the June file was not opened and no post-freeze copy existed | {'created_utc': '2026-11-21T22:06:20.818306+00:00', 'final_mode_gate': {'would_run': False, 'refusal': 'FROZEN.json not found: the plan has not been frozen. Freezing is a separate, recorded step (README.md, section "Freezing and running").'}}
+[PASS] integrity: dry_run_2026-11-21_v3: run record says the June file was not opened and no post-freeze copy existed | {'created_utc': '2026-11-21T22:07:32.515282+00:00', 'final_mode_gate': {'would_run': False, 'refusal': 'FROZEN.json not found: the plan has not been frozen. Freezing is a separate, recorded step (README.md, section "Freezing and running").'}}
+[PASS] integrity: Superseded reviewed plan and script hash to the prefixes given in README (3f5c7d15, 1bb2aec3)
+  timeline 2026-11-21T22:07:49.901979+00:00 dry run v3 completed (DRY_RUN_Completed.json)
+  timeline 2026-11-21T22:05:39.248854+00:00 script last modified (mtime)
+  timeline 2026-11-21T22:08:55.618121+00:00 plan last modified (mtime; status line edit)
+  timeline 2026-11-21T22:08:55+00:00        freeze console stamp (UTC, 1 s resolution)
+  timeline 2026-11-21T22:08:55.715195+00:00 FROZEN.json frozen_utc
+  timeline 2026-11-21T22:08:55.715487+00:00 FROZEN.json birth time
+  timeline 2026-11-21T22:09:03+00:00        copy started (copy console)
+  timeline 2026-11-21T22:09:03.104775+00:00 test_data/ folder created (birth time)
+  timeline 2026-11-21T22:09:09.318222+00:00 sealed file ctime (iCloud materialization during cp)
+  timeline 2026-11-21T22:09:10+00:00        copy finished (copy console)
+  timeline 2026-11-21T22:09:15.593947+00:00 Test_Source_Record recorded_utc
+  timeline 2026-11-21T22:09:23+00:00        attempt 1 entry written (Final_Run_Attempts.log)
+  timeline 2026-11-21T22:09:29+00:00        final command started (final console)
+  timeline 2026-11-21T22:09:31.274602+00:00 final_run/ folder created (birth time)
+  timeline 2026-11-21T22:09:31.274669+00:00 RUN START (Console.log)
+  timeline 2026-11-21T22:09:44.377974+00:00 Run_Record created_utc (written before June records are read)
+  timeline 2026-11-21T22:09:44.770084+00:00 Test_Sample_2025_06.parquet birth time (first June-derived file)
+  timeline 2026-11-21T22:10:01.106392+00:00 Results created_utc
+  timeline 2026-11-21T22:10:01.147387+00:00 Completed completed_utc
+  timeline 2026-11-21T22:10:01.152604+00:00 RUN COMPLETE (Console.log)
+  timeline 2026-11-21T22:12:27.360929+00:00 README.md last modified (after the run; not covered by FROZEN.json)
+[PASS] integrity: Script and plan were last modified before the freeze, the plan 0.1 s before frozen_utc | plan mtime 2026-11-21T22:08:55.618121+00:00
+[PASS] integrity: Binding dry run completed before the freeze
+[PASS] integrity: FROZEN.json was created at frozen_utc (birth time within 1 s)
+[PASS] integrity: The sealed file was still an iCloud placeholder ("dataless") when the copy began after the freeze | -r--r--r--  1 pamyt  staff  compressed,dataless 73542954 Nov 21 07:59 ../../final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet
+[PASS] integrity: Order: freeze < copy < record-test-source < final start < Run_Record < first June-derived file < Results < Completed < RUN COMPLETE
+[PASS] integrity: test_data/ was created after the freeze, and the sealed file was materialized (ctime) after it
+[PASS] integrity: Test_Source_Record names this freeze and was written after it
+[PASS] integrity: Exactly one completed final run exists (final_run/Completed.json) | ['final_run/Completed.json']
+[PASS] integrity: No earlier-attempt run record and no superseded freeze marker exist | {'earlier': [], 'superseded': []}
+[PASS] integrity: final_run/Console.log has one RUN START, one RUN COMPLETE and no RUN FAILED | {'RUN START': 1, 'RUN COMPLETE': 1, 'RUN FAILED': 0}
+[PASS] integrity: The shell transcript of the final run equals Console.log between its header and footer | exit code: 0
+[PASS] integrity: Final_Run_Attempts.log lists one attempt, exit code 0, no retry | ['1']
+[PASS] integrity: final_run/ holds exactly the eight outputs of plan Section 8, all non-empty | ['Completed.json', 'Console.log', 'Group_Metrics.csv', 'Results.json', 'Run_Record.json', 'Summary.md', 'Test_Predictions.parquet', 'Test_Sample_2025_06.parquet']
+[PASS] integrity: Every output still matches the SHA-256 in final_run/Completed.json
+[PASS] integrity: Completed.json and Run_Record.json carry the frozen plan and script hashes; freeze valid at run time
+[PASS] integrity: June copy: 73,542,954 bytes, SHA-256 equals the sealed hash and Test_Source_Record, mode 444 | 1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6
+[PASS] integrity: Sealed file: SHA-256 equals the download record, mode 444, time stamp 07:59:27 CST kept | 1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6
+[INFO] integrity: Access times cannot date or prove the first June access on this volume | At the checker's pre-check snapshot (2026-11-21T22:14:28.810113+00:00) both June files still showed atime 2026-11-21T13:59:27.494089+00:00 / 2026-11-21T13:59:27.494089+00:00 (07:59:27 CST, the download), although cp (22:09:03), record-test-source (22:09:15) and the final run (22:09:31) had read them. Later both showed {'copy': '2026-11-21T22:18:15.663453+00:00', 'sealed': '2026-11-21T22:18:16.375412+00:00'}, set in one burst in which 53 files got access times within ['2026-11-21T22:18:14.038796+00:00', '2026-11-21T22:18:16.436141+00:00'], among them the May raw file that only the dry runs (22:06-22:07) read (in burst: True), and out of read order (the sealed file, read first by cp at 22:09:03, got the later stamp). Access times here were applied late and in batches, stamped with the batch time, so they neither date reads nor show them for several minutes. What they do show: no read of the sealed file was recorded between the download and the reads still pending at 22:14 UTC. The order therefore rests on the logs, the run records, the test_data/ birth time, the sealed file's ctime and its dataless state at 22:09:03 UTC.
+[PASS] environment: Pinned library versions of the plan (numpy 2.2.6, pandas 2.2.3, pyarrow 21.0.0, scipy 1.18.1, scikit-learn 1.7.2, threadpoolctl 3.7.0) | {'python': '3.12.9', 'numpy': '2.2.6', 'pandas': '2.2.3', 'pyarrow': '21.0.0', 'scipy': '1.18.1', 'scikit-learn': '1.7.2', 'threadpoolctl': '3.7.0', 'numeric_threads': 2}
+[PASS] recompute: Test_Predictions.parquet: 25,000 rows, run_mode FINAL, every model in Results.json has a column | 25000 rows, 28 prediction columns
+[PASS] recompute: Plan Section 8: the prediction file holds every pre-specified per-trip column
+[PASS] recompute: Prediction rows equal the saved June test sample row for row
+[PASS] recompute: Test sample meets the eligibility rules (Manhattan zones, June 2025 pickup, 0 < duration <= 180, duration = drop-off minus pickup, features consistent, sorted by pickup) | 69 Manhattan zone IDs
+[PASS] recompute: Test sample counts (25,000 trips, 30 dates, 64 zones, 3 duplicated keys, 74 unseen routes) | {'rows': 25000, 'pickup_dates': 30, 'pickup_zones': 64, 'duplicate_trip_keys': 3, 'routes_unseen_in_primary_training': 74}
+[PASS] recompute: MAE, 90th percentile, peak/off-peak MAE and mean signed error of all 28 prediction columns equal Results.json (168 values)
+[PASS] recompute: t critical value (df 24,999): bisection on the incomplete beta equals scipy | 1.960058883703 vs scipy 1.960058883702
+[PASS] recompute: primary_comparison: boosting_leaves31 vs route_block_weekend_median (38 values: MAE, reduction, t-test, day+zone cluster and trip bootstraps)
+[PASS] recompute: secondary_month_comparison: boosting_leaves31 vs no_month (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/global_median: boosting_leaves31 vs global_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/route_median: boosting_leaves31 vs route_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/route_hour_median: boosting_leaves31 vs route_hour_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/route_block_weekend_median: boosting_leaves31 vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/ridge: boosting_leaves31 vs ridge (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: comparisons_with_primary_model/boosting_leaves15: boosting_leaves31 vs boosting_leaves15 (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/feature_controls/zones_only: boosting_leaves31 vs zones_only (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/feature_controls/no_destination: boosting_leaves31 vs no_destination (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/feature_controls/no_origin: boosting_leaves31 vs no_origin (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/anchor_january_april_training/booster_vs_baseline: anchor_boosting_leaves31 vs anchor_route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/anchor_january_april_training/primary_booster_vs_anchor_booster: boosting_leaves31 vs anchor_boosting_leaves31 (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/month_input_january_april_training/anchor_booster_vs_anchor_no_month: anchor_boosting_leaves31 vs anchor_no_month (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/cyclical_baseline/primary_model_vs_cyclical: boosting_leaves31 vs route_hour_of_week_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/cyclical_baseline/cyclical_vs_primary_comparator: route_hour_of_week_median vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/pooled_weekly_cycle_baseline/primary_model_vs_pooled_weekly: boosting_leaves31 vs route_median_weekly_factor (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_primary_comparator: route_median_weekly_factor vs route_block_weekend_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: exploratory/pooled_weekly_cycle_baseline/pooled_weekly_vs_route_median: route_median_weekly_factor vs route_median (22 values: MAE, reduction, t-test, day-cluster bootstrap)
+[PASS] recompute: Paired t p-values: incomplete-beta implementation equals scipy for every comparison
+[PASS] recompute: Criteria C1, C2, C3, R1, R2 and the stricter C2 reading equal Results.json | {'C1_primary_model_mae_at_most_5_minutes': True, 'C2_relative_mae_reduction_at_least_10_percent': True, 'C3_significantly_better_paired_by_trip': True, 'R1_day_cluster_interval_below_zero': True, 'R2_pickup_zone_cluster_interval_below_zero': True, 'C2_supplementary_trip_bootstrap_lower_bound_at_least_10_percent': True}
+[PASS] recompute: Result statement follows the plan Section 7 table for the recomputed criteria | The proposal's targets were met on held-out June 2025 data, and the improvement over the strongest baseline selected on May in development (route + 3-hour block + weekend median) is statistically significant. Robust to day and zone clustering: R1 and R2 also hold.
+[PASS] recompute: Month comparison reading follows plan Section 6.3 (p >= 0.05: no significant difference; day interval includes zero) | {'direction': 'no_significant_difference', 'p': 0.5592472738590064, 'statement': 'No significant difference between the primary model and the same model without month on the test month (paired t-test by trip).'}
+[PASS] recompute: 21 pairwise trip-level t-tests with Holm equal Results.json (168 values; 20 of 21 significant)
+[PASS] recompute: Table 2 robustness family (date bootstrap p, sign tests, Holm) equals Results.json (315 values); pairs whose verdict differs: none
+[PASS] recompute: Learning-curve means, minima, maxima and differences equal Results.json (20 values)
+[PASS] recompute: Comparator back-off counts and cyclical level counts equal Results.json | {'comparator': {'route_block_weekend': 10411, 'route': 9671, 'route_block': 4254, 'global': 664}, 'cyclical': {'route_block_weekend': 10142, 'route': 9671, 'route_block': 4254, 'global': 664, 'route_hour_of_week': 269}}
+[PASS] recompute: Cyclical baseline equals the comparator wherever its hour-of-week level is not used
+[PASS] recompute: Pooled baseline = route median x weekly factor; each trip's factor is its hour-of-week factor
+[PASS] recompute: Group_Metrics.csv: all 370 rows (hour, weekday, period, route support x 10 models) equal the recomputed n and MAE
+[INFO] recompute: Group breakdowns cover the 7 main models, no-month and the two cyclical baselines (plan 6.5) | the three anchor models have MAE, p90, peak/off-peak and mean signed error in Results.json but no hour/weekday/route-support rows; plan Section 5 says they are "scored with the same metrics", Section 6.5 lists the breakdown models without them
+[PASS] reproduction: The five development samples and the zone lookup match the SHA-256 recorded in the frozen script
+[PASS] reproduction: Training sets: primary 124,989 rows (11 May trips removed by the cutoff), anchor 100,000 (0 removed); learning-curve subset sizes 31,247 and 62,494 | {'by_month': {1: 25000, 2: 25000, 3: 25000, 4: 25000, 5: 24989}, 'lc': {'1/4': 31247, '1/2': 62494}}
+[PASS] reproduction: Leakage: no test trip key occurs in training; training drop-offs before June; test pickups in June | 0 overlapping keys
+[PASS] reproduction: Pooled weekly factors recomputed from training rows: 168 of 168 slots, fewest 23 trips, median 830.5, most 1,657, range 0.608-1.241, equal to Results.json and to each trip's stored factor | {'slots_with_factor': 168, 'min_trips': 23, 'median_trips': 830.5, 'max_trips': 1657, 'factor_min': 0.6078431372549019, 'factor_max': 1.2407894736842107, 'training_rows': 124989, 'max_abs_factor_difference_vs_results': 0.0}
+[PASS] reproduction: Refitted 13 models with the frozen settings reproduce the stored June predictions exactly (max abs differences in minutes) | {'global_median': 0.0, 'route_median': 0.0, 'route_hour_median': 0.0, 'route_block_weekend_median': 0.0, 'route_hour_of_week_median': 0.0, 'anchor_route_block_weekend_median': 0.0, 'route_median_weekly_factor': 0.0, 'ridge': 0.0, 'boosting_leaves15': 0.0, 'boosting_leaves31': 0.0, 'no_month': 0.0, 'anchor_boosting_leaves31': 0.0, 'anchor_no_month': 0.0}
+[PASS] reproduction: Comparator and cyclical back-off levels and supports, base levels of the pooled baseline and the training route counts equal the stored columns and Results.json
+[PASS] reproduction: Month diagnostic: month 6 replaced by 5 leaves every primary prediction unchanged | 0.0
+[PASS] reproduction: Plan Section 4 training-structure numbers (3,510 routes, median 15, busiest 1,051; 157 of 83,884 route x hour-of-week cells with >= 10 trips holding 1,954 trips) | {'distinct_routes': 3510, 'median_trips_per_route': 15.0, 'max_trips_per_route': 1051, 'route_how_cells': 83884, 'cells_with_10_plus': 157, 'trips_in_cells_with_10_plus': 1954}
+[PASS] may: Dry run v3 predictions are May 2025 development trips (25,000 rows, month 5 only)
+[PASS] summary: Summary.md contains every table row and bullet rebuilt from the recomputed values (78 lines)
+[PASS] run summary: Numbers quoted in the run summary equal the recomputed values at their printed precision (173 numbers)
+[PASS] footprint: No file under plan/, final_test_data/, taxi/, the 11/16 draft or provenance/ was added, removed or modified during this check
+Checks passed: 89; failed: 0; notes: 2

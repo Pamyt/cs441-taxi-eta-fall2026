@@ -1,0 +1,26 @@
+\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}llrrll@{}}
+\toprule
+Point & Comparison, A $-$ B & MAE A & MAE B & A $-$ B [95\% $t$-interval] & 95\% date-bootstrap interval \\
+\midrule
+F1 & M3 $-$ M3 without month (pre-specified) & 3.324 & 3.320 & $+0.004$ [$-0.009$, $+0.017$] & [$-0.021$, $+0.028$] \\
+F1 & The same, both fitted on January--April & 3.357 & 3.386 & $-0.029$ [$-0.037$, $-0.020$] & [$-0.044$, $-0.012$] \\
+\midrule
+F2 & B5 $-$ B4 & 3.869 & 3.868 & $+0.001$ [$-0.000$, $+0.002$] & [$-0.000$, $+0.002$] \\
+F2 & B6 $-$ B2 & 3.601 & 3.934 & $-0.333$ [$-0.352$, $-0.314$] & [$-0.392$, $-0.272$] \\
+F2 & B6 $-$ B4 & 3.601 & 3.868 & $-0.267$ [$-0.287$, $-0.246$] & [$-0.305$, $-0.228$] \\
+F2 & M3 $-$ B6 & 3.324 & 3.601 & $-0.277$ [$-0.304$, $-0.250$] & [$-0.324$, $-0.232$] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}llrlll@{}}
+\toprule
+Point & Training set & Trips & M3 MAE, mean [min, max] & B4 MAE, mean [min, max] & M3 $-$ B4 \\
+\midrule
+F3 & A quarter of January--May & 31,247 & 3.543 [3.519, 3.578] & 4.519 [4.506, 4.526] & $-0.976$ \\
+F3 & A half of January--May & 62,494 & 3.423 [3.415, 3.429] & 4.164 [4.157, 4.172] & $-0.741$ \\
+F3 & All of January--May & 124,989 & 3.324 & 3.868 & $-0.543$ \\
+\bottomrule
+\end{tabular}

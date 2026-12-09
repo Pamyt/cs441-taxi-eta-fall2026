@@ -1,0 +1,7 @@
+DRY RUN evidence: final mode was invoked in this folder before any freeze.
+FROZEN.json does not exist, so the script refused before importing libraries or reading any data.
+Invoked (UTC): 2026-11-16T18:09:31Z
+Command: /opt/homebrew/bin/python3.12 run_final_evaluation.py final
+--- output ---
+REFUSED (final): FROZEN.json not found: the plan has not been frozen. Freeze it only after reading the staff feedback (README.md, section "Freezing and running").
+--- exit code: 2 ---

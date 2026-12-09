@@ -1,0 +1,338 @@
+{
+  "run_mode": "FINAL",
+  "label": "FINAL - held-out evaluation on the June 2025 test month under the frozen plan.",
+  "created_utc": "2026-11-21T22:09:44.377974+00:00",
+  "script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8",
+  "plan": {
+    "file": "Final_Evaluation_Plan.md",
+    "sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+    "sha256_without_status_line": "365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504",
+    "status_line": "Status: FROZEN on 2026-11-21 at 16:09 CST (22:09 UTC), by a Claude Code agent in a workflow run from the student's Claude Code session, after the staff feedback and the plan review and before any June 2025 trip record was read. Revised on November 21, 2026 after the staff feedback on the proposal was read (Section 9) and again after the plan review (Section 12, part B). FROZEN.json records the freeze (Section 8)."
+  },
+  "freeze": {
+    "marker_file": "FROZEN.json",
+    "present": true,
+    "current_script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8",
+    "current_default_plan_sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+    "current_default_plan_status_line": "Status: FROZEN on 2026-11-21 at 16:09 CST (22:09 UTC), by a Claude Code agent in a workflow run from the student's Claude Code session, after the staff feedback and the plan review and before any June 2025 trip record was read. Revised on November 21, 2026 after the staff feedback on the proposal was read (Section 9) and again after the plan review (Section 12, part B). FROZEN.json records the freeze (Section 8).",
+    "marker": {
+      "plan_file": "Final_Evaluation_Plan.md",
+      "plan_sha256": "771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5",
+      "plan_sha256_without_status_line": "365bb78850d888c348fbbd1a0f368dadfc407d7b2882a0b57fcb27912db87504",
+      "plan_status_line": "Status: FROZEN on 2026-11-21 at 16:09 CST (22:09 UTC), by a Claude Code agent in a workflow run from the student's Claude Code session, after the staff feedback and the plan review and before any June 2025 trip record was read. Revised on November 21, 2026 after the staff feedback on the proposal was read (Section 9) and again after the plan review (Section 12, part B). FROZEN.json records the freeze (Section 8).",
+      "script_file": "run_final_evaluation.py",
+      "script_sha256": "e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8",
+      "dry_run_evidence": "dry_run_2026-11-21_v3/DRY_RUN_Completed.json",
+      "dry_run_cross_checks_all_passed": true,
+      "dry_run_plan_equals_this_plan_apart_from_status_line": true,
+      "frozen_utc": "2026-11-21T22:08:55.715195+00:00",
+      "frozen_by": "Claude Code agent (model claude-opus-5-5) in a workflow run from the student's Claude Code session; workflow step: Freeze the plan and run the final evaluation once",
+      "staff_feedback": "Proposal_Feedback_2026-11-21.txt (pasted by the student on 2026-11-21); plan Section 9",
+      "test_file_download_record": {
+        "name": "yellow_tripdata_2025-06.parquet",
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+        "bytes": 73542954,
+        "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+        "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+        "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+        "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+      },
+      "sealed_test_file_at_freeze": {
+        "path": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet",
+        "present": true,
+        "bytes_from_file_metadata": 73542954,
+        "mode": "0o444",
+        "size_equals_download_record": true
+      },
+      "test_copy_present_at_freeze": false,
+      "refreeze": null,
+      "statement": "Frozen after the staff proposal feedback had been read and before any June 2025 trip record was read. The June file had been downloaded on 2026-11-21 (about 07:59 CST) and sealed unopened; see plan Section 2."
+    },
+    "valid": true,
+    "problems": []
+  },
+  "environment": {
+    "python": "3.12.9",
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "21.0.0",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0",
+    "numeric_threads": 2
+  },
+  "test_month": "2025-06",
+  "test_source": {
+    "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/test_data/yellow_tripdata_2025-06.parquet",
+    "bytes": 73542954,
+    "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+    "record": {
+      "name": "yellow_tripdata_2025-06.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+      "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/test_data/yellow_tripdata_2025-06.parquet",
+      "bytes": 73542954,
+      "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+      "matches_download_record": true,
+      "download_record": {
+        "name": "yellow_tripdata_2025-06.parquet",
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+        "bytes": 73542954,
+        "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+        "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+        "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+        "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+      },
+      "recorded_utc": "2026-11-21T22:09:15.593947+00:00",
+      "frozen_utc": "2026-11-21T22:08:55.715195+00:00",
+      "note": "Only the file size and SHA-256 were read; the records were not opened."
+    },
+    "matches_download_record": true,
+    "download_record": {
+      "name": "yellow_tripdata_2025-06.parquet",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+      "bytes": 73542954,
+      "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+      "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+      "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+      "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+    },
+    "recorded_after_freeze": true,
+    "record_written_after_freeze_utc": "2026-11-21T22:08:55.715195+00:00",
+    "record_belongs_to_superseded_freeze": false
+  },
+  "test_file_download_record": {
+    "name": "yellow_tripdata_2025-06.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+    "bytes": 73542954,
+    "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+    "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+    "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+    "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+  },
+  "development_inputs": {
+    "sha256": {
+      "development/sample_2025_01.parquet": "6f577d4b7d189d5e84ddfb5c966c91f5f2ee354af6931183caf68688a540f411",
+      "development/sample_2025_02.parquet": "f2bd75d435c3a29b2f1a4fc47e9784d412879e15da4004b1e9b68310ccc10aae",
+      "development/sample_2025_03.parquet": "50a40c9460da0612b4a1414237631fe01fe81397721c37dc9128a68da499674d",
+      "development/sample_2025_04.parquet": "6f6ab1200f720bbcc97d8a67c46fc0623758dd2cf757ba1760ea9e48f9468e56",
+      "development/sample_2025_05.parquet": "0cf3cbe507c14449623acf97da49948cb745cd26f5b8225ce5dd5a3125dc820a",
+      "development/validation_predictions.parquet": "7bf8e411d7611fe14617eea65180e384a1c7d2ad1d660c1ae5b03084db551390",
+      "contrasts_2026-10-25/validation_predictions.parquet": "df9be9b05b080eb2917af25d2d531bedfa291a8426ce6371d317b897b6856582",
+      "contrasts_2026-10-25/training_subsets.json": "866fe80a5de321eea8698f1dcc3cc685f947c00899a5a077dc0c69de7f359c3f",
+      "data/raw/taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    },
+    "embedded_hashes_agree_with_development_records": true
+  },
+  "development_sample_audits": {
+    "2025-01": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-02": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-03": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-04": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-05": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    }
+  },
+  "reproduction_gate": {
+    "training_rows": 100000,
+    "validation_rows": 25000,
+    "models_compared": 17,
+    "max_abs_prediction_difference_minutes": {
+      "global_median": 0.0,
+      "route_median": 0.0,
+      "route_hour_median": 0.0,
+      "route_block_weekend_median": 0.0,
+      "ridge": 0.0,
+      "boosting_leaves15": 0.0,
+      "boosting_leaves31": 0.0,
+      "zones_only": 0.0,
+      "no_destination": 0.0,
+      "no_origin": 0.0,
+      "no_month": 0.0,
+      "size_25000_seed441": 0.0,
+      "size_50000_seed441": 0.0,
+      "size_25000_seed442": 0.0,
+      "size_50000_seed442": 0.0,
+      "size_25000_seed443": 0.0,
+      "size_50000_seed443": 0.0
+    },
+    "tolerance_minutes": 1e-09,
+    "learning_curve_subset_row_ids_equal_october_25": {
+      "size_25000_seed441": true,
+      "size_50000_seed441": true,
+      "size_25000_seed442": true,
+      "size_50000_seed442": true,
+      "size_25000_seed443": true,
+      "size_50000_seed443": true
+    },
+    "passed": true
+  },
+  "final_training_sets": {
+    "primary_expanding_window": {
+      "pickup_months": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05"
+      ],
+      "candidate_rows": 125000,
+      "rows": 124989,
+      "purged_at_cutoff": 11,
+      "purged_by_pickup_month": {
+        "2025-05": 11
+      },
+      "rows_by_pickup_month": {
+        "2025-01": 25000,
+        "2025-02": 25000,
+        "2025-03": 25000,
+        "2025-04": 25000,
+        "2025-05": 24989
+      },
+      "label_cutoff": "2025-06-01T00:00:00",
+      "latest_training_pickup": "2025-05-31T23:56:08",
+      "latest_training_dropoff": "2025-05-31T23:56:38"
+    },
+    "anchor_january_april": {
+      "pickup_months": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04"
+      ],
+      "candidate_rows": 100000,
+      "rows": 100000,
+      "purged_at_cutoff": 0,
+      "purged_by_pickup_month": {},
+      "rows_by_pickup_month": {
+        "2025-01": 25000,
+        "2025-02": 25000,
+        "2025-03": 25000,
+        "2025-04": 25000
+      },
+      "label_cutoff": "2025-06-01T00:00:00",
+      "latest_training_pickup": "2025-04-30T23:56:01",
+      "latest_training_dropoff": "2025-05-01T00:06:47"
+    },
+    "learning_curve_subsets": {
+      "1/4": {
+        "rows": 31247,
+        "rows_by_pickup_month": {
+          "2025-01": 6250,
+          "2025-02": 6250,
+          "2025-03": 6250,
+          "2025-04": 6250,
+          "2025-05": 6247
+        }
+      },
+      "1/2": {
+        "rows": 62494,
+        "rows_by_pickup_month": {
+          "2025-01": 12500,
+          "2025-02": 12500,
+          "2025-03": 12500,
+          "2025-04": 12500,
+          "2025-05": 12494
+        }
+      }
+    },
+    "primary_training_distinct_routes": 3510,
+    "primary_training_routes_with_at_least_5_trips": 2715,
+    "primary_training_trips_per_route": {
+      "median": 15.0,
+      "mean": 35.60940170940171,
+      "max": 1051
+    },
+    "primary_training_calendar_hours": 3624,
+    "primary_training_route_hour_of_week_cells": 83884,
+    "primary_training_route_hour_of_week_cells_with_at_least_10_trips": 157,
+    "primary_training_trips_in_route_hour_of_week_cells_with_at_least_10_trips": 1954,
+    "primary_training_trips_per_hour_of_week_slot": {
+      "slots": 168,
+      "min": 23,
+      "median": 830.5,
+      "max": 1657,
+      "slots_with_at_least_10_trips": 168
+    },
+    "expected_counts_in_script": {
+      "primary_rows": 124989,
+      "primary_purged_at_cutoff": 11,
+      "anchor_rows": 100000,
+      "anchor_purged_at_cutoff": 0,
+      "learning_curve_rows": {
+        "1/4": 31247,
+        "1/2": 62494
+      }
+    },
+    "found_counts": {
+      "primary_rows": 124989,
+      "primary_purged_at_cutoff": 11,
+      "anchor_rows": 100000,
+      "anchor_purged_at_cutoff": 0,
+      "learning_curve_rows": {
+        "1/4": 31247,
+        "1/2": 62494
+      }
+    },
+    "matches_expected_counts": true
+  },
+  "gates": {
+    "Library versions equal development": "passed",
+    "Development inputs match recorded SHA-256": "passed",
+    "Stored development predictions reproduced exactly (17 fits: 7 main models, 4 feature controls, 6 learning-curve subsets; subset row IDs equal)": "passed",
+    "Final (June) training-set sizes equal the plan, from the development samples": "passed",
+    "June file size and SHA-256 match Test_Source_Record.json and the download record": "passed",
+    "Test_Source_Record.json was written after the freeze that FROZEN.json names": "passed",
+    "FROZEN.json matches the plan and this script": "passed",
+    "No completed final run exists in this folder": "passed"
+  }
+}

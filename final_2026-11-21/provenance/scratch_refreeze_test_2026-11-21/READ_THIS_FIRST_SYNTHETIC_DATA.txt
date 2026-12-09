@@ -1,0 +1,23 @@
+SCRATCH TEST - SYNTHETIC DATA - NOT JUNE 2025 RESULTS
+
+These files are copies of a scratch end-to-end test of the freeze / record / final / re-freeze path, run on
+2026-11-21 between 15:56 and 16:00 CST in a scratch copy of the plan folder (the session's scratchpad), not in plan/.
+
+The "test file" in that scratch copy was SYNTHETIC: the May 2025 raw TLC file with every timestamp shifted by
+31 days (tools/make_synthetic_june.py), size 61,786,764 bytes, SHA-256 4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe.
+The scratch script differed from plan/run_final_evaluation.py only in (a) the download-record size and SHA-256,
+set to the synthetic file's, and (b) for the first attempt, one inserted line that raised a simulated failure in
+final mode after the test file had been sampled (tools/patch_script.py). The real June 2025 file was not used.
+
+Every number in final_run_SYNTHETIC_STAND_IN_NOT_JUNE/ (including its Summary and Results, whose headings say
+"June 2025" because they were written by the same code) describes shifted May trips and is meaningless as a
+test result. The files were copied with a SCRATCH_ prefix and a .txt suffix so that the plan's script never
+treats them as run records.
+
+Sequence tested (stdout transcripts A_ to G2_): dry run (passed) -> freeze refusals (status line not FROZEN, plan
+changed after the dry run, no --frozen-by) -> freeze -> copy -> record-test-source (and its refusal to overwrite)
+-> final with the simulated failure after sampling -> fix -> final refused (script changed) -> FROZEN.json renamed
+-> freeze refused (no dry run of the fixed script) -> dry run of the fixed script -> re-freeze with the copy present
+(accepted, recorded under "refreeze") -> final into another folder refused -> final completed, earlier
+Run_Record kept -> second final refused -> freeze refused while FROZEN.json exists. tools/unit_checks.py also
+checked the test-source ordering refusals and every branch of result_statement().

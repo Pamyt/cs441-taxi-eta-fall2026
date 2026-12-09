@@ -1,0 +1,21 @@
+{
+  "name": "yellow_tripdata_2025-06.parquet",
+  "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+  "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "path": "/private/tmp/claude-501/-Users-pamyt-Desktop-2026-Fall-Homework/5612c66e-b45b-4973-87f5-303d04291282/scratchpad/refreeze_test_2026-11-21/proj/final_2026-11-21/plan/test_data/yellow_tripdata_2025-06.parquet",
+  "bytes": 61786764,
+  "sha256": "4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe",
+  "matches_download_record": true,
+  "download_record": {
+    "name": "yellow_tripdata_2025-06.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+    "bytes": 61786764,
+    "sha256": "4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe",
+    "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+    "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+    "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+  },
+  "recorded_utc": "2026-11-21T21:57:58.819110+00:00",
+  "frozen_utc": "2026-11-21T21:57:47.134800+00:00",
+  "note": "Only the file size and SHA-256 were read; the records were not opened."
+}

@@ -1,0 +1,10 @@
+MANUAL TRANSCRIPT (written by the shell, not by run_final_evaluation.py; not one of the dry run's hashed outputs).
+Purpose: show that final mode refuses in this folder before any freeze.
+Invoked (UTC): 2026-11-21T22:07:18Z
+Command: /opt/homebrew/bin/python3.12 -I -B run_final_evaluation.py final
+Script SHA-256: e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8
+Plan SHA-256: 0a0e808cac770b4a919d93437b7d00ad9c7c69c927d3e251f2e3c70f241c3476
+--- output ---
+REFUSED (final): FROZEN.json not found: the plan has not been frozen. Freezing is a separate, recorded step (README.md, section "Freezing and running").
+--- exit code: 2 ---
+final_run/ exists afterwards: no

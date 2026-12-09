@@ -1,0 +1,109 @@
+{
+  "created_utc": "2026-11-09T15:18:16.873598+00:00",
+  "scope": "Development replay of saved January\u2013May 2025 samples",
+  "source_files_sha256": {
+    "development/sample_2025_01.parquet": "6f577d4b7d189d5e84ddfb5c966c91f5f2ee354af6931183caf68688a540f411",
+    "development/sample_2025_02.parquet": "f2bd75d435c3a29b2f1a4fc47e9784d412879e15da4004b1e9b68310ccc10aae",
+    "development/sample_2025_03.parquet": "50a40c9460da0612b4a1414237631fe01fe81397721c37dc9128a68da499674d",
+    "development/sample_2025_04.parquet": "6f6ab1200f720bbcc97d8a67c46fc0623758dd2cf757ba1760ea9e48f9468e56",
+    "development/sample_2025_05.parquet": "0cf3cbe507c14449623acf97da49948cb745cd26f5b8225ce5dd5a3125dc820a",
+    "contrasts_2026-10-25/plan.json": "059b320bd317d532518ea1943f9c04e5a9f9c9fa7e704783009904c508ff3cad",
+    "contrasts_2026-10-25/summary.json": "9e4b1d91b9ba1ff3b867df0921e11eeb6ba9fc3be16ae1ea9c887b8028731efa",
+    "contrasts_2026-10-25/validation_predictions.parquet": "df9be9b05b080eb2917af25d2d531bedfa291a8426ce6371d317b897b6856582",
+    "development/plan.json": "0df45a385859bbe4fef8e17203e2a99a811493aca32380f46200be9f1b967450"
+  },
+  "script_sha256": "579504ed215863cf35a3ebbed612ba0192e29870232cbfa73414f4bd80c0b395",
+  "folds": [
+    {
+      "training_pickup_months": [
+        1
+      ],
+      "validation_pickup_month": 2
+    },
+    {
+      "training_pickup_months": [
+        1,
+        2
+      ],
+      "validation_pickup_month": 3
+    },
+    {
+      "training_pickup_months": [
+        1,
+        2,
+        3
+      ],
+      "validation_pickup_month": 4
+    },
+    {
+      "training_pickup_months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "validation_pickup_month": 5
+    }
+  ],
+  "training_label_cutoff": "Both pickup and drop-off must precede the first instant of the validation month.",
+  "features": [
+    "PULocationID",
+    "DOLocationID",
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "categorical_features": [
+    "PULocationID",
+    "DOLocationID"
+  ],
+  "target": "Trip duration in minutes, derived from drop-off minus pickup.",
+  "booster_parameters": {
+    "loss": "absolute_error",
+    "max_leaf_nodes": 31,
+    "max_iter": 250,
+    "learning_rate": 0.1,
+    "early_stopping": false,
+    "random_state": 441
+  },
+  "booster_prediction_rule": "Clip at zero, as in the October 25 comparison.",
+  "baseline_fallbacks": [
+    {
+      "level": "route_block_weekend",
+      "keys": [
+        "PULocationID",
+        "DOLocationID",
+        "hour_block",
+        "weekend"
+      ],
+      "minimum_training_support": 10
+    },
+    {
+      "level": "route_block",
+      "keys": [
+        "PULocationID",
+        "DOLocationID",
+        "hour_block"
+      ],
+      "minimum_training_support": 10
+    },
+    {
+      "level": "route",
+      "keys": [
+        "PULocationID",
+        "DOLocationID"
+      ],
+      "minimum_training_support": 5
+    },
+    {
+      "level": "global"
+    }
+  ],
+  "paired_date_bootstrap": {
+    "draws": 10000,
+    "seed": 4411025,
+    "quantity": "Trip-weighted model minus baseline MAE within each fold"
+  },
+  "selection": "Report all four folds with identical method settings. The May-selected configuration is fixed for this development replay.",
+  "input_scope": "Read only the five listed development samples and the listed existing May comparison artifacts."
+}

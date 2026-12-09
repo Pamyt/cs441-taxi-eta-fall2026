@@ -1,0 +1,41 @@
+{
+  "rule": "Pick two June 2025 test trips for the video's input/output examples and demo, by a fixed rule.\n\nA: weekday (Mon-Fri) 17:00-17:59 pickup on a route with at least 200 training trips.\nB: a route with 1-4 training trips (low support).\nIn each group, take the trip whose M3 absolute error is closest to the group's median M3 absolute error\n(ties: earliest pickup), so the examples are typical rather than best cases. Reads files only.",
+  "examples": {
+    "A_busy_route_weekday_17h": {
+      "group_trips": 264,
+      "group_mae_m3": 3.198,
+      "group_mae_b4": 3.078,
+      "group_median_abs_error_m3": 2.518,
+      "pickup_time": "2025-06-10 17:15:43",
+      "weekday": "Tue",
+      "hour": 17,
+      "pickup_zone": "Upper West Side North (238)",
+      "dropoff_zone": "Upper East Side North (236)",
+      "route_training_trips": 238,
+      "actual_minutes": 12.6,
+      "m3_minutes": 10.0,
+      "b4_minutes": 10.6,
+      "b4_fallback_level": "route_block_weekend",
+      "m3_abs_error": 2.5,
+      "b4_abs_error": 2.0
+    },
+    "B_low_support_route_1_to_4_trips": {
+      "group_trips": 590,
+      "group_mae_m3": 4.789,
+      "group_mae_b4": 12.018,
+      "group_median_abs_error_m3": 3.465,
+      "pickup_time": "2025-06-18 17:49:43",
+      "weekday": "Wed",
+      "hour": 17,
+      "pickup_zone": "Sutton Place/Turtle Bay North (229)",
+      "dropoff_zone": "Central Harlem (41)",
+      "route_training_trips": 1,
+      "actual_minutes": 27.4,
+      "m3_minutes": 24.0,
+      "b4_minutes": 11.3,
+      "b4_fallback_level": "global",
+      "m3_abs_error": 3.5,
+      "b4_abs_error": 16.1
+    }
+  }
+}

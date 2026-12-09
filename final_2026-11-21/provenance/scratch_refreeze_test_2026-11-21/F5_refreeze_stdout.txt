@@ -1,0 +1,48 @@
+{
+  "plan_file": "Final_Evaluation_Plan.md",
+  "plan_sha256": "2c70365e427f949d3b7b1a62f5a1930988f3ad76d87f2872f178e0a46572a942",
+  "plan_sha256_without_status_line": "98625f1335e6d1048fd779c5e22bc836f2509cd0e2acb143de732db19907c18f",
+  "plan_status_line": "Status: FROZEN on 2026-11-21 (SCRATCH TEST). Revised on November 21, 2026 after the staff feedback on the proposal was read (Section 9). It becomes binding only when the student changes this line to begin with \"Status: FROZEN\" followed by the date and runs the `freeze` command (Section 8).",
+  "script_file": "run_final_evaluation.py",
+  "script_sha256": "fbe441c1939b6ab8973f5b6b8683e0c4f570e6c45051d7154119b149b2b24b9a",
+  "dry_run_evidence": "dry_run_b/DRY_RUN_Completed.json",
+  "dry_run_cross_checks_all_passed": true,
+  "dry_run_plan_equals_this_plan_apart_from_status_line": true,
+  "frozen_utc": "2026-11-21T21:59:17.028289+00:00",
+  "frozen_by": "scratch test agent",
+  "staff_feedback": "Proposal_Feedback_2026-11-21.txt (pasted by the student on 2026-11-21); plan Section 9",
+  "test_file_download_record": {
+    "name": "yellow_tripdata_2025-06.parquet",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-06.parquet",
+    "bytes": 61786764,
+    "sha256": "4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe",
+    "downloaded": "2026-11-21, about 07:59 CST, with the student's approval, before this plan was frozen",
+    "sealed_location": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet (read-only, never opened)",
+    "recorded_in": "final_test_data_2026-11-21/README_SEALED.txt"
+  },
+  "sealed_test_file_at_freeze": {
+    "path": "final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet",
+    "present": true,
+    "bytes_from_file_metadata": 61786764,
+    "mode": "0o444",
+    "size_equals_download_record": true
+  },
+  "test_copy_present_at_freeze": true,
+  "refreeze": {
+    "superseded_markers": [
+      "FROZEN_superseded_1.json"
+    ],
+    "test_copy_present": true,
+    "test_source_record_present": true,
+    "test_source_record_frozen_utc": "2026-11-21T21:57:47.134800+00:00",
+    "test_source_record_written_after": "FROZEN_superseded_1.json",
+    "test_source_record_utc": "2026-11-21T21:57:58.819110+00:00",
+    "test_copy": {
+      "bytes": 61786764,
+      "sha256": "4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe",
+      "predates_this_freeze": true,
+      "matches_test_source_record_and_download_record": true
+    }
+  },
+  "statement": "Re-freeze after a documented technical correction (plan Section 7). The June copy was recorded after the superseded freeze FROZEN_superseded_1.json; every earlier attempt is logged in final_run/Console.log. No analysis choice changed after June data were read."
+}

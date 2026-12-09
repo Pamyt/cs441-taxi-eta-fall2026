@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-10-25T05:50:05.157591+00:00",
+  "execution": "Local CPU, two numerical threads; no downloads or model services.",
+  "training_months": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "validation_month": 5,
+  "test_month": 6,
+  "test_accessed": false,
+  "input_sha256": {
+    "development/sample_2025_01.parquet": "6f577d4b7d189d5e84ddfb5c966c91f5f2ee354af6931183caf68688a540f411",
+    "development/sample_2025_02.parquet": "f2bd75d435c3a29b2f1a4fc47e9784d412879e15da4004b1e9b68310ccc10aae",
+    "development/sample_2025_03.parquet": "50a40c9460da0612b4a1414237631fe01fe81397721c37dc9128a68da499674d",
+    "development/sample_2025_04.parquet": "6f6ab1200f720bbcc97d8a67c46fc0623758dd2cf757ba1760ea9e48f9468e56",
+    "development/sample_2025_05.parquet": "0cf3cbe507c14449623acf97da49948cb745cd26f5b8225ce5dd5a3125dc820a",
+    "development/validation_predictions.parquet": "7bf8e411d7611fe14617eea65180e384a1c7d2ad1d660c1ae5b03084db551390"
+  },
+  "source_sha256": "73ab49e7d7d41ab50b67fd882989b8c9a552cee79bad98e516170cc77e880b28",
+  "baseline_plan": [
+    "Route x hour median with >=5 training observations; route median (>=5) then global fallback.",
+    "Route x 3-hour block x weekend median with >=10 observations; route x 3-hour block (>=10), route (>=5), then global fallback."
+  ],
+  "ablation_plan": {
+    "zones_only": [
+      "PULocationID",
+      "DOLocationID"
+    ],
+    "no_destination": [
+      "PULocationID",
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "no_origin": [
+      "DOLocationID",
+      "hour",
+      "weekday",
+      "month"
+    ],
+    "no_month": [
+      "PULocationID",
+      "DOLocationID",
+      "hour",
+      "weekday"
+    ]
+  },
+  "model_configuration": {
+    "loss": "absolute_error",
+    "max_leaf_nodes": 31,
+    "max_iter": 250,
+    "learning_rate": 0.1,
+    "early_stopping": false,
+    "random_state": 441
+  },
+  "size_plan": {
+    "rows": [
+      25000,
+      50000,
+      100000
+    ],
+    "subsample_seeds": [
+      441,
+      442,
+      443
+    ],
+    "sampling": "Nested random permutations separately within each training month, equal allocation per month; 100k uses the complete fixed training sample once."
+  },
+  "uncertainty": "Exploratory paired bootstrap over the 31 May pickup dates; resample dates with replacement, aggregate absolute-error sums and counts; 10000 draws, seed 4411025. No claim of independent final-test significance or adjustment for development selection.",
+  "group_analysis": [
+    "departure hour",
+    "weekday",
+    "route seen >=20, 5-19, 1-4 or 0 training observations"
+  ],
+  "selection": "Report every planned contrast. Existing 100k full model is the fixed anchor; no final test is selected or opened."
+}

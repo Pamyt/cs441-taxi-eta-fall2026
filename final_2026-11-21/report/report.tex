@@ -1,0 +1,566 @@
+% CS441 final project report, draft of November 21, 2026 (revision of the draft of November 16, 2026).
+% The tables (generated/tab_*.tex), Figure 1 (fig_validation.pdf) and every number in the text (\fact{key},
+% defined in generated/facts.tex) are written by build_report_draft.py from the stored results of the taxi project,
+% of the frozen final evaluation (../plan) and of its independent check (../independent_check).
+% Rebuild:  python3 -I -B build_report_draft.py
+%           latexmk -pdf report.tex
+%           python3 -I -B build_report_draft.py --check
+% This revision adds the June 2025 test (box E5) and answers the staff feedback on the proposal
+% (../../Proposal_Feedback_2026-11-21.txt) in Sections 2.1 and 4 (E6). Comments "OPEN (Rn)" mark places that still
+% depend on the student (see open_items.txt).
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in,headheight=14pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage{enumitem,array,tabularx,titlesec,etoolbox,caption,microtype,makecell}
+\usepackage{flafter}             % a float never appears before the text that introduces it
+\usepackage[section]{placeins}   % and never drifts into the next section
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jinwu Hu},pdftitle={CS441 Final Project Report (draft)}}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\titleformat{\section}{\normalfont\fontsize{14.4}{17.3}\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14.4}\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\tablefont}{\small}  % a generated table may set \footnotesize for itself
+\AtBeginEnvironment{tabular}{\tablefont}
+\AtBeginEnvironment{tabularx}{\tablefont}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small CS441 | Final Project Report (draft)}
+\fancyhead[R]{\small Jinwu Hu (jinwuhu2)}
+\fancyfoot[L]{\small Draft, November 21, 2026}\fancyfoot[R]{\small\thepage}
+\makeatletter
+\newcommand{\fact}[1]{\@ifundefined{fact@#1}{\textbf{??#1??}\PackageWarning{report}{Undefined fact #1}}{\csname fact@#1\endcsname}}
+\makeatother
+\input{generated/facts.tex}
+% A dashed box marks content that does not exist yet.
+\newtcolorbox{placeholder}[1]{enhanced,frame hidden,colback=white,sharp corners,
+  borderline={0.6pt}{0pt}{black,dash pattern=on 3pt off 2pt},left=6pt,right=6pt,top=4pt,bottom=5pt,
+  before skip=6pt,after skip=4pt,fontupper=\small,before upper={\raggedright\textbf{#1}\par\smallskip}}
+% A solid box holds the held-out test result (it replaced the dashed "Final test (June 2025)" box of the draft).
+\newtcolorbox{resultbox}[1]{enhanced,breakable,colback=white,colframe=black,boxrule=0.6pt,sharp corners,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,before skip=6pt,after skip=8pt,fontupper=\small,
+  before upper={\setlength{\parskip}{4pt}\textbf{#1}\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+{\fontsize{14.4}{17.3}\selectfont\bfseries Pre-Trip Taxi Travel Time Estimation in Manhattan\par}
+\vspace{3pt}
+Jinwu Hu (jinwuhu2) \textbar{} CS441 final project \textbar{} Draft
+
+\textbf{Group members.} Jinwu Hu, NetID jinwuhu2 (individual project).
+
+{\small\textbf{Status of this draft.} Sections~\ref{sec:approach}--\ref{sec:exp} report the development results
+(January--May 2025) and the single held-out test on June 2025, run once on \fact{final-run-date} under an evaluation plan that was frozen before any June
+record was read (box E5 in Section~\ref{sec:exp-list}). The video, code and data links are still to be added.}
+
+% ======================================================================================================
+\section{Problem Description}
+
+\subsection{Motivation}
+Before a taxi trip starts, a passenger who must arrive on time, or a driver deciding whether to accept a fare, wants
+to know how long the trip will take. Within Manhattan the duration depends jointly on the two endpoints and on the
+departure time, and simple historical averages handle this poorly: an average for each route ignores the time of
+day, while a finer table of routes by time of day has too few past trips in most of its cells. This project builds a
+model that predicts the duration from information available at pickup and tests whether it is more accurate than
+strong historical lookup tables.
+
+\subsection{Use case}
+The intended users are taxi passengers planning when to leave and drivers estimating when they will be free for the
+next fare. Before the trip, the user enters the pickup zone, the destination zone and the departure time and
+receives an estimated duration in minutes; no live traffic feed or route planner is needed. The benefit is accuracy:
+on held-out June 2025 trips the model's mean absolute error is \fact{j-mae-m3} minutes, against \fact{j-mae-b4}
+minutes for the best lookup table of past trips chosen in development and \fact{j-mae-b6} minutes for the strongest
+simple baseline tested (Section~\ref{sec:exp}).
+
+\subsection{Formalize the machine learning problem}
+Each example is one yellow-taxi trip whose pickup and drop-off zones are both among the \fact{zones-manhattan} taxi
+zones of Manhattan. The raw inputs are the pickup zone, the destination zone and the pickup timestamp, from which the
+hour, the day of the week and the month are derived; in historical records the recorded drop-off zone stands in for
+the destination that a user would enter. The output is one nonnegative number, the predicted duration in minutes,
+and the label is the time from pickup to drop-off in minutes, so the task is regression scored by mean absolute
+error (MAE). Trip distance, fare, tip and drop-off time are outcomes of the trip and are never used as inputs.
+
+% ======================================================================================================
+\section{ML Approach}
+\label{sec:approach}
+
+\subsection{Approach design}
+\label{sec:design}
+In development, the baselines B1--B4 and the learned models M1--M3 are fitted on the same \fact{train-n} training
+trips from January--April 2025 and scored on the same \fact{valid-n} validation trips from May 2025
+(Section~\ref{sec:data}). For the final test on June 2025, every method, B5 and B6 included, is fitted on all
+\fact{j-train-n} saved January--May trips that ended before June began, with the settings fixed before June was read;
+M3 and B4 fitted on January--April, the training set described in the proposal, are also scored on June as an
+exploratory anchor (Section~\ref{sec:exp-list}). The baselines B1--B4 are lookup tables of training medians, B5 and B6 add a weekly
+cycle, and the learned models M1--M3 all use the same five inputs.
+
+\textbf{B1 Global median.} Predicts the median duration of all training trips for every trip. It shows how much
+error remains when the inputs are ignored and has no hyperparameters.
+
+\textbf{B2 Route median.} Predicts the median training duration of the same pickup--destination pair if the route
+has at least \fact{thr-route} training trips, and B1 otherwise. This is what a person with historical records would
+do, and the route captures most of the distance information. Its minimum support was fixed in advance.
+
+\textbf{B3 and B4 Time-aware route medians with back-off.} B3 uses the median of the route and pickup-hour cell if it
+has at least \fact{thr-route-hour} training trips, and B2 otherwise. B4 uses the cell of route, three-hour block of
+the pickup hour and weekday or weekend (at least \fact{thr-rbw} trips), then route and block (\fact{thr-rb}), then
+the route (\fact{thr-route}), and finally the global median. B4 is the strongest of the four development baselines
+and the reference of the proposal's success criterion; its block width and thresholds were written into the experiment plan before it was run
+and were not tuned on May.
+
+\textbf{B5 and B6 Weekly-cycle baselines (added after the proposal feedback).} The staff suggested SARIMA or other
+cyclical models. SARIMA forecasts one regularly spaced series from its own past values and seasonal lags, which does
+not fit this task: each prediction is for one trip and depends mostly on its route, but the \fact{tp-routes} routes
+in the January--May training data have a median of \fact{tp-route-median} trips each, spread over \fact{tp-hours}
+hours, so route-level hourly series would be almost empty; no June duration may be used before it is predicted, so
+a forecast of the whole month reduces to the seasonal pattern and level; and SARIMA forecasts a mean, while the metric is the
+absolute error of single trips. SARIMA itself is therefore not fitted. M3 already receives the hour and weekday, and
+the weekly cycle of \fact{j-slots} hours is also tested with two lookup baselines, fixed before the June file was read
+and using the support threshold of B4. B5 uses the median of the route and hour-of-week cell if it has at least
+\fact{thr-b5} training trips, and B4 otherwise; only \fact{tp-cells-10} of the \fact{tp-cells} occupied cells reach
+that support, so B5 equals B4 for most trips by construction. B6 is a multiplicative seasonal index, as in classical
+seasonal decomposition: it multiplies the B2 prediction by a city-wide factor for the hour of the week, the median
+ratio of duration to B2 prediction over all training trips in that hour of the week (each hour of the week has at
+least \fact{j-slot-min} training trips; factors from \fact{j-factor-min} to \fact{j-factor-max}), so every trip uses
+the weekly cycle.
+
+\textbf{M1 Ridge regression.} A linear model on one-hot encodings of the five inputs, fitted by penalized least
+squares with penalty weight \fact{ridge-alpha}. It tests whether an additive model suffices: it can learn a pickup
+effect, a destination effect and time effects, but not a separate duration for every route. Only this one penalty
+was run.
+
+\textbf{M2 and M3 Histogram gradient boosting (proposed).} The scikit-learn HistGradientBoostingRegressor~[3]
+(version \fact{sklearn}) with the pickup and destination zones as native categorical features and the hour, weekday
+and month as numeric features. Boosted trees can represent interactions between origin, destination and departure
+time, and categorical splits let sparse routes borrow strength from routes that share a zone. The model minimizes
+absolute error, which matches the evaluation metric and limits the influence of unusually long trips; predictions are
+clipped at zero. The fixed settings are a learning rate of \fact{lr}, \fact{max-iter} iterations without early
+stopping and random state \fact{seed-model}. The hyperparameter compared on May is the maximum number of leaves per
+tree, \fact{leaves-small} (M2) or \fact{leaves-large} (M3); M3 had the lower May MAE and is the final model. The input
+set and the training-set size were also varied (Section~\ref{sec:exp}). The test month never occurs in training, so
+the month input takes an unseen value there; the staff asked whether this makes the test month worse, and the June
+test therefore also scores M3 without the month (E6).
+
+\subsection{Approach innovation}
+\begin{itemize}
+\item \textbf{Strictly pre-trip inputs and control of label time.} Every input is known when the trip is requested.
+In the rolling validation a training trip counts only if it ended before the validation month began, so no label
+from the future enters training; this removed \fact{purged-feb}, \fact{purged-mar}, \fact{purged-apr} and
+\fact{purged-may} trips in the four folds.
+\item \textbf{Loss and representation matched to the task.} Absolute-error loss optimizes the reported metric
+directly, and categorical splits on the \fact{zones-manhattan} zones replace a sparse table of routes. The gain per
+trip is largest on sparse routes, where the lookup tables fall back to the global median: on May trips whose route
+had \fact{sup-14-label} training trips the MAE is \fact{sup-14-m3} minutes against \fact{sup-14-b4} for B4, and on
+routes never seen in training \fact{sup-0-m3} against \fact{sup-0-b4} (Table~\ref{tab:support}).
+\item \textbf{A strong, prespecified reference.} B4 is the kind of time-aware lookup table that could be deployed
+without machine learning; comparing against it, not only against a global average, isolates what the learned model
+adds.
+\end{itemize}
+
+% ======================================================================================================
+\section{Data}
+\label{sec:data}
+
+\subsection{Data design}
+\textbf{Sources.} The data are the public trip records of the New York City Taxi and Limousine Commission
+(TLC)~[1]: the monthly yellow-taxi Parquet files for January--May 2025 (\fact{download-mb}~MB, downloaded on
+\fact{download-date}) and the official taxi-zone lookup table, with fields as defined in the TLC data
+dictionary~[2]. These are raw operational records published by a city agency, not a dataset prepared for machine
+learning: I defined the population, the label, the sampling and the splits. The June 2025 file (\fact{june-mb}~MB),
+reserved for the final test, was downloaded on \fact{june-download-date} with its size and SHA-256 recorded; it
+stayed sealed and unopened until the evaluation plan was frozen, and the plan was frozen before any June record was
+read (Section~\ref{sec:exp-list}).
+
+\textbf{Collection and curation.} A script streams each monthly file in batches and keeps a record only if (i) both
+zones are in Manhattan according to the zone lookup, (ii) the pickup timestamp falls in the month of the file,
+(iii) both timestamps and both zone IDs are present, and (iv) the duration is positive and at most
+\fact{max-duration} minutes. Every eligible record receives a uniform random priority (seed \fact{seed-base} plus the
+month number), and the \fact{sample-per-month} records with the smallest priorities form the sample of that month, a
+uniform sample without replacement. Table~\ref{tab:data} lists the counts.
+
+\textbf{Organization.} Trips are assigned to months by pickup time. Training: January--April (\fact{train-n} trips,
+\fact{sample-per-month} per month). Validation: May (\fact{valid-n} trips), used for every model and design choice.
+Test: a \fact{june-n}-trip sample of June 2025, drawn by the same rules after the method and the evaluation plan were
+frozen. The rolling validation in Section~\ref{sec:exp} reuses the same five samples, with February, March, April and
+May in turn as the validation month, and the final test is its next step: the June models are fitted on all
+January--May trips that ended before June began (\fact{j-train-n} trips; this label cutoff removed \fact{j-purged}
+May trips).
+
+\begin{table}[htb]
+\centering
+\input{generated/tab_data.tex}
+\caption{Trip records by month. Raw: records in the TLC file; eligible: records that meet the four rules of
+Section~\ref{sec:data}; sample: trips drawn uniformly at random from the eligible records. February to April are
+also validation months in the rolling-origin folds of Section~\ref{sec:exp}. The records of June, the test month,
+were read once, by the final run.}
+\label{tab:data}
+\end{table}
+
+\subsection{Data innovation/effort}
+\begin{itemize}
+\item \textbf{Raw records at scale.} In development the pipeline processed \fact{raw-total} raw records,
+\fact{eligible-total} of them eligible, directly from the published files, derived the label from the timestamps and
+kept only complete, plausible trips within Manhattan; between \fact{elig-min} and \fact{elig-max} of the records of a
+development month are eligible; June used the same rules (Table~\ref{tab:data}).
+\item \textbf{A split that mimics deployment.} Training months precede the validation month, which precedes the test
+month, so every evaluation predicts a later period than the model has seen; the test month is held out at the level
+of the file.
+\item \textbf{Provenance.} The SHA-256 hash of every downloaded file and every sample is recorded; every experiment
+wrote its plan before fitting, the later experiments and the June test with the hashes of their inputs; and independent
+checks, recorded with each run, recomputed every metric from the stored predictions and rebuilt the time-aware
+baselines. All checks passed.
+\item \textbf{Labels without annotation.} The label comes from the recorded timestamps, so no manual annotation is
+needed. The main data assumption is that the recorded drop-off zone is the destination that the user would have
+entered (Section~\ref{sec:conclusions}).
+\end{itemize}
+
+% ======================================================================================================
+\section{Experiments \& Analysis}
+\label{sec:exp}
+
+\subsection{Experiments}
+\label{sec:exp-list}
+% The development floats are defined here, before the text that cites them, so that they are placed before box E5.
+\begin{table}[tb]
+\centering
+\input{generated/tab_may.tex}
+\caption{May 2025 validation (\fact{valid-n} trips; training on January--April). MAE, P90, peak and off-peak MAE in
+minutes; smaller is better. The interval column gives M3 minus the method, with the 95\% paired date-bootstrap
+interval. ``Significantly better than'' lists the methods with a significantly larger MAE (bootstrap, Holm-adjusted
+over \fact{n-pairs} pairs); $^{\dagger}$the sign test over dates does not confirm this difference.}
+\label{tab:may}
+\end{table}
+\begin{table}[tb]
+\centering
+\input{generated/tab_rolling.tex}
+\caption{Rolling-origin validation on the development months. Each fold trains on all earlier months; a training trip
+must end before the validation month starts (purged trips in parentheses). MAE in minutes; the 95\% paired
+date-bootstrap intervals are those stored with the backtest. The last column counts the validation dates on which M3
+has the lower daily MAE.}
+\label{tab:rolling}
+\end{table}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{fig_validation.pdf}
+\caption{(a) MAE of B4 and M3 in the four rolling-origin folds of Table~\ref{tab:rolling}. (b) May validation MAE
+by pickup hour; all \fact{hours-n} strata use the same May sample. (c) May MAE of the M3 configuration trained on
+nested random subsets of the training data, balanced across the training months; bars show the minimum and maximum
+over \fact{lc-runs} subsamples, not confidence intervals, and the \fact{lc-100k-n}-trip point is a single fit.}
+\label{fig:validation}
+\end{figure}
+\begin{table}[tb]
+\begin{minipage}[t]{0.555\textwidth}\vspace{0pt}
+\input{generated/tab_design_a.tex}
+\caption{Input sets of the boosting model (May MAE in minutes). Each control is M3 retrained on the listed inputs
+only; the interval is the stored 95\% paired date-bootstrap interval of M3 minus the control.}
+\label{tab:design}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.405\textwidth}\vspace{0pt}
+\input{generated/tab_support.tex}
+\caption{May MAE (minutes) by route support, the number of training trips on the pickup--destination route. On the
+two sparsest groups B2 and B4 both use the global median.}
+\label{tab:support}
+\end{minipage}
+\end{table}
+
+\textbf{Metrics.} MAE in minutes is the primary metric. I also report the relative MAE reduction against B4 (the
+proposal's targets are an MAE of at most \fact{target-mae} minutes and a reduction of at least \fact{target-red}),
+the 90th percentile of the absolute error (P90), the MAE in peak hours (\fact{peak-def}, every day) and in off-peak
+hours, the MAE by pickup hour and by route support, and on June the mean signed error (prediction minus actual).
+
+\textbf{Statistical tests.} All methods are scored on the same trips, so comparisons are paired. In development
+(E1--E4), for two methods I average the per-trip difference of absolute errors and obtain a 95\% interval by
+resampling the \fact{may-dates} validation dates with replacement (\fact{draws} draws, seed \fact{boot-seed}), so that
+the trips of one day stay together. For the \fact{n-pairs} pairs of the seven methods, the two-sided bootstrap
+$p$-values are Holm-adjusted, and a difference is called significant if its adjusted $p$-value is below the
+familywise level of \fact{alpha-fw}; an exact sign test over dates, Holm-adjusted in the same way, serves as a
+distribution-free check. For the input controls and the rolling folds, a difference is called significant if its 95\%
+interval excludes zero. The pairwise tests are new: they were computed from the stored per-trip predictions by
+\code{build\_report\_draft.py}, without refitting, and they reproduce the intervals stored by the earlier runs
+exactly. On June (E5, E6) the primary test is the paired $t$-test over the \fact{june-n} test trips, because the test
+sample is a uniform random sample of the eligible June 2025 trips and the question is about those trips; the date
+bootstrap above, with the same draws and seed, and a bootstrap over pickup zones are robustness checks (R1 and R2).
+Unlike Table~\ref{tab:may}, the June pairwise tests are trip-level $t$-tests with Holm adjustment, and the method of
+Table~\ref{tab:may} is computed on June as a robustness family.
+
+\textbf{E1: comparison of all methods on May (Table~\ref{tab:may}).} M3 has the lowest error on every metric. After
+Holm adjustment it is significantly better than each of the other six methods, and against B4 it has the lower MAE on
+every one of the \fact{may-dates} dates. Of the \fact{n-pairs} pairwise differences, \fact{n-sig-boot} are
+significant by the bootstrap, each with adjusted $p = \fact{holm-max-sig}$, the smallest value that \fact{draws}
+draws allow over \fact{n-pairs} pairs; the exception is B3 against B2
+(\fact{diff-b3-b2} minutes, interval \fact{ci-b3-b2}). The sign test agrees on all pairs but one: B4 has a lower MAE
+than B2 on only \fact{days-b4-b2} of the \fact{may-dates} dates (adjusted $p = \fact{signp-b4-b2}$), so the gain of
+B4 over B2 is small and less certain.
+
+\textbf{E2: rolling-origin validation (Table~\ref{tab:rolling}, Figure~\ref{fig:validation}a).} To test whether the
+May result depends on one month, B4 and M3 with unchanged settings were refitted for each validation month from
+February to May on all earlier months. M3 is better than B4 in every fold and on every one of the
+\fact{roll-dates} validation dates (largest sign-test $p$-value \fact{roll-sign-pmax}), with MAE reductions from
+\fact{roll-red-min} to \fact{roll-red-max}. The May fold gives \fact{roll-may-mae} rather than \fact{mae-m3} minutes
+because the label cutoff removed \fact{purged-may} training trips that ended in May.
+
+\textbf{E3: design decisions on inputs and training size (Table~\ref{tab:design}, Figure~\ref{fig:validation}c).}
+Removing the pickup zone raises the MAE from \fact{mae-m3} to \fact{feat-no-origin-mae} minutes, and removing the
+destination zone raises it to \fact{feat-no-destination-mae}. Keeping both zones but dropping all time inputs raises it to
+\fact{feat-zones-only-mae}, and dropping only the month raises it to \fact{feat-no-month-mae}, a small but significant
+change. With the settings of M3 fixed, the MAE falls from \fact{lc-25k-mean} with \fact{lc-25k-n} training trips
+(range \fact{lc-25k-range} over \fact{lc-runs} random subsamples, seeds \fact{lc-seeds}) to \fact{lc-50k-mean} with
+\fact{lc-50k-n} (range \fact{lc-50k-range}) and \fact{lc-100k-mean} with all \fact{lc-100k-n}. E6 repeats the month
+and training-size contrasts on June.
+
+\textbf{E4: where errors remain (Figure~\ref{fig:validation}b, Table~\ref{tab:support}).} Errors are largest from
+late morning to early evening, with the highest M3 MAE at \fact{hour-worst} (\fact{hour-worst-mae} minutes) and the
+lowest at \fact{hour-best} (\fact{hour-best-mae} minutes); M3 is below B4 in all \fact{hours-m3-lower} hours. By
+route support, the gain per trip is largest where the lookup tables must fall back to the global median: on routes with
+\fact{sup-14-label} training trips M3 has an MAE of \fact{sup-14-m3} minutes against \fact{sup-14-b4}, and on unseen
+routes \fact{sup-0-m3} against \fact{sup-0-b4}. Routes with \fact{sup-20-label} training trips, which carry most of
+the May trips (\fact{sup-20-n} of \fact{valid-n}), show a smaller gain (\fact{sup-20-m3} against \fact{sup-20-b4}).
+
+\FloatBarrier
+\begin{resultbox}{E5: Final test (June 2025), one held-out run under the frozen evaluation plan}
+\textbf{Protocol.} A written evaluation plan, revised after the staff feedback (E6) and checked by a dry run with May
+standing in for June, fixed the test sampling, training data, models, metrics, tests and decision rules. It was frozen
+on \fact{freeze-date}, with its SHA-256 and that of the evaluation script recorded, before any June record was read.
+The June file had been downloaded earlier that day, a departure from the order of the plan's earlier draft (freeze,
+then download); it was kept sealed, and the run first checked that its copy had the size and SHA-256
+recorded at download. It then drew the test sample (\fact{june-n} of \fact{j-eligible} eligible trips, on \fact{j-dates} dates,
+from \fact{j-zones} pickup zones), refitted every method and completed at its first attempt; it is not repeated. An
+independent check recomputed every June metric and test from the saved per-trip predictions (\fact{ic-passed} checks
+passed, \fact{ic-failed} failed), and \fact{ic-refit} refitted models reproduced the stored June predictions exactly.
+
+\textbf{Primary result.} M3 has an MAE of \fact{j-mae-m3} minutes against \fact{j-mae-b4} for B4, a reduction of
+\fact{j-red-m3-b4} (Table~\ref{tab:june}). The paired difference is \fact{j-diff-m3-b4} minutes (95\% $t$-interval
+\fact{j-ci-m3-b4}, \fact{j-p-m3-b4}). Resampling dates (R1) gives \fact{j-day-ci-m3-b4}, with M3 better on
+\fact{j-day-won} of \fact{j-dates} days, and resampling pickup zones (R2) gives \fact{j-zone-ci-m3-b4}, with M3 better
+in \fact{j-zone-won} of \fact{j-zones} zones. Both proposal targets are met: the MAE is below \fact{target-mae}
+minutes, and even the lower end of the trip-bootstrap interval of the reduction, \fact{j-tb-red-lo}, exceeds
+\fact{target-red}. In the words that the plan fixed for this outcome: ``\fact{j-statement}''
+
+\par\smallskip
+{\centering\input{generated/tab_june.tex}\par}
+\captionsetup{hypcap=false}% a caption inside a box cannot anchor its table
+\captionof{table}{June 2025 test (\fact{june-n} trips; every method fitted on January--May with the label cutoff).
+MAE, P90, peak and off-peak MAE and mean signed error in minutes. The last two columns give M3 minus the method with
+its 95\% paired $t$-interval over trips and its 95\% date-bootstrap interval. B5, B6 and M3 without the month were
+added after the proposal feedback (E6).}\label{tab:june}
+\setlength{\parskip}{4pt}% \captionof resets it inside the box
+
+\textbf{A stronger simple baseline.} B6, the route median scaled by the weekly cycle, has a lower June MAE than B4
+(\fact{j-mae-b6} against \fact{j-mae-b4} minutes). Against B6, M3's reduction is \fact{j-red-m3-b6}, below the
+\fact{target-red} that the proposal set against B4 (difference \fact{j-diff-m3-b6} minutes, $t$-interval
+\fact{j-ci-m3-b6}, date bootstrap \fact{j-day-ci-m3-b6}). B6 had already beaten B4 in the dry run on May, before the
+freeze (\fact{dry-mae-b6} against \fact{dry-mae-b4} minutes; M3's reduction against it \fact{dry-red-m3-b6}), but it
+was not among the development candidates, so the plan kept B4 as the reference of the targets and required this
+reading beside them.
+
+\textbf{Secondary result.} The pre-specified month comparison finds no significant difference (\fact{j-diff-month}
+minutes, $t$-interval \fact{j-ci-month}; F1 in E6). The pairwise tests below were also pre-specified; the other
+analyses of E5 and E6, B6 included, are exploratory.
+
+\textbf{The proposal's training window.} The proposal described training on January--April and did not say whether
+the final model would be refitted. The January--May fit was chosen in the earlier draft of the plan, before the staff
+feedback was read, because it is the next step of the validated rolling procedure and leaves no month between training
+and test. Fitted on January--April only, M3 and B4 have June MAEs of \fact{a-mae-m3} and \fact{a-mae-b4} minutes
+(reduction \fact{a-red-m3-b4}, $t$-interval \fact{a-ci-m3-b4}), so both targets are also met in the proposal's
+configuration; adding May changed M3's MAE by \fact{j-diff-m3-a} minutes (\fact{j-ci-m3-a}).
+
+\textbf{Other results.} Of the \fact{j-n-pairs} trip-level pairwise $t$-tests among B1--B4 and M1--M3, \fact{j-n-sig}
+are significant after Holm adjustment; as on May, the exception is B3 against B2 (\fact{j-diff-b3-b2} minutes,
+\fact{j-ci-b3-b2}, adjusted $p = \fact{j-holm-b3-b2}$). The method of Table~\ref{tab:may} gives the same verdicts, and
+again its sign test does not confirm B4 over B2 (B4 lower on \fact{j-days-b4-b2} of \fact{j-dates} dates, adjusted
+$p = \fact{j-signp-b4-b2}$). M3 beats B4 in all \fact{j-hours-m3-lower} pickup hours, and its gain is again largest on sparse
+routes (\fact{sup-14-label} training trips: \fact{j-sup-14-m3} against \fact{j-sup-14-b4} minutes; unseen routes:
+\fact{j-sup-0-m3} against \fact{j-sup-0-b4}). The input controls keep their May order (without the destination
+\fact{j-feat-no-destination-mae}, without the pickup zone \fact{j-feat-no-origin-mae}, zones only
+\fact{j-feat-zones-only-mae}). Mean signed errors are negative for every method, since medians and absolute-error fits
+estimate a typical rather than an average duration; M3's, \fact{j-mse-m3} minutes, is smaller in size than the
+\fact{dry-mse-m3} of the same procedure on May (dry run), so there is no sign that June trips ran systematically
+longer than the training months suggested.
+\end{resultbox}
+
+\textbf{E6: the proposal feedback, tested on June (Table~\ref{tab:feedback}).} The staff review asked whether the
+month input makes a month outside training worse and suggested considering dropping it (F1), suggested SARIMA or other cyclical
+models (F2), and suggested varying the number of training samples (F3). Before the freeze, the plan turned F1 into a
+pre-specified comparison and F2 and F3 into exploratory analyses.
+
+\emph{F1.} M3 with and without the month, both fitted on January--May, have June MAEs of \fact{j-mae-m3} and
+\fact{j-mae-m3nm} minutes (difference \fact{j-diff-month}, $t$-interval \fact{j-ci-month}, \fact{j-p-month}; the
+date-bootstrap interval \fact{j-day-ci-month} includes zero). The pre-specified statement is therefore: ``\fact{j-month-statement}''
+June's month value never occurs in training, but the trees treat it like the latest training month: changing it from
+\fact{j-month-val} to \fact{j-month-latest} leaves every M3 prediction unchanged. In the reviewer's setting, training
+on January--April, the month helped slightly (\fact{j-diff-a-month} minutes, \fact{j-ci-a-month}), as on May
+(Table~\ref{tab:design}). M3 keeps the month, as the plan fixed before the test.
+
+\emph{F2.} B5 reaches its hour-of-week cell for only \fact{j-b5-hw} June trips and equals B4 on the other
+\fact{j-b5-same} (\fact{j-b5-same-pct}), so its null difference from B4 says nothing about weekly cycles in general.
+B6, which applies the cycle to every trip, beats both B2 (\fact{j-diff-b6-b2} minutes) and B4 (\fact{j-diff-b6-b4}),
+so a city-wide weekly cycle carries real signal; M3, whose trees can combine the hour and weekday with the two zones,
+still beats B6 (E5).
+
+\emph{F3.} With their settings fixed, M3 and B4 were refitted on nested subsets with a quarter and a half of the
+January--May training trips (\fact{j-lc-runs} seeds each). As the training set grows from \fact{j-lc-q-n} to
+\fact{j-lc-h-n} and \fact{j-train-n} trips, M3's June MAE falls from \fact{j-lc-q-m3} to \fact{j-lc-h-m3} and
+\fact{j-mae-m3}, and B4's falls faster, from \fact{j-lc-q-b4} to \fact{j-lc-h-b4} and \fact{j-mae-b4}; M3's advantage
+narrows from \fact{j-gap-q} to \fact{j-gap-f} minutes, much as its relative advantage shrank with a growing history in
+development (E2). Neither curve has levelled off; on May, M3 improved from \fact{lc-25k-mean} to \fact{lc-100k-mean}
+minutes between \fact{lc-25k-n} and \fact{lc-100k-n} training trips (E3).
+
+\begin{table}[htb]
+\centering
+\input{generated/tab_feedback.tex}
+\caption{June analyses for the three points of the staff feedback (MAE in minutes). Top: paired differences with the
+95\% $t$-interval over trips and the 95\% date-bootstrap interval; the first row is the pre-specified month
+comparison, the others are exploratory. Bottom: M3 and B4 refitted on nested subsets of the January--May training
+trips; the ranges are over \fact{j-lc-runs} subsamples, not confidence intervals, and the full set is a single fit.}
+\label{tab:feedback}
+\end{table}
+\FloatBarrier   % Table 7 belongs to E6: keep it out of the list of conclusions
+
+\subsection{Conclusions}
+\label{sec:conclusions}
+\begin{itemize}
+\item \textbf{The learned model beats every baseline significantly, in development and on the held-out June test.}
+On May, M3 lowers the MAE by \fact{red-m3-b4} relative to B4 (\fact{diff-m3-b4} minutes, 95\% interval
+\fact{ci-m3-b4}) and the P90 error from \fact{p90-b4} to \fact{p90-m3} minutes, and it is better in both peak and
+off-peak hours; on development data it meets both proposal targets in May and in every rolling fold. On June it lowers
+the MAE by \fact{j-red-m3-b4} (\fact{j-diff-m3-b4} minutes, $t$-interval \fact{j-ci-m3-b4}) and the P90 error from
+\fact{j-p90-b4} to \fact{j-p90-m3} minutes; both targets are met, and the difference stays significant when dates or
+pickup zones are resampled (E5).
+\item \textbf{A weekly cycle gives a stronger simple baseline, and against it the gain is smaller.} B6 beats B4 on
+June, as it did on May in the dry run, so B4, the reference of the proposal's target, is not the strongest simple
+baseline. M3 still beats B6 significantly, but by \fact{j-red-m3-b6}, less than the \fact{target-red} that the
+proposal's target requires against B4. SARIMA itself was not fitted, since it does not suit trip-level prediction on
+sparse routes (Section~\ref{sec:design}), and a separate weekly profile for each route (B5) is too sparse to differ
+from B4.
+\item \textbf{Route-specific interactions matter more than the learner.} The additive model M1 is worse than the
+plain route median B2 (\fact{mae-m1} against \fact{mae-b2}; June: \fact{j-mae-m1} against \fact{j-mae-b2}), so the
+pickup--destination interaction carries most of the signal. Time-aware lookup tables add little (B4 minus B2:
+\fact{diff-b4-b2} minutes), and most of their route--time cells are too sparse: B4 reaches its most specific cell for
+only \fact{cov-rbw} of the \fact{valid-n} May trips (\fact{cov-rbw-pct}). Boosting obtains the time effect without
+dense cells: adding the time inputs to the two zones lowers its MAE from \fact{feat-zones-only-mae} to \fact{mae-m3}.
+\item \textbf{Capacity and data both help.} \fact{leaves-large} leaves beat \fact{leaves-small}
+(\fact{diff-m3-m2} minutes, interval \fact{ci-m3-m2}; June: \fact{j-diff-m3-m2}, \fact{j-ci-m3-m2}), and the
+training-size curves still fall at \fact{lc-100k-n} trips on May and at \fact{j-train-n} on June, so a larger training
+sample is a promising inexpensive improvement; samples larger than the saved \fact{sample-per-month} trips per month
+were not tested. B4 gains more from extra data than M3, so M3's advantage narrows as the training set grows (E6).
+\item \textbf{The advantage holds in every fold and on June, but its relative size falls as the history grows.} The
+reduction falls from \fact{roll-red-max} with one training month to \fact{roll-red-min} with four, while B4 reaches its
+most specific cell for more trips (\fact{roll-rbw-feb} in the February fold, \fact{roll-rbw-may} in the May fold).
+June, the next step of the same procedure with five training months, continues the trend: \fact{j-red-m3-b4}, with
+B4's most specific cell used for \fact{j-cov-rbw} trips.
+\item \textbf{The month input made no significant difference on June.} Dropping it, as the reviewer suggested
+considering, would not have changed M3's June MAE significantly (with minus without: \fact{j-diff-month} minutes,
+$t$-interval \fact{j-ci-month}), so any effect is small in either direction; the trees treat June like May, the latest
+training month. With January--April training the month helped slightly, as on May.
+\item \textbf{Limits.} May informed the choice of M3, and the folds share an expanding history, so the development
+intervals account neither for that selection nor for refitting on other training samples. June involves no
+selection, but its intervals are also conditional on the fitted models: across training subsamples of the same size,
+M3's June MAE varied by up to \fact{j-lc-spread} minutes (with a quarter of the trips; F3). June is one month of one year and does not show
+seasonal or year-round performance. The month input never takes its validation or test value in training. The
+recorded drop-off zone is only a proxy for the intended destination. Trips longer than \fact{max-duration} minutes and
+trips that leave Manhattan are excluded.
+\end{itemize}
+
+\subsection{Experimental Thoroughness and Innovation}
+\begin{itemize}
+\item \textbf{Plans before results and independent checks.} Every experiment wrote its plan before any model was
+fitted, and all planned model and input comparisons are reported, including the poor result of M1. Independent
+checks rebuilt the time-aware baselines and recomputed every metric from the stored predictions, and refitting M3 in
+the follow-up experiment reproduced all \fact{valid-n} original May predictions exactly (largest difference
+\fact{repro-diff}).
+\item \textbf{More than one split and more than one test.} Rolling-origin validation with a label cutoff, a
+date-level bootstrap that respects dependence within a day, Holm adjustment over all pairs of methods, and a
+distribution-free sign test; on June, a trip-level $t$-test with date and pickup-zone bootstraps, and the development
+method as a robustness family.
+\item \textbf{A sealed test month and a frozen plan.} The June file was kept sealed, with its size and SHA-256
+recorded at download, until a written plan fixing the training data, models, metrics, tests and decision rules had
+been frozen, so no design choice could depend on June. The final run read June once and reports every planned result,
+favorable or not, including the stronger baseline B6. Each point of the staff feedback became a June analysis fixed
+before the freeze (E6), without changing the model selected in development.
+\end{itemize}
+
+% ======================================================================================================
+\section{Application}
+
+\subsection{Application}
+% OPEN (R6): the staff feedback did not ask for a working demonstration; no interface has been built yet.
+The application would be a pre-trip travel-time estimator, run as a command-line tool or a notebook cell. The user
+selects the pickup and destination zones by name from the TLC zone lookup table and enters the departure date and
+time. The tool derives the hour, weekday and month, applies the trained M3 model and returns
+the estimated duration in minutes. It also reports how many training trips exist for the route and flags routes with
+fewer than \fact{thr-route} training trips, where errors are much larger (Table~\ref{tab:support}). Every stored
+boosting fit, on up to \fact{j-train-n} training trips, took between \fact{fit-min} and \fact{fit-max} seconds on the
+development computer (\fact{threads}~CPU threads), so the model can be retrained whenever TLC publishes a new month
+of records.
+
+\subsection{Development effort and innovation}
+The interface is deliberately minimal. The development effort went into the pipeline behind it: a streaming sampler
+for the published monthly files, hierarchical back-off baselines, a rolling-origin backtest with a label cutoff,
+written plans and input hashes, independent verification checks, and a build script that produces the tables, the
+figure and the tests of this report directly from the stored results.
+
+% ======================================================================================================
+\section{Application Video}
+\begin{placeholder}{Video link - to be added}
+Link to the publicly viewable video: \emph{to be added}.
+\end{placeholder}
+
+% ======================================================================================================
+\section{Acknowledgments / Attribution}
+
+\subsection{Link to your code (required)}
+\begin{placeholder}{Code repository link - to be added}
+Repository URL: \emph{to be added}. Planned contents: \code{run\_development.py} (download, filtering, sampling and
+development models), \code{run\_contrasts.py} (time-aware baselines, feature controls and training sizes),
+\code{run\_rolling\_backtest.py} and \code{verify\_rolling\_backtest.py} (rolling-origin validation and its
+independent check), \code{run\_final\_evaluation.py} with the frozen evaluation plan and \code{independent\_check.py}
+(the June test and its check), and \code{build\_report\_draft.py} (tables, figure and statistical tests of this
+report).
+\end{placeholder}
+
+\subsection{Link to your data}
+Raw data: TLC Trip Record Data~[1], \url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}
+(yellow-taxi files for January--June 2025 and the taxi-zone lookup table).
+\begin{placeholder}{Derived data link - to be added}
+URL: \emph{to be added}. Planned contents: the five monthly development samples, the June 2025 test sample, the
+per-trip validation and test predictions, and the experiment plans, results and verification files, with their
+SHA-256 hashes.
+\end{placeholder}
+
+\subsection{External citations or resources}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em]
+\item NYC Taxi and Limousine Commission. TLC Trip Record Data: yellow taxi trip records, January--June 2025, and the
+taxi zone lookup table. \url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}. January--May files
+downloaded on \fact{download-date}, the June file on \fact{june-download-date}.
+\item NYC Taxi and Limousine Commission. Data Dictionary -- Yellow Taxi Trip Records. Linked from the TLC Trip Record
+Data page~[1].
+\item scikit-learn developers. sklearn.ensemble.HistGradientBoostingRegressor, scikit-learn documentation; version
+\fact{sklearn} was used.\newline
+{\small\url{https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html}}
+\end{enumerate}
+Software: Python with scikit-learn, pandas, NumPy, PyArrow, SciPy ($t$-tests and sign tests) and matplotlib.
+
+\subsection{Group member contributions}
+This is an individual project. Jinwu Hu (jinwuhu2), the only group member, did all of the work: problem formulation,
+data collection and curation, modeling, experiments and statistical analysis, the application design, the report and
+the video.
+
+\textbf{Did group members contribute roughly equally or unequally?} Not applicable: the project has a single member.
+
+\end{document}

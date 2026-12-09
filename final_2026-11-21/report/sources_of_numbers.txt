@@ -1,0 +1,442 @@
+Sources of the numbers in report.pdf (CS441 final project report, draft of November 21, 2026)
+
+All paths are relative to the CS441 course folder. Every table, the figure and every number in the text
+are written by build_report_draft.py from the files below. No number in report.tex is typed by hand except
+the method names (B1-B6, M1-M3), the names of the staff feedback points (F1-F3), of the experiments (E1-E6)
+and of the robustness checks (R1, R2), the metric name P90, the years 2025 and 2026 and the 95% interval
+level; 'python3 -I -B build_report_draft.py --check' lists any other digit in the text. Re-run the script
+to refresh this file.
+
+1. Input files (SHA-256 checked against the hash recorded by the run that wrote them)
+   The June 2025 trip file (final_test_data_2026-11-21/) and its copy (final_2026-11-21/plan/test_data/) are
+   not opened; their size and SHA-256 come from FROZEN.json and Test_Source_Record.json.
+   Final_Project/taxi/run_development.py
+      41837cfcd1085e69d87dfe9058bff86d6905eb1c3e720a842a4128dd852e8df7  (equals the recorded hash)
+   Final_Project/taxi/development/plan.json
+      0df45a385859bbe4fef8e17203e2a99a811493aca32380f46200be9f1b967450  (equals the recorded hash)
+   Final_Project/taxi/development/development_summary.json
+      e888c4e6359ff0077cc6f6e0a595a911ce96c987c1eee7d1d7e814a4a3d673d8  (equals the recorded hash)
+   Final_Project/taxi/development/source_manifest.json
+      5b23b653dbe886746824acc634bf6e055aff59a8c288cb7fb4f88016908e7f7b  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/run_contrasts.py
+      73ab49e7d7d41ab50b67fd882989b8c9a552cee79bad98e516170cc77e880b28  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/plan.json
+      059b320bd317d532518ea1943f9c04e5a9f9c9fa7e704783009904c508ff3cad  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/summary.json
+      9e4b1d91b9ba1ff3b867df0921e11eeb6ba9fc3be16ae1ea9c887b8028731efa  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/runs.json
+      24f6a95293a055a0825cb6829bfccecf812588128fa0e6e227122062ff6a49cd  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv
+      06c7d9e6a849b20c3d8eb30252b032a0bcb562e702c2229ed1f4a726b036b5f7  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet
+      df9be9b05b080eb2917af25d2d531bedfa291a8426ce6371d317b897b6856582  (equals the recorded hash)
+   Final_Project/taxi/contrasts_2026-10-25/verification.json
+      f9c63b294483e896e8bc4584c0d840de79f611372697d5d17ec8899a70ca32b0  (equals the recorded hash)
+   Final_Project/taxi/data/raw/taxi_zone_lookup.csv
+      1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed  (equals the recorded hash)
+   Final_Project/taxi/rolling_validation_2026-11-09/Fold_Predictions.parquet
+      2fa91497e6949e1c55b0163ea5e443b589b799a193f8e77565acc67bd29a3980  (equals the recorded hash)
+   Final_Project/taxi/rolling_validation_2026-11-09/Results.json
+      706d0858b2ce42f9367b5ce1029e674bf68ed91747f56f03ff847f8ced8ef92e  (equals the recorded hash)
+   Final_Project/taxi/rolling_validation_2026-11-09/Plan.json
+      d287c0ffd446c8f12dcae253b87c5840f4a3a1b84610c56a81d6dafa34cf56f4  (no earlier hash recorded)
+   Final_Project/taxi/rolling_validation_2026-11-09/Verification.json
+      a9ad42f2e39a1f0cfbba0b8a64b5e8be9182b01ace63c25ae201a4513acaf1ff  (no earlier hash recorded)
+   Final_Project/taxi/Package_Manifest.json
+      eeeb4befa88244e1c4d6427be7d7ca66a6120a353bacce8691c27f16d0e64bec  (no earlier hash recorded)
+   Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt
+      c6cd26cd03208c4d6455fb79a1a86f016c29242ab154ca322fec3d7c11327833  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/plan/Final_Evaluation_Plan.md
+      771058869c004f9bd8f4a22d0bbc4f80e8f14b1e50dbeeeae6e1097e117dc1f5  (equals FROZEN.json)
+   Final_Project/final_2026-11-21/plan/run_final_evaluation.py
+      e745e9e13c4fcd2a529f543ec4c621b32be07f1820b5b191afcf992c0375fad8  (equals FROZEN.json)
+   Final_Project/final_2026-11-21/plan/FROZEN.json
+      5250bdc31c65ffc149ad98d4b82c21d191e8d5afe1571fb695e26367ea133f10  (equals the independent check)
+   Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv
+      dff68967e5a5f417c0790acd53da996167b4cc353d2e0bcc7a1519028d6dd613  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Results.json
+      c5b533dbb8634fb026a262d4f83f692b65c20331c1076243b35149e2cbc9376d  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Run_Record.json
+      783aa8e886dd645664df1170c2892249a9c2ba0fb1e65a3fc85042bd9d88615d  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Summary.md
+      eedc81ed9aa525a3801d490efdbc2e78749534f17c10404153d4e607cf70d5e6  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Test_Predictions.parquet
+      1884d1fa23ebeecb1952546a132a74d5e762d629f6ddd7c8dc145a99937d5079  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Test_Sample_2025_06.parquet
+      e7649e20a77612f84cd8497fafd907d4e6034c297cbddfed3786919ec36bf0d3  (equals final_run/Completed.json)
+   Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json
+      3505e5496747e2fb3d55a71187353493c2332831a1feb1663dc6403c1a5aff01  (equals DRY_RUN_Completed.json)
+   Final_Project/final_2026-11-21/plan/final_run/Completed.json
+      c29243f4d8db8d5364de41471d9e07a9875028e345b8fdd4593ff7942fbbade1  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/plan/Test_Source_Record.json
+      24696ce999f1f8f9ed216c9396c11234a0342dddcddd9c9b552802a0e3f34d29  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/plan/Training_Set_Preview.json
+      dacf57a42e1803257fa079ba3d39e919aaac4f521c37fb375b631cd9a8659adb  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Completed.json
+      a631db694353022bd9e4da76fe6372adb8322defed0a3f287617c4a811904466  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/plan/logs/Final_Run_Attempts.log
+      37ba0e2847aa99be1eeed7907527a817f9b3a0d276acdbbbf5f09549ed4dba17  (no earlier hash recorded)
+   Final_Project/final_2026-11-21/independent_check/independent_check_output.json
+      8f624b386d4fb7cf1233b657ced8c5e470228fac37b5edb135432dc0f028c335  (no earlier hash recorded)
+
+2. Tables and figure
+   Table 1 (generated/tab_data.tex): monthly raw, eligible and sample counts
+      Final_Project/taxi/development/development_summary.json: filters_by_month; eligible share = valid/raw;
+      June row: Final_Project/final_2026-11-21/plan/final_run/Results.json: sampling (raw, valid, sample),
+      written by the final run (the raw and eligible counts were not recomputed by the independent check,
+      which would have had to read the June file again).
+   Table 2 (generated/tab_may.tex): May validation, seven methods
+      MAE, P90, peak and off-peak MAE: Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics
+      (recomputed from validation_predictions.parquet and equal to the stored values);
+      M3 - method and 95% interval: paired date bootstrap computed here from
+      contrasts_2026-10-25/validation_predictions.parquet; for B2, B3 and B4 the intervals equal
+      summary.json: comparisons; for B1, M1 and M2 they are new (generated/pairwise_tests_may.csv).
+      'Significantly better than': Holm-adjusted bootstrap p < 0.05 over the 21 pairs; dagger = the
+      exact sign test over dates is not significant after Holm (generated/pairwise_tests_may.csv, new).
+   Table 3 (generated/tab_rolling.tex): rolling-origin folds
+      Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[] (training_trips,
+      training_labels_purged_at_cutoff, baseline_mae_minutes, model_mae_minutes, relative_mae_reduction,
+      difference_model_minus_baseline_minutes, paired_date_bootstrap_95_minutes; intervals recomputed and
+      equal); dates with lower M3 MAE: new, from Fold_Predictions.parquet (generated/rolling_date_signs.csv).
+   Table 4 (generated/tab_design_a.tex): feature controls
+      contrasts_2026-10-25/summary.json: metrics.<control>.mae_minutes and comparisons.<control>
+      (difference_full_minus_comparator_minutes, paired_day_bootstrap_95).
+   Training size (Figure 1c and Section 4.1, E3; no table)
+      contrasts_2026-10-25/summary.json: learning_curve (training_n, runs, mean_mae, min_mae, max_mae).
+   Table 5 (generated/tab_support.tex): route support
+      contrasts_2026-10-25/group_metrics.csv: dimension = route_support (n, mae_minutes by model).
+   Table 6 (generated/tab_june.tex, in box E5): June 2025 test, the seven methods, B5, B6, M3 without month
+      Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.<model> (mae, p90, peak, off-peak,
+      mean signed error); M3 - method: comparisons_with_primary_model.<model> for B1-B4, M1, M2,
+      exploratory.cyclical_baseline.primary_model_vs_cyclical (B5),
+      exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly (B6) and
+      secondary_month_comparison (M3 without month): paired_by_trip (mean, ci95) and
+      day_cluster_bootstrap.difference_ci95_minutes.
+   Table 7 (generated/tab_feedback.tex, E6): the staff feedback points on June
+      Results.json: secondary_month_comparison (F1, pre-specified),
+      exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month (F1, January-April),
+      exploratory.cyclical_baseline.cyclical_vs_primary_comparator (B5 - B4),
+      exploratory.pooled_weekly_cycle_baseline (B6 - B2, B6 - B4, M3 - B6) and exploratory.learning_curve.rows
+      (F3: training_rows, means, minima and maxima over the three subsample seeds, mean_difference_minutes).
+   Figure 1 (fig_validation.pdf)
+      (a) rolling_validation_2026-11-09/Results.json: folds[].baseline_mae_minutes and model_mae_minutes;
+      (b) contrasts_2026-10-25/group_metrics.csv: dimension = hour, route_block_weekend_median and
+          boosting_leaves31;
+      (c) contrasts_2026-10-25/summary.json: learning_curve (mean, min and max over the subsample seeds).
+
+3. Numbers in the text of report.tex (\fact{key}; generated/facts.tex, generated/facts.json)
+   zones-manhattan          69                           Final_Project/taxi/data/raw/taxi_zone_lookup.csv: rows with Borough = Manhattan
+   max-duration             180                          Final_Project/taxi/development/plan.json: filters
+   seed-base                44100                        Final_Project/taxi/development/plan.json: sampling
+   sample-per-month         25,000                       Final_Project/taxi/development/plan.json: sample_per_month
+   train-n                  100,000                      Final_Project/taxi/development/development_summary.json: training_n
+   valid-n                  25,000                       Final_Project/taxi/development/development_summary.json: validation_n
+   june-n                   25,000                       Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 4b_test_data
+   target-mae               5                            Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 3b_required_performance
+   target-red               10%                          Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 3b_required_performance
+   peak-def                 07:00-09:59 and 16:00-19:59  Final_Project/taxi/contrasts_2026-10-25/run_contrasts.py and Final_Project/taxi/run_development.py: peak hours
+   ridge-alpha              1                            Final_Project/taxi/development/plan.json: models
+   leaves-small             15                           Final_Project/taxi/development/plan.json: models
+   leaves-large             31                           Final_Project/taxi/development/plan.json: models; Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration
+   max-iter                 250                          Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.max_iter
+   lr                       0.1                          Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.learning_rate
+   seed-model               441                          Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.random_state
+   thr-route                5                            Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks; Final_Project/taxi/contrasts_2026-10-25/plan.json: baseline_plan
+   thr-route-hour           5                            Final_Project/taxi/contrasts_2026-10-25/plan.json: baseline_plan
+   thr-rbw                  10                           Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks
+   thr-rb                   10                           Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks
+   draws                    10,000                       Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: paired_date_bootstrap.draws; Final_Project/taxi/contrasts_2026-10-25/plan.json: uncertainty
+   boot-seed                4411025                      Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: paired_date_bootstrap.seed; Final_Project/taxi/contrasts_2026-10-25/plan.json: uncertainty
+   sklearn                  1.7.2                        Final_Project/taxi/contrasts_2026-10-25/summary.json: environment.sklearn
+   threads                  2                            Final_Project/taxi/rolling_validation_2026-11-09/Results.json: environment.numeric_threads
+   fit-min                  0.4                          Final_Project/taxi/contrasts_2026-10-25/runs.json: training_seconds (minimum over all stored boosting fits; the June fits in Final_Project/final_2026-11-21/plan/final_run/Results.json fit_seconds lie inside the range)
+   fit-max                  18.4                         Final_Project/taxi/development/development_summary.json: metrics.boosting_leaves31.training_seconds (maximum)
+   download-date            October 24, 2026             Final_Project/taxi/development/plan.json: created_at
+   download-mb              334.7                        Final_Project/taxi/development/source_manifest.json: bytes of the five monthly files
+   raw-total                19,760,424                   Final_Project/taxi/development/development_summary.json: sum of filters_by_month.raw
+   eligible-total           16,102,665                   Final_Project/taxi/development/development_summary.json: sum of filters_by_month.valid
+   elig-min                 78.4%                        Final_Project/taxi/development/development_summary.json: filters_by_month valid/raw (lowest month)
+   elig-max                 84.4%                        Final_Project/taxi/development/development_summary.json: filters_by_month valid/raw (highest month)
+   mae-b2                   4.369                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.mae_minutes
+   p90-b4                   9.559                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.p90_absolute_error_minutes
+   mae-m1                   6.039                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.mae_minutes
+   mae-m3                   3.648                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.mae_minutes
+   p90-m3                   7.892                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.p90_absolute_error_minutes
+   red-m3-b4                15.2%                        Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.relative_mae_reduction_full
+   diff-m3-b4               -0.656                       Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.difference_full_minus_comparator_minutes
+   ci-m3-b4                 [-0.697, -0.611]             Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.paired_day_bootstrap_95
+   diff-m3-m2               -0.108                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   ci-m3-m2                 [-0.131, -0.084]             Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   diff-b4-b2               -0.066                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   days-b4-b2               22                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   signp-b4-b2              0.059                        Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   diff-b3-b2               -0.011                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   ci-b3-b2                 [-0.037, +0.015]             Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   may-dates                31                           Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet: distinct pickup dates
+   n-pairs                  21                           build_report_draft.py: pairs of the seven May methods
+   alpha-fw                 5%                           build_report_draft.py: ALPHA (familywise level chosen for this report)
+   n-sig-boot               20                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv
+   holm-max-sig             0.0042                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (equals 21 x 2/(10000+1), the smallest attainable value)
+   cov-rbw                  8,826                        Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route_block_weekend
+   cov-rbw-pct              35.3%                        Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage (share of validation_n)
+   repro-diff               0                            Final_Project/taxi/contrasts_2026-10-25/summary.json: reproduction_max_abs_prediction_difference
+   purged-feb               9                            Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].training_labels_purged_at_cutoff
+   roll-rbw-feb             1,815                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].baseline_fallback_counts.route_block_weekend
+   purged-mar               16                           Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].training_labels_purged_at_cutoff
+   purged-apr               4                            Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].training_labels_purged_at_cutoff
+   purged-may               4                            Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].training_labels_purged_at_cutoff
+   roll-rbw-may             8,826                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].baseline_fallback_counts.route_block_weekend
+   roll-red-min             14.9%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[].relative_mae_reduction (minimum)
+   roll-red-max             22.9%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[].relative_mae_reduction (maximum)
+   roll-dates               120                          Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv
+   roll-sign-pmax           7.5e-9                       Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv: largest sign-test p over the four folds
+   roll-may-mae             3.662                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].model_mae_minutes
+   feat-no-month-mae        3.713                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_month.mae_minutes
+   feat-zones-only-mae      4.104                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.zones_only.mae_minutes
+   feat-no-origin-mae       6.086                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_origin.mae_minutes
+   feat-no-destination-mae  6.157                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_destination.mae_minutes
+   lc-25k-n                 25,000                       Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n
+   lc-25k-mean              3.856                        Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae
+   lc-25k-range             3.846-3.868                  Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.min_mae, max_mae
+   lc-50k-n                 50,000                       Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n
+   lc-50k-mean              3.768                        Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae
+   lc-50k-range             3.759-3.782                  Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.min_mae, max_mae
+   lc-100k-n                100,000                      Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n
+   lc-100k-mean             3.648                        Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae
+   lc-runs                  3                            Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.runs
+   lc-seeds                 441, 442, 443                Final_Project/taxi/contrasts_2026-10-25/plan.json: size_plan.subsample_seeds
+   sup-20-label             20 or more                   Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 20+
+   sup-20-n                 20,748                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, n
+   sup-20-b4                3.818                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, route_block_weekend_median
+   sup-20-m3                3.437                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, boosting_leaves31
+   sup-14-label             1 to 4                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 1-4
+   sup-14-b4                12.340                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, route_block_weekend_median
+   sup-14-m3                5.306                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, boosting_leaves31
+   sup-0-b4                 17.458                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, route_block_weekend_median
+   sup-0-m3                 9.515                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, boosting_leaves31
+   hour-worst               16:00                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour with the largest boosting_leaves31 MAE
+   hour-worst-mae           4.495                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour 16, boosting_leaves31
+   hour-best                02:00                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour with the smallest boosting_leaves31 MAE
+   hour-best-mae            2.204                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour 2, boosting_leaves31
+   hours-m3-lower           24                           Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hours with boosting_leaves31 below route_block_weekend_median
+   hours-n                  24                           Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour groups
+   freeze-date              November 21, 2026            Final_Project/final_2026-11-21/plan/FROZEN.json: frozen_utc (2026-11-21T22:08:55.715195+00:00), local date
+   final-run-date           November 21, 2026            Final_Project/final_2026-11-21/plan/final_run/Completed.json: completed_utc (2026-11-21T22:10:01.147387+00:00), local date
+   june-download-date       November 21, 2026            Final_Project/final_2026-11-21/plan/FROZEN.json: test_file_download_record.downloaded
+   june-mb                  73.5                         Final_Project/final_2026-11-21/plan/Test_Source_Record.json: bytes (equal to the download record)
+   j-eligible               3,341,131                    Final_Project/final_2026-11-21/plan/final_run/Results.json: sampling.valid
+   j-dates                  30                           Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.pickup_dates
+   j-zones                  64                           Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.pickup_zones
+   j-train-n                124,989                      Final_Project/final_2026-11-21/plan/final_run/Results.json: training_sets.primary_expanding_window.rows
+   j-purged                 11                           Final_Project/final_2026-11-21/plan/final_run/Results.json: training_sets.primary_expanding_window.purged_at_cutoff
+   ic-passed                89                           Final_Project/final_2026-11-21/independent_check/independent_check_output.json: checks with ok = true
+   ic-failed                0                            Final_Project/final_2026-11-21/independent_check/independent_check_output.json: checks with ok = false
+   ic-refit                 13                           Final_Project/final_2026-11-21/independent_check/independent_check_output.json: reproduction.max_abs_difference_vs_stored_predictions (all 0.0)
+   j-mae-b2                 3.934                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_median.mae_minutes
+   j-mae-b4                 3.868                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.mae_minutes
+   j-mae-m1                 5.734                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.ridge.mae_minutes
+   j-mae-m3                 3.324                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.mae_minutes
+   j-mae-b6                 3.601                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_median_weekly_factor.mae_minutes
+   j-mae-m3nm               3.320                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.mae_minutes
+   j-p90-b4                 8.267                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.p90_absolute_error_minutes
+   j-p90-m3                 6.800                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.p90_absolute_error_minutes
+   j-mse-m3                 -0.376                       Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.mean_signed_error_minutes
+   j-red-m3-b4              14.1%                        Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.relative_mae_reduction
+   j-diff-m3-b4             -0.543                       Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.mean_difference_minutes
+   j-ci-m3-b4               [-0.574, -0.513]             Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.ci95_minutes
+   j-day-ci-m3-b4           [-0.592, -0.498]             Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.day_cluster_bootstrap.difference_ci95_minutes
+   j-p-m3-b4                p < 10^-16                   Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.p_value_two_sided
+   j-day-won                30                           Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.day_cluster_bootstrap.clusters_model_better
+   j-zone-ci-m3-b4          [-0.645, -0.465]             Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.pickup_zone_cluster_bootstrap.difference_ci95_minutes
+   j-zone-won               63                           Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.pickup_zone_cluster_bootstrap.clusters_model_better
+   j-tb-red-lo              13.4%                        Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.trip_bootstrap.relative_reduction_ci95[0]
+   j-statement              The proposal's targets were met on held-out June 2025 data, and the improvement over the strongest baseline selected on May in development (route + 3-hour block + weekend median) is statistically significant. Robust to day and zone clustering: R1 and R2 also hold. Final_Project/final_2026-11-21/plan/final_run/Results.json: result_statement.statement (chosen by the script, plan Section 7)
+   j-red-m3-b6              7.7%                         Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.relative_mae_reduction
+   j-diff-m3-b6             -0.277                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.paired_by_trip.mean_difference_minutes
+   j-ci-m3-b6               [-0.304, -0.250]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.paired_by_trip.ci95_minutes
+   j-day-ci-m3-b6           [-0.324, -0.232]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.day_cluster_bootstrap.difference_ci95_minutes
+   j-diff-b6-b4             -0.267                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.paired_by_trip.mean_difference_minutes
+   j-diff-b6-b2             -0.333                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.paired_by_trip.mean_difference_minutes
+   dry-mae-b6               4.000                        Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.route_median_weekly_factor.mae_minutes (May, dry run)
+   dry-mae-b4               4.303                        Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.route_block_weekend_median.mae_minutes (May, dry run)
+   dry-red-m3-b6            8.4%                         Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.relative_mae_reduction
+   dry-mse-m3               -1.512                       Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.boosting_leaves31.mean_signed_error_minutes (May, dry run)
+   a-mae-m3                 3.357                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.mae_model_minutes
+   a-mae-b4                 3.980                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.mae_comparator_minutes
+   a-red-m3-b4              15.6%                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.relative_mae_reduction
+   a-ci-m3-b4               [-0.653, -0.593]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.paired_by_trip.ci95_minutes
+   j-diff-m3-a              -0.033                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.paired_by_trip.mean_difference_minutes
+   j-ci-m3-a                [-0.047, -0.019]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.paired_by_trip.ci95_minutes
+   j-diff-a-month           -0.029                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.paired_by_trip.mean_difference_minutes
+   j-ci-a-month             [-0.037, -0.020]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.paired_by_trip.ci95_minutes
+   j-diff-month             +0.004                       Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.mean_difference_minutes
+   j-ci-month               [-0.009, +0.017]             Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.ci95_minutes
+   j-day-ci-month           [-0.021, +0.028]             Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.day_cluster_bootstrap.difference_ci95_minutes
+   j-p-month                p = 0.559                    Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.p_value_two_sided
+   j-month-statement        No significant difference between the primary model and the same model without month on the test month (paired t-test by trip). Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.reading.statement (chosen by the script, plan Section 6.3)
+   j-month-val              6                            Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_feature_diagnostic.test_month_value
+   j-month-latest           5                            Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_feature_diagnostic.latest_training_month_value
+   j-diff-m3-m2             -0.111                       Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.paired_by_trip.mean_difference_minutes
+   j-ci-m3-m2               [-0.124, -0.099]             Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.paired_by_trip.ci95_minutes
+   j-n-pairs                21                           Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm (pairs)
+   j-n-sig                  20                           Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm.significantly_better
+   j-diff-b3-b2             -0.004                       Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median] (sign reversed: B3 minus B2)
+   j-ci-b3-b2               [-0.019, +0.010]             Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median].ci95_minutes (reversed)
+   j-holm-b3-b2             0.545                        Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median].holm_adjusted_p_value
+   j-days-b4-b2             21                           Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_table2_method_robustness[route_median, route_block_weekend_median].dates_b_lower
+   j-signp-b4-b2            0.086                        Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_table2_method_robustness[route_median, route_block_weekend_median].sign_test_p_holm
+   j-hours-m3-lower         24                           Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: hours with boosting_leaves31 below route_block_weekend_median
+   j-sup-14-b4              12.018                       Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support 1-4, route_block_weekend_median
+   j-sup-14-m3              4.789                        Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support 1-4, boosting_leaves31
+   j-sup-0-b4               16.532                       Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support unseen, route_block_weekend_median
+   j-sup-0-m3               8.370                        Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support unseen, boosting_leaves31
+   j-feat-no-destination-mae 5.862                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_destination.mae_minutes
+   j-feat-no-origin-mae     5.747                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_origin.mae_minutes
+   j-feat-zones-only-mae    3.729                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.zones_only.mae_minutes
+   j-cov-rbw                10,411                       Final_Project/final_2026-11-21/plan/final_run/Results.json: baseline_fallback_counts.route_block_weekend_median.route_block_weekend
+   j-b5-hw                  269                          Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.fallback_counts.route_hour_of_week
+   j-b5-same                24,731                       Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.rows minus exploratory.cyclical_baseline.fallback_counts.route_hour_of_week
+   j-b5-same-pct            98.9%                        Final_Project/final_2026-11-21/plan/final_run/Results.json: share of the test trips outside the hour-of-week level
+   thr-b5                   10                           Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.definition
+   j-slots                  168                          Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.slots
+   j-slot-min               23                           Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.training_trips_per_slot.min
+   j-factor-min             0.608                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.factor_min
+   j-factor-max             1.241                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.factor_max
+   tp-routes                3,510                        Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_distinct_routes
+   tp-route-median          15                           Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_trips_per_route.median
+   tp-hours                 3,624                        Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_calendar_hours
+   tp-cells                 83,884                       Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_route_hour_of_week_cells
+   tp-cells-10              157                          Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_route_hour_of_week_cells_with_at_least_10_trips
+   j-lc-runs                3                            Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].runs
+   j-lc-q-n                 31,247                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].training_rows
+   j-lc-q-m3                3.543                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].primary_model_mae_mean
+   j-lc-q-b4                4.519                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].comparator_mae_mean
+   j-lc-h-n                 62,494                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].training_rows
+   j-lc-h-m3                3.423                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].primary_model_mae_mean
+   j-lc-h-b4                4.164                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].comparator_mae_mean
+   j-gap-q                  0.976                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].mean_difference_minutes (sign reversed: M3's advantage)
+   j-gap-f                  0.543                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/1].mean_difference_minutes (sign reversed: M3's advantage)
+   j-lc-spread              0.059                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve, largest primary_model_mae_max - primary_model_mae_min (the 1/4 subsets)
+
+   Further numbers kept in generated/facts.tex (shown only in the tables, or available for revision)
+   mae-b1                   6.477                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.mae_minutes
+   p90-b1                   14.200                       Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.p90_absolute_error_minutes
+   peak-b1                  6.783                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.peak_mae_minutes
+   off-b1                   6.286                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.offpeak_mae_minutes
+   p90-b2                   9.842                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.p90_absolute_error_minutes
+   peak-b2                  4.532                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.peak_mae_minutes
+   off-b2                   4.268                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.offpeak_mae_minutes
+   mae-b3                   4.358                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.mae_minutes
+   p90-b3                   9.717                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.p90_absolute_error_minutes
+   peak-b3                  4.524                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.peak_mae_minutes
+   off-b3                   4.255                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.offpeak_mae_minutes
+   mae-b4                   4.303                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.mae_minutes
+   peak-b4                  4.495                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.peak_mae_minutes
+   off-b4                   4.184                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.offpeak_mae_minutes
+   p90-m1                   12.527                       Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.p90_absolute_error_minutes
+   peak-m1                  6.319                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.peak_mae_minutes
+   off-m1                   5.864                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.offpeak_mae_minutes
+   mae-m2                   3.756                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.mae_minutes
+   p90-m2                   8.123                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.p90_absolute_error_minutes
+   peak-m2                  4.015                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.peak_mae_minutes
+   off-m2                   3.594                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.offpeak_mae_minutes
+   peak-m3                  3.882                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.peak_mae_minutes
+   off-m3                   3.502                        Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.offpeak_mae_minutes
+   days-m3-m2               27                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   bootp-m3-m2              0.0042                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   signp-m3-m2              1.4e-4                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   ci-b4-b2                 [-0.098, -0.033]             Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   bootp-b4-b2              0.0042                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   days-b3-b2               17                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   bootp-b3-b2              0.40                         Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   signp-b3-b2              0.720                        Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   diff-m1-b2               +1.669                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   ci-m1-b2                 [+1.588, +1.749]             Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   days-m1-b2               0                            Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   bootp-m1-b2              0.0042                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   signp-m1-b2              2.0e-8                       Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)
+   days-m3-b4               31                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv
+   n-sig-sign               19                           Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv
+   cov-rb                   4,174                        Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route_block
+   cov-route                11,100                       Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route
+   cov-global               900                          Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.global
+   roll-global-feb          3,947                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].baseline_fallback_counts.global
+   roll-unseen-feb          637                          Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].unseen_validation_routes
+   roll-red-feb             22.9%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].relative_mae_reduction
+   roll-rbw-mar             4,552                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].baseline_fallback_counts.route_block_weekend
+   roll-global-mar          1,995                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].baseline_fallback_counts.global
+   roll-unseen-mar          272                          Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].unseen_validation_routes
+   roll-red-mar             19.4%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].relative_mae_reduction
+   roll-rbw-apr             7,351                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].baseline_fallback_counts.route_block_weekend
+   roll-global-apr          1,121                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].baseline_fallback_counts.global
+   roll-unseen-apr          147                          Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].unseen_validation_routes
+   roll-red-apr             16.2%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].relative_mae_reduction
+   roll-global-may          900                          Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].baseline_fallback_counts.global
+   roll-unseen-may          117                          Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].unseen_validation_routes
+   roll-red-may             14.9%                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].relative_mae_reduction
+   roll-dates-won           120                          Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv (computed from Final_Project/taxi/rolling_validation_2026-11-09/Fold_Predictions.parquet)
+   roll-may-shift           0.015                        Final_Project/taxi/rolling_validation_2026-11-09/Results.json: may_comparison_to_october_25.current_minus_oct25_model_mae_minutes
+   feat-no-month-diff       -0.066                       Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_month.difference_full_minus_comparator_minutes
+   feat-no-month-ci         [-0.084, -0.045]             Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_month.paired_day_bootstrap_95
+   feat-zones-only-diff     -0.457                       Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.zones_only.difference_full_minus_comparator_minutes
+   feat-zones-only-ci       [-0.528, -0.381]             Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.zones_only.paired_day_bootstrap_95
+   feat-no-origin-diff      -2.438                       Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_origin.difference_full_minus_comparator_minutes
+   feat-no-origin-ci        [-2.507, -2.366]             Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_origin.paired_day_bootstrap_95
+   feat-no-destination-diff -2.509                       Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_destination.difference_full_minus_comparator_minutes
+   feat-no-destination-ci   [-2.576, -2.441]             Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_destination.paired_day_bootstrap_95
+   lc-spread                0.023                        Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve max_mae - min_mae (largest)
+   sup-20-b2                3.896                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, route_median
+   sup-519-label            5 to 19                      Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 5-19
+   sup-519-n                3,352                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, n
+   sup-519-b2               4.978                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, route_median
+   sup-519-b4               4.973                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, route_block_weekend_median
+   sup-519-m3               4.357                        Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, boosting_leaves31
+   sup-14-n                 783                          Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, n
+   sup-14-b2                12.340                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, route_median
+   sup-0-label              0 (unseen)                   Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group unseen
+   sup-0-n                  117                          Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, n
+   sup-0-b2                 17.458                       Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, route_median
+   j-raw                    4,322,960                    Final_Project/final_2026-11-21/plan/final_run/Results.json: sampling.raw
+   j-mae-b1                 6.076                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.global_median.mae_minutes
+   j-mae-b3                 3.930                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_hour_median.mae_minutes
+   j-mae-m2                 3.435                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves15.mae_minutes
+   j-mae-b5                 3.869                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_hour_of_week_median.mae_minutes
+   j-mse-b4                 -1.121                       Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.mean_signed_error_minutes
+   j-p90-m3nm               6.932                        Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.p90_absolute_error_minutes
+   j-mse-m3nm               -1.088                       Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.mean_signed_error_minutes
+   j-ci-b6-b4               [-0.287, -0.246]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.paired_by_trip.ci95_minutes
+   j-day-ci-b6-b4           [-0.305, -0.228]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.day_cluster_bootstrap.difference_ci95_minutes
+   j-ci-b6-b2               [-0.352, -0.314]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.paired_by_trip.ci95_minutes
+   j-day-ci-b6-b2           [-0.392, -0.272]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.day_cluster_bootstrap.difference_ci95_minutes
+   j-diff-b5-b4             +0.001                       Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.paired_by_trip.mean_difference_minutes
+   j-ci-b5-b4               [-0.000, +0.002]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.paired_by_trip.ci95_minutes
+   j-day-ci-b5-b4           [-0.000, +0.002]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.day_cluster_bootstrap.difference_ci95_minutes
+   j-day-ci-m3-a            [-0.058, -0.010]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.day_cluster_bootstrap.difference_ci95_minutes
+   a-mae-m3nm               3.386                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.mae_comparator_minutes
+   j-day-ci-a-month         [-0.044, -0.012]             Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.day_cluster_bootstrap.difference_ci95_minutes
+   j-day-ci-m3-m2           [-0.129, -0.093]             Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.day_cluster_bootstrap.difference_ci95_minutes
+   j-gap-h                  0.741                        Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].mean_difference_minutes (sign reversed: M3's advantage)
+
+4. Computed for this report (new statistics; no model was refitted)
+   generated/pairwise_tests_may.csv: all 21 pairs of B1-B4, M1-M3 on the 25,000 May trips: mean
+      difference of absolute errors, 95% paired date-bootstrap interval (31 dates, 10,000 draws,
+      seed 4411025, the draws of run_contrasts.py), two-sided bootstrap p = 2(k+1)/(B+1), exact
+      two-sided sign test over dates, Holm adjustment of both over the 21 pairs.
+   generated/rolling_date_signs.csv: for each rolling fold, the dates on which M3 or B4 has the lower
+      daily MAE and the exact two-sided sign-test p-value.
+   Derived arithmetic: eligible shares and totals of Table 1, download sizes in MB, the share of May trips
+      in the most specific B4 cell, the largest learning-curve range (May and June), the hour summaries of
+      Figure 1b, the June trips outside B5's hour-of-week level (test rows minus that level's count) and
+      their share, the signs reversed for 'B3 minus B2' and for M3's advantage in the June learning curve,
+      and the local (CST) dates of the freeze, the download and the final run.
+   June: nothing new is computed. Before use, build_report_draft.py recomputes from
+      final_run/Test_Predictions.parquet the metrics of all 28 prediction columns, the paired t-tests and the
+      date- and zone-cluster bootstraps of the 19 stored comparisons, both pairwise families and all rows of
+      Group_Metrics.csv, and requires them to equal Results.json and the independent check
+      (independent_check_output.json), which also covers the trip bootstrap and the 13 refitted models.
+
+5. Interval level and test level
+   95% intervals: as stored (summary.json paired_day_bootstrap_95; Results.json paired_date_bootstrap_95;
+   final_run/Results.json ci95_minutes and difference_ci95_minutes).
+   5% familywise level of the Holm adjustment: chosen for this report (ALPHA in build_report_draft.py);
+   the frozen plan uses the same level (ALPHA in run_final_evaluation.py).

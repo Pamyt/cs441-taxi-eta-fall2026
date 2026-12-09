@@ -1,0 +1,7 @@
+Copy started Sat Nov 21 16:09:03 CST 2026 / Sat Nov 21 22:09:03 UTC 2026
+-r--r--r--  1 pamyt  staff  compressed,dataless 73542954 Nov 21 07:59 ../../final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet
+cp exit code: 0
+Copy finished Sat Nov 21 16:09:10 CST 2026 / Sat Nov 21 22:09:10 UTC 2026
+total 143640
+-r--r--r--  1 pamyt  staff  - 73542954 Nov 21 07:59 yellow_tripdata_2025-06.parquet
+-r--r--r--  1 pamyt  staff  - 73542954 Nov 21 07:59 ../../final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet

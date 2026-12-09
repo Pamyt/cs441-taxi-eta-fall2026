@@ -1,0 +1,15 @@
+{
+  "all_metrics_recomputed": true,
+  "june_test_accessed": false,
+  "baseline": "route_median",
+  "selected_model": "boosting_leaves31",
+  "relative_mae_reduction": 0.16515853670153882,
+  "paired_day_bootstrap_95ci_minutes": [
+    0.6577675195482419,
+    0.7851592766466903
+  ],
+  "interval_caveat": "Exploratory May validation interval; it does not adjust for model selection and is not an independent final-test estimate.",
+  "duplicates_in_sample": 5,
+  "feature_schema_pre_trip_if_destination_supplied": true,
+  "destination_assumption": "The recorded dropoff zone is a retrospective proxy for the planned destination supplied at query time; a changed destination is outside this evaluation."
+}

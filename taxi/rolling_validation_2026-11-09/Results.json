@@ -1,0 +1,167 @@
+{
+  "status": "completed_four_development_folds",
+  "completed_utc": "2026-11-09T15:18:38.676144+00:00",
+  "folds": [
+    {
+      "validation_month": "2025-02",
+      "training_pickup_months": [
+        1
+      ],
+      "candidate_training_trips": 25000,
+      "training_trips": 24991,
+      "training_labels_purged_at_cutoff": 9,
+      "validation_trips": 25000,
+      "overlapping_trip_keys": 0,
+      "latest_training_pickup": "2025-01-31T23:51:12",
+      "latest_training_dropoff": "2025-01-31T23:59:49",
+      "earliest_validation_pickup": "2025-02-01T00:03:35",
+      "validation_cutoff": "2025-02-01T00:00:00",
+      "booster_fit_seconds": 1.8334682080894709,
+      "unseen_validation_routes": 637,
+      "baseline_fallback_counts": {
+        "route": 17680,
+        "global": 3947,
+        "route_block_weekend": 1815,
+        "route_block": 1558
+      },
+      "model_mae_minutes": 3.1574658965807223,
+      "baseline_mae_minutes": 4.092651,
+      "difference_model_minus_baseline_minutes": -0.9351851034192772,
+      "relative_mae_reduction": 0.22850350626507798,
+      "model_p90_absolute_error_minutes": 6.6499654273847515,
+      "baseline_p90_absolute_error_minutes": 9.283333333333331,
+      "validation_pickup_dates": 28,
+      "paired_date_bootstrap_95_minutes": [
+        -0.9832171358025975,
+        -0.8837437184508171
+      ]
+    },
+    {
+      "validation_month": "2025-03",
+      "training_pickup_months": [
+        1,
+        2
+      ],
+      "candidate_training_trips": 50000,
+      "training_trips": 49984,
+      "training_labels_purged_at_cutoff": 16,
+      "validation_trips": 25000,
+      "overlapping_trip_keys": 0,
+      "latest_training_pickup": "2025-02-28T23:54:17",
+      "latest_training_dropoff": "2025-02-28T23:59:32",
+      "earliest_validation_pickup": "2025-03-01T00:00:21",
+      "validation_cutoff": "2025-03-01T00:00:00",
+      "booster_fit_seconds": 0.6816994999535382,
+      "unseen_validation_routes": 272,
+      "baseline_fallback_counts": {
+        "route": 15179,
+        "route_block_weekend": 4552,
+        "route_block": 3274,
+        "global": 1995
+      },
+      "model_mae_minutes": 3.0940320245619164,
+      "baseline_mae_minutes": 3.8380473333333334,
+      "difference_model_minus_baseline_minutes": -0.7440153087714166,
+      "relative_mae_reduction": 0.19385256203321544,
+      "model_p90_absolute_error_minutes": 6.316059575439526,
+      "baseline_p90_absolute_error_minutes": 8.333333333333332,
+      "validation_pickup_dates": 31,
+      "paired_date_bootstrap_95_minutes": [
+        -0.7893065746056391,
+        -0.6982503466576421
+      ]
+    },
+    {
+      "validation_month": "2025-04",
+      "training_pickup_months": [
+        1,
+        2,
+        3
+      ],
+      "candidate_training_trips": 75000,
+      "training_trips": 74996,
+      "training_labels_purged_at_cutoff": 4,
+      "validation_trips": 25000,
+      "overlapping_trip_keys": 0,
+      "latest_training_pickup": "2025-03-31T23:54:06",
+      "latest_training_dropoff": "2025-03-31T23:56:43",
+      "earliest_validation_pickup": "2025-04-01T00:00:06",
+      "validation_cutoff": "2025-04-01T00:00:00",
+      "booster_fit_seconds": 0.9376310000661761,
+      "unseen_validation_routes": 147,
+      "baseline_fallback_counts": {
+        "route": 12613,
+        "route_block_weekend": 7351,
+        "route_block": 3915,
+        "global": 1121
+      },
+      "model_mae_minutes": 3.2191009522334255,
+      "baseline_mae_minutes": 3.8401810000000003,
+      "difference_model_minus_baseline_minutes": -0.6210800477665746,
+      "relative_mae_reduction": 0.1617319724686349,
+      "model_p90_absolute_error_minutes": 6.8095188140661795,
+      "baseline_p90_absolute_error_minutes": 8.316666666666666,
+      "validation_pickup_dates": 30,
+      "paired_date_bootstrap_95_minutes": [
+        -0.6660746872996959,
+        -0.5756436830449823
+      ]
+    },
+    {
+      "validation_month": "2025-05",
+      "training_pickup_months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_training_trips": 100000,
+      "training_trips": 99996,
+      "training_labels_purged_at_cutoff": 4,
+      "validation_trips": 25000,
+      "overlapping_trip_keys": 0,
+      "latest_training_pickup": "2025-04-30T23:48:24",
+      "latest_training_dropoff": "2025-04-30T23:59:50",
+      "earliest_validation_pickup": "2025-05-01T00:00:21",
+      "validation_cutoff": "2025-05-01T00:00:00",
+      "booster_fit_seconds": 1.0605257921852171,
+      "unseen_validation_routes": 117,
+      "baseline_fallback_counts": {
+        "route": 11100,
+        "route_block_weekend": 8826,
+        "route_block": 4174,
+        "global": 900
+      },
+      "model_mae_minutes": 3.662257324901521,
+      "baseline_mae_minutes": 4.303245666666666,
+      "difference_model_minus_baseline_minutes": -0.6409883417651455,
+      "relative_mae_reduction": 0.1489546243502432,
+      "model_p90_absolute_error_minutes": 7.94425739573372,
+      "baseline_p90_absolute_error_minutes": 9.559166666666686,
+      "validation_pickup_dates": 31,
+      "paired_date_bootstrap_95_minutes": [
+        -0.6809741905849565,
+        -0.5979712956209976
+      ]
+    }
+  ],
+  "may_comparison_to_october_25": {
+    "same_validation_rows_and_order": true,
+    "oct25_model_mae_minutes": 3.6476229933826567,
+    "oct25_baseline_mae_minutes": 4.303370666666667,
+    "current_minus_oct25_model_mae_minutes": 0.014634331518864396,
+    "current_minus_oct25_baseline_mae_minutes": -0.00012500000000059686,
+    "max_abs_model_prediction_change_minutes": 5.909264474733327,
+    "max_abs_baseline_prediction_change_minutes": 2.5249999999999986,
+    "training_labels_purged_at_may_cutoff": 4
+  },
+  "source_hashes_unchanged": true,
+  "environment": {
+    "python": "3.12.9",
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.7.2",
+    "numeric_threads": 2
+  }
+}

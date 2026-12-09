@@ -1,0 +1,975 @@
+{
+ "snapshot_taken_utc": "2026-11-21T22:14:28.810113+00:00",
+ "files": [
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/FROZEN.json",
+   "size": 2423,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:09:29.615032+00:00",
+   "mtime_utc": "2026-11-21T22:08:55.715562+00:00",
+   "ctime_utc": "2026-11-21T22:08:58.645379+00:00",
+   "birthtime_utc": "2026-11-21T22:08:55.715487+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/Final_Evaluation_Plan.md",
+   "size": 55318,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:08:55.712851+00:00",
+   "mtime_utc": "2026-11-21T22:08:55.618121+00:00",
+   "ctime_utc": "2026-11-21T22:09:00.466977+00:00",
+   "birthtime_utc": "2026-11-21T22:08:55.617270+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/README.md",
+   "size": 14917,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:12:27.360461+00:00",
+   "mtime_utc": "2026-11-21T22:12:27.360929+00:00",
+   "ctime_utc": "2026-11-21T22:12:29.703920+00:00",
+   "birthtime_utc": "2026-11-21T22:12:27.360461+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/Test_Source_Record.json",
+   "size": 1253,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:52.662345+00:00",
+   "mtime_utc": "2026-11-21T22:09:15.594780+00:00",
+   "ctime_utc": "2026-11-21T22:09:20.112869+00:00",
+   "birthtime_utc": "2026-11-21T22:09:15.594458+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/Training_Set_Preview.json",
+   "size": 4208,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:05:48.743870+00:00",
+   "mtime_utc": "2026-11-21T22:05:48.530601+00:00",
+   "ctime_utc": "2026-11-21T22:05:50.483579+00:00",
+   "birthtime_utc": "2026-11-21T22:05:48.530206+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/run_final_evaluation.py",
+   "size": 114913,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:05:47.275963+00:00",
+   "mtime_utc": "2026-11-21T22:05:39.248854+00:00",
+   "ctime_utc": "2026-11-21T22:05:41.527102+00:00",
+   "birthtime_utc": "2026-11-21T22:05:39.248659+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Completed.json",
+   "size": 1095,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:57:28.461368+00:00",
+   "mtime_utc": "2026-11-16T18:09:49.006290+00:00",
+   "ctime_utc": "2026-11-21T21:32:26.116748+00:00",
+   "birthtime_utc": "2026-11-16T18:09:49.006290+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Console.log",
+   "size": 1936,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:34:05.759593+00:00",
+   "mtime_utc": "2026-11-16T18:09:49.006469+00:00",
+   "ctime_utc": "2026-11-21T20:08:59.906375+00:00",
+   "birthtime_utc": "2026-11-16T18:09:49.006469+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Final_Mode_Refusal.txt",
+   "size": 476,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:34:05.645614+00:00",
+   "mtime_utc": "2026-11-16T18:09:32.013304+00:00",
+   "ctime_utc": "2026-11-21T20:08:52.554862+00:00",
+   "birthtime_utc": "2026-11-16T18:09:32.013304+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Group_Metrics.csv",
+   "size": 14787,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:17:09.228691+00:00",
+   "mtime_utc": "2026-11-16T18:09:49.003824+00:00",
+   "ctime_utc": "2026-11-21T20:09:01.775320+00:00",
+   "birthtime_utc": "2026-11-16T18:09:49.003824+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Results.json",
+   "size": 31461,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:46:38.647493+00:00",
+   "mtime_utc": "2026-11-16T18:09:48.976323+00:00",
+   "ctime_utc": "2026-11-21T20:08:59.888952+00:00",
+   "birthtime_utc": "2026-11-16T18:09:48.976323+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Run_Record.json",
+   "size": 5899,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:17:08.960080+00:00",
+   "mtime_utc": "2026-11-16T18:09:37.080438+00:00",
+   "ctime_utc": "2026-11-21T20:08:54.278609+00:00",
+   "birthtime_utc": "2026-11-16T18:09:37.080438+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Summary.md",
+   "size": 8691,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:45:29.678750+00:00",
+   "mtime_utc": "2026-11-16T18:09:49.004150+00:00",
+   "ctime_utc": "2026-11-21T20:08:54.267756+00:00",
+   "birthtime_utc": "2026-11-16T18:09:49.004150+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-16/DRY_RUN_Test_Predictions.parquet",
+   "size": 2133876,
+   "mode": "0o644",
+   "flags": 1073741920,
+   "atime_utc": "2026-11-16T18:34:05.759569+00:00",
+   "mtime_utc": "2026-11-16T18:09:49.000422+00:00",
+   "ctime_utc": "2026-11-21T20:08:58.066787+00:00",
+   "birthtime_utc": "2026-11-16T18:09:49.000422+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Completed.json",
+   "size": 1095,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:37:03.580936+00:00",
+   "mtime_utc": "2026-11-21T21:19:55.554667+00:00",
+   "ctime_utc": "2026-11-21T21:20:05.986363+00:00",
+   "birthtime_utc": "2026-11-21T21:19:55.554510+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Console.log",
+   "size": 2820,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:19:55.800323+00:00",
+   "mtime_utc": "2026-11-21T21:19:55.555296+00:00",
+   "ctime_utc": "2026-11-21T21:20:03.815733+00:00",
+   "birthtime_utc": "2026-11-21T21:19:19.319206+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Final_Mode_Refusal.txt",
+   "size": 546,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:37:03.581087+00:00",
+   "mtime_utc": "2026-11-21T21:17:09.160716+00:00",
+   "ctime_utc": "2026-11-21T21:17:13.230155+00:00",
+   "birthtime_utc": "2026-11-21T21:17:09.064248+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Group_Metrics.csv",
+   "size": 19093,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:47:00.346997+00:00",
+   "mtime_utc": "2026-11-21T21:19:55.549642+00:00",
+   "ctime_utc": "2026-11-21T21:20:06.000200+00:00",
+   "birthtime_utc": "2026-11-21T21:19:55.548429+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Results.json",
+   "size": 43156,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:37:03.580951+00:00",
+   "mtime_utc": "2026-11-21T21:19:54.212702+00:00",
+   "ctime_utc": "2026-11-21T21:19:58.137790+00:00",
+   "birthtime_utc": "2026-11-21T21:19:54.212406+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Run_Record.json",
+   "size": 10669,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:20:13.926955+00:00",
+   "mtime_utc": "2026-11-21T21:19:37.700505+00:00",
+   "ctime_utc": "2026-11-21T21:19:41.636760+00:00",
+   "birthtime_utc": "2026-11-21T21:19:37.700041+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Summary.md",
+   "size": 11333,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:19:55.757118+00:00",
+   "mtime_utc": "2026-11-21T21:19:55.550994+00:00",
+   "ctime_utc": "2026-11-21T21:20:05.982760+00:00",
+   "birthtime_utc": "2026-11-21T21:19:55.549935+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21/DRY_RUN_Test_Predictions.parquet",
+   "size": 3816155,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:19:55.921486+00:00",
+   "mtime_utc": "2026-11-21T21:19:54.256740+00:00",
+   "ctime_utc": "2026-11-21T21:19:59.775578+00:00",
+   "birthtime_utc": "2026-11-21T21:19:54.223924+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Completed.json",
+   "size": 1094,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.691228+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.578453+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.191078+00:00",
+   "birthtime_utc": "2026-11-21T22:06:35.578284+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Console.log",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:34.204961+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.578605+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.135606+00:00",
+   "birthtime_utc": "2026-11-21T22:06:09.840915+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Group_Metrics.csv",
+   "size": 21595,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.623037+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.575079+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.181063+00:00",
+   "birthtime_utc": "2026-11-21T22:06:35.571920+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Results.json",
+   "size": 71121,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.623021+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.536287+00:00",
+   "ctime_utc": "2026-11-21T22:06:39.039907+00:00",
+   "birthtime_utc": "2026-11-21T22:06:35.536166+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Run_Record.json",
+   "size": 11089,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.691218+00:00",
+   "mtime_utc": "2026-11-21T22:06:20.820801+00:00",
+   "ctime_utc": "2026-11-21T22:06:23.631818+00:00",
+   "birthtime_utc": "2026-11-21T22:06:20.820321+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Summary.md",
+   "size": 17157,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.623050+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.575399+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.164378+00:00",
+   "birthtime_utc": "2026-11-21T22:06:35.575346+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/DRY_RUN_Test_Predictions.parquet",
+   "size": 4258715,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.623030+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.569064+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.170572+00:00",
+   "birthtime_utc": "2026-11-21T22:06:35.543480+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v2/Manual_Transcript_Final_Mode_Refusal.txt",
+   "size": 679,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:03.793500+00:00",
+   "mtime_utc": "2026-11-21T22:06:03.681956+00:00",
+   "ctime_utc": "2026-11-21T22:06:07.310229+00:00",
+   "birthtime_utc": "2026-11-21T22:06:03.594661+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Completed.json",
+   "size": 1094,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.096698+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.906976+00:00",
+   "ctime_utc": "2026-11-21T22:07:55.315469+00:00",
+   "birthtime_utc": "2026-11-21T22:07:49.906931+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Console.log",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:14:28.808370+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.907117+00:00",
+   "ctime_utc": "2026-11-21T22:07:55.341944+00:00",
+   "birthtime_utc": "2026-11-21T22:07:20.142662+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Group_Metrics.csv",
+   "size": 21595,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.094306+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.901602+00:00",
+   "ctime_utc": "2026-11-21T22:07:55.322581+00:00",
+   "birthtime_utc": "2026-11-21T22:07:49.900909+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json",
+   "size": 71122,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.087693+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.874030+00:00",
+   "ctime_utc": "2026-11-21T22:07:53.319409+00:00",
+   "birthtime_utc": "2026-11-21T22:07:49.873923+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Run_Record.json",
+   "size": 11089,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:14:28.808402+00:00",
+   "mtime_utc": "2026-11-21T22:07:32.516770+00:00",
+   "ctime_utc": "2026-11-21T22:07:35.323466+00:00",
+   "birthtime_utc": "2026-11-21T22:07:32.516316+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Summary.md",
+   "size": 17157,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.095522+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.901890+00:00",
+   "ctime_utc": "2026-11-21T22:07:55.327945+00:00",
+   "birthtime_utc": "2026-11-21T22:07:49.901837+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Test_Predictions.parquet",
+   "size": 4258715,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.092810+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.899404+00:00",
+   "ctime_utc": "2026-11-21T22:07:55.337507+00:00",
+   "birthtime_utc": "2026-11-21T22:07:49.878180+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/Manual_Transcript_Final_Mode_Refusal.txt",
+   "size": 679,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:19.044421+00:00",
+   "mtime_utc": "2026-11-21T22:07:18.911626+00:00",
+   "ctime_utc": "2026-11-21T22:07:26.206579+00:00",
+   "birthtime_utc": "2026-11-21T22:07:18.823888+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Completed.json",
+   "size": 1038,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:14:28.808527+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.152514+00:00",
+   "ctime_utc": "2026-11-21T22:10:06.061683+00:00",
+   "birthtime_utc": "2026-11-21T22:10:01.152438+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Console.log",
+   "size": 2696,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:07.802996+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.152865+00:00",
+   "ctime_utc": "2026-11-21T22:10:07.598322+00:00",
+   "birthtime_utc": "2026-11-21T22:09:31.275240+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv",
+   "size": 20865,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.268919+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.146865+00:00",
+   "ctime_utc": "2026-11-21T22:10:06.070347+00:00",
+   "birthtime_utc": "2026-11-21T22:10:01.144090+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Results.json",
+   "size": 69451,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.263245+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.107998+00:00",
+   "ctime_utc": "2026-11-21T22:10:06.065382+00:00",
+   "birthtime_utc": "2026-11-21T22:10:01.107856+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Run_Record.json",
+   "size": 15340,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.374124+00:00",
+   "mtime_utc": "2026-11-21T22:09:44.379225+00:00",
+   "ctime_utc": "2026-11-21T22:09:48.735642+00:00",
+   "birthtime_utc": "2026-11-21T22:09:44.379133+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Summary.md",
+   "size": 15116,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.270267+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.147276+00:00",
+   "ctime_utc": "2026-11-21T22:10:04.112446+00:00",
+   "birthtime_utc": "2026-11-21T22:10:01.147174+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Test_Predictions.parquet",
+   "size": 4289846,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.267370+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.139827+00:00",
+   "ctime_utc": "2026-11-21T22:10:06.053489+00:00",
+   "birthtime_utc": "2026-11-21T22:10:01.112616+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/final_run/Test_Sample_2025_06.parquet",
+   "size": 521687,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.374135+00:00",
+   "mtime_utc": "2026-11-21T22:09:44.781437+00:00",
+   "ctime_utc": "2026-11-21T22:09:48.729786+00:00",
+   "birthtime_utc": "2026-11-21T22:09:44.770084+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/Final_Run_Attempts.log",
+   "size": 598,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:07.671732+00:00",
+   "mtime_utc": "2026-11-21T22:10:07.671942+00:00",
+   "ctime_utc": "2026-11-21T22:10:10.118744+00:00",
+   "birthtime_utc": "2026-11-21T22:09:23.098340+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/copy_june_console_2026-11-21.txt",
+   "size": 512,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:09:10.136626+00:00",
+   "mtime_utc": "2026-11-21T22:09:10.159085+00:00",
+   "ctime_utc": "2026-11-21T22:09:14.867359+00:00",
+   "birthtime_utc": "2026-11-21T22:09:03.095647+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/dry_run_2026-11-21_v2_stdout.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:06:35.852643+00:00",
+   "mtime_utc": "2026-11-21T22:06:35.578555+00:00",
+   "ctime_utc": "2026-11-21T22:06:41.188806+00:00",
+   "birthtime_utc": "2026-11-21T22:06:08.679611+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/dry_run_2026-11-21_v3_stdout.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:07:50.100751+00:00",
+   "mtime_utc": "2026-11-21T22:07:49.907079+00:00",
+   "ctime_utc": "2026-11-21T22:07:53.325874+00:00",
+   "birthtime_utc": "2026-11-21T22:07:18.918823+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/final_console_2026-11-21.txt",
+   "size": 2855,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:10:01.474307+00:00",
+   "mtime_utc": "2026-11-21T22:10:01.368591+00:00",
+   "ctime_utc": "2026-11-21T22:10:06.082605+00:00",
+   "birthtime_utc": "2026-11-21T22:09:29.512836+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/freeze_console_2026-11-21.txt",
+   "size": 2518,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:08:55.662229+00:00",
+   "mtime_utc": "2026-11-21T22:08:55.719932+00:00",
+   "ctime_utc": "2026-11-21T22:09:00.475644+00:00",
+   "birthtime_utc": "2026-11-21T22:08:55.662229+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/preview_stdout_2026-11-21.txt",
+   "size": 4208,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:05:47.260074+00:00",
+   "mtime_utc": "2026-11-21T22:05:48.531600+00:00",
+   "ctime_utc": "2026-11-21T22:05:52.087369+00:00",
+   "birthtime_utc": "2026-11-21T22:05:26.822465+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/logs/record_test_source_console_2026-11-21.txt",
+   "size": 1352,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:09:15.464667+00:00",
+   "mtime_utc": "2026-11-21T22:09:15.599774+00:00",
+   "ctime_utc": "2026-11-21T22:09:18.290201+00:00",
+   "birthtime_utc": "2026-11-21T22:09:15.464667+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/superseded_reviewed_version_2026-11-21/Final_Evaluation_Plan.md",
+   "size": 39036,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:28:35.935657+00:00",
+   "mtime_utc": "2026-11-21T21:16:35.947181+00:00",
+   "ctime_utc": "2026-11-21T21:48:37.110706+00:00",
+   "birthtime_utc": "2026-11-21T21:16:35.947181+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/superseded_reviewed_version_2026-11-21/README.md",
+   "size": 13128,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:47:00.347128+00:00",
+   "mtime_utc": "2026-11-21T21:21:03.893778+00:00",
+   "ctime_utc": "2026-11-21T21:48:37.102225+00:00",
+   "birthtime_utc": "2026-11-21T21:21:03.893778+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/superseded_reviewed_version_2026-11-21/Training_Set_Preview.json",
+   "size": 4040,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:21:48.528399+00:00",
+   "mtime_utc": "2026-11-21T21:15:56.341959+00:00",
+   "ctime_utc": "2026-11-21T21:48:35.171904+00:00",
+   "birthtime_utc": "2026-11-21T21:15:56.341959+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/superseded_reviewed_version_2026-11-21/run_final_evaluation.py",
+   "size": 86167,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:55:25.410361+00:00",
+   "mtime_utc": "2026-11-21T20:51:55.446815+00:00",
+   "ctime_utc": "2026-11-21T21:48:37.114395+00:00",
+   "birthtime_utc": "2026-11-21T20:51:55.446815+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/plan/test_data/yellow_tripdata_2025-06.parquet",
+   "size": 73542954,
+   "mode": "0o444",
+   "flags": 64,
+   "atime_utc": "2026-11-21T13:59:27.494089+00:00",
+   "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+   "ctime_utc": "2026-11-21T22:09:13.373951+00:00",
+   "birthtime_utc": "2026-11-21T13:59:27.431135+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_dry_run_2026-11-21_1447/SCRATCH_DRY_RUN_Completed.json.txt",
+   "size": 989,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T20:56:51.203427+00:00",
+   "mtime_utc": "2026-11-21T20:50:45.825630+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.873038+00:00",
+   "birthtime_utc": "2026-11-21T20:50:45.825630+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_dry_run_2026-11-21_1447/SCRATCH_DRY_RUN_Console.log.txt",
+   "size": 2612,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T20:50:57.849361+00:00",
+   "mtime_utc": "2026-11-21T20:50:45.826802+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.958416+00:00",
+   "birthtime_utc": "2026-11-21T20:50:45.826802+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/A_dry_run_stdout.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:47.315079+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.581593+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.647223+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.581593+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/B4_freeze_stdout.txt",
+   "size": 2141,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:57:47.921047+00:00",
+   "mtime_utc": "2026-11-21T21:57:47.136667+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.703297+00:00",
+   "birthtime_utc": "2026-11-21T21:57:47.136667+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/D_record_stdout.txt",
+   "size": 1324,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:57:58.922300+00:00",
+   "mtime_utc": "2026-11-21T21:57:58.819991+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.986079+00:00",
+   "birthtime_utc": "2026-11-21T21:57:58.819991+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/E_final_crash_stdout.txt",
+   "size": 2401,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:58:18.123879+00:00",
+   "mtime_utc": "2026-11-21T21:58:17.406858+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.668993+00:00",
+   "birthtime_utc": "2026-11-21T21:58:17.406858+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/F4_dry_run_stdout.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:17.306890+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.743446+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.705281+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.743446+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/F5_refreeze_stdout.txt",
+   "size": 2770,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:16.932688+00:00",
+   "mtime_utc": "2026-11-21T21:59:17.029169+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.966559+00:00",
+   "birthtime_utc": "2026-11-21T21:59:17.029169+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/G2_final_stdout.txt",
+   "size": 2804,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:12.335027+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.374455+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.688031+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.374455+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/READ_THIS_FIRST_SYNTHETIC_DATA.txt",
+   "size": 1976,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:08:36.201030+00:00",
+   "mtime_utc": "2026-11-21T22:08:36.204234+00:00",
+   "ctime_utc": "2026-11-21T22:08:39.726043+00:00",
+   "birthtime_utc": "2026-11-21T22:08:36.201030+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/SCRATCH_FROZEN.json.txt",
+   "size": 2770,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:17.306913+00:00",
+   "mtime_utc": "2026-11-21T21:59:17.028702+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.976817+00:00",
+   "birthtime_utc": "2026-11-21T21:59:17.028702+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/SCRATCH_FROZEN_superseded_1.json.txt",
+   "size": 2141,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:57:58.870400+00:00",
+   "mtime_utc": "2026-11-21T21:57:47.136165+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.701123+00:00",
+   "birthtime_utc": "2026-11-21T21:57:47.136165+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/SCRATCH_Test_Source_Record.json.txt",
+   "size": 1324,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:43.658429+00:00",
+   "mtime_utc": "2026-11-21T22:00:43.131242+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.981549+00:00",
+   "birthtime_utc": "2026-11-21T22:00:43.131242+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/SCRATCH_script_sha256_after_fix.txt",
+   "size": 90,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:08:16.589090+00:00",
+   "mtime_utc": "2026-11-21T22:08:16.603315+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.712554+00:00",
+   "birthtime_utc": "2026-11-21T22:08:16.589090+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Completed.json.txt",
+   "size": 1094,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:57:09.129485+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.581448+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.032415+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.581448+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Console.log.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:08.588063+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.581629+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.007252+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.581629+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Group_Metrics.csv.txt",
+   "size": 21595,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:47.315004+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.576694+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.018162+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.576694+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Results.json.txt",
+   "size": 71057,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:47.314979+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.516248+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.014370+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.516248+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Run_Record.json.txt",
+   "size": 10997,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:08:16.518121+00:00",
+   "mtime_utc": "2026-11-21T21:56:22.760252+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.037462+00:00",
+   "birthtime_utc": "2026-11-21T21:56:22.760252+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_a/SCRATCH_DRY_RUN_Summary.md.txt",
+   "size": 16750,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:47.315015+00:00",
+   "mtime_utc": "2026-11-21T21:56:46.577247+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.060447+00:00",
+   "birthtime_utc": "2026-11-21T21:56:46.577247+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Completed.json.txt",
+   "size": 1094,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:16.922840+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.743301+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.021177+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.743301+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Console.log.txt",
+   "size": 2843,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:58:35.738958+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.743476+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.016382+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.743476+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Group_Metrics.csv.txt",
+   "size": 21595,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:17.306840+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.735306+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.035053+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.735306+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Results.json.txt",
+   "size": 71054,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:17.306821+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.694789+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.029630+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.694788+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Run_Record.json.txt",
+   "size": 11020,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:16.932029+00:00",
+   "mtime_utc": "2026-11-21T21:58:52.471522+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.047971+00:00",
+   "birthtime_utc": "2026-11-21T21:58:52.471522+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/dry_run_b/SCRATCH_DRY_RUN_Summary.md.txt",
+   "size": 16750,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:59:17.306849+00:00",
+   "mtime_utc": "2026-11-21T21:59:16.737112+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.055219+00:00",
+   "birthtime_utc": "2026-11-21T21:59:16.737112+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Completed.json.txt",
+   "size": 1162,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:12.335004+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.374295+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.050224+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.374295+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Console.log.txt",
+   "size": 4274,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:12.335016+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.374494+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.946463+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.374494+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Group_Metrics.csv.txt",
+   "size": 20812,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:11.560121+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.368214+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.058625+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.368214+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Results.json.txt",
+   "size": 69643,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:11.560117+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.321603+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.315759+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.321603+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Run_Record.json.txt",
+   "size": 15640,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:11.560106+00:00",
+   "mtime_utc": "2026-11-21T21:59:43.487391+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.010895+00:00",
+   "birthtime_utc": "2026-11-21T21:59:43.487391+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Run_Record_earlier_attempt_20261121T215816Z.json.txt",
+   "size": 14952,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:11.560114+00:00",
+   "mtime_utc": "2026-11-21T21:58:16.924659+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.052854+00:00",
+   "birthtime_utc": "2026-11-21T21:58:16.924659+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/plan_folder/final_run_SYNTHETIC_STAND_IN_NOT_JUNE/SCRATCH_Summary.md.txt",
+   "size": 14780,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:11.560112+00:00",
+   "mtime_utc": "2026-11-21T22:00:11.369915+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.935702+00:00",
+   "birthtime_utc": "2026-11-21T22:00:11.369915+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/tools/make_synthetic_june.py",
+   "size": 596,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:55:47.645903+00:00",
+   "mtime_utc": "2026-11-21T21:55:47.619468+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.979177+00:00",
+   "birthtime_utc": "2026-11-21T21:55:47.619468+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/tools/patch_script.py",
+   "size": 890,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T21:56:00.592388+00:00",
+   "mtime_utc": "2026-11-21T21:56:00.572681+00:00",
+   "ctime_utc": "2026-11-21T22:08:25.984413+00:00",
+   "birthtime_utc": "2026-11-21T21:56:00.572681+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_2026-11-21/provenance/scratch_refreeze_test_2026-11-21/tools/unit_checks.py",
+   "size": 2274,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T22:00:43.077729+00:00",
+   "mtime_utc": "2026-11-21T22:00:43.057721+00:00",
+   "ctime_utc": "2026-11-21T22:08:26.023075+00:00",
+   "birthtime_utc": "2026-11-21T22:00:43.057721+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_test_data_2026-11-21/README_SEALED.txt",
+   "size": 686,
+   "mode": "0o644",
+   "flags": 64,
+   "atime_utc": "2026-11-21T13:59:59.699167+00:00",
+   "mtime_utc": "2026-11-21T13:59:35.713274+00:00",
+   "ctime_utc": "2026-11-21T21:30:51.945473+00:00",
+   "birthtime_utc": "2026-11-21T13:59:35.710634+00:00"
+  },
+  {
+   "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/final_test_data_2026-11-21/yellow_tripdata_2025-06.parquet",
+   "size": 73542954,
+   "mode": "0o444",
+   "flags": 64,
+   "atime_utc": "2026-11-21T13:59:27.494089+00:00",
+   "mtime_utc": "2026-11-21T13:59:27.431135+00:00",
+   "ctime_utc": "2026-11-21T22:09:09.318222+00:00",
+   "birthtime_utc": "2026-11-21T13:59:23.796844+00:00"
+  }
+ ]
+}

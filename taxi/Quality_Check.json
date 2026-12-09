@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-10-25",
+  "pages": 3,
+  "all_pages_visually_reviewed": true,
+  "layout": "Shared Times-family typography; all six final pages inspected without clipping or overlap.",
+  "pdf_sha256": "4c2729e437efe7678845c056a47f5eef751632cd9215c3feb441a6f6ec1b629a",
+  "validation_counts_and_metrics_recomputed": true,
+  "stronger_baselines_independently_reconstructed": true,
+  "full_model_predictions_equal_original": true,
+  "test_not_downloaded": true,
+  "reference_record": "contrasts_2026-10-25/Reference_Check.json",
+  "publication": "Local development snapshot only; not submitted or publicly published"
+}

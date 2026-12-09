@@ -1,0 +1,136 @@
+{
+  "run_mode": "DRY RUN",
+  "label": "DRY RUN - May 2025 development data stand in for the June 2025 test month. These are development numbers, not test results. No June 2025 data were read.",
+  "created_utc": "2026-11-16T18:09:37.079694+00:00",
+  "script_sha256": "9e279f52f0e8e7eec6fca1c0f0516839a9ca984bfd3c474383be6b8e291ef8ee",
+  "plan": {
+    "file": "Final_Evaluation_Plan_DRAFT.md",
+    "sha256": "2172ea743777f1796cb70c84a298b2c9abccebda6ccd3860564f1e305a56ee1e",
+    "status_line": "Status: DRAFT, not frozen. This plan is frozen only after the staff feedback on the proposal has been read (Section 9)."
+  },
+  "freeze": {
+    "marker_file": "FROZEN.json",
+    "present": false,
+    "current_script_sha256": "9e279f52f0e8e7eec6fca1c0f0516839a9ca984bfd3c474383be6b8e291ef8ee",
+    "current_default_plan_sha256": "2172ea743777f1796cb70c84a298b2c9abccebda6ccd3860564f1e305a56ee1e",
+    "current_default_plan_status_line": "Status: DRAFT, not frozen. This plan is frozen only after the staff feedback on the proposal has been read (Section 9).",
+    "valid": false,
+    "problems": [
+      "FROZEN.json not found: the plan has not been frozen. Freeze it only after reading the staff feedback (README.md, section \"Freezing and running\")."
+    ]
+  },
+  "environment": {
+    "python": "3.12.9",
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "21.0.0",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "numeric_threads": 2
+  },
+  "test_month": "2025-05",
+  "test_source": {
+    "path": "/Users/pamyt/Desktop/2026-Fall Homework/Coursework/CS441/Final_Project/taxi/data/raw/yellow_tripdata_2025-05.parquet",
+    "bytes": 77837865,
+    "sha256": "7ef46bcd0fceee7f8c0bb38a532be05bceefabb512d4bb0b32a7727dd862b15c",
+    "recorded_in": "development/source_manifest.json",
+    "role": "stand-in for the June 2025 test file"
+  },
+  "development_inputs": {
+    "sha256": {
+      "development/sample_2025_01.parquet": "6f577d4b7d189d5e84ddfb5c966c91f5f2ee354af6931183caf68688a540f411",
+      "development/sample_2025_02.parquet": "f2bd75d435c3a29b2f1a4fc47e9784d412879e15da4004b1e9b68310ccc10aae",
+      "development/sample_2025_03.parquet": "50a40c9460da0612b4a1414237631fe01fe81397721c37dc9128a68da499674d",
+      "development/sample_2025_04.parquet": "6f6ab1200f720bbcc97d8a67c46fc0623758dd2cf757ba1760ea9e48f9468e56",
+      "development/sample_2025_05.parquet": "0cf3cbe507c14449623acf97da49948cb745cd26f5b8225ce5dd5a3125dc820a",
+      "development/validation_predictions.parquet": "7bf8e411d7611fe14617eea65180e384a1c7d2ad1d660c1ae5b03084db551390",
+      "contrasts_2026-10-25/validation_predictions.parquet": "df9be9b05b080eb2917af25d2d531bedfa291a8426ce6371d317b897b6856582",
+      "data/raw/taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    },
+    "embedded_hashes_agree_with_development_records": true
+  },
+  "development_sample_audits": {
+    "2025-01": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-02": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-03": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-04": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    },
+    "2025-05": {
+      "rows_equal_sample_size": true,
+      "no_missing_values": true,
+      "pickup_in_nominal_month": true,
+      "month_feature_consistent": true,
+      "hour_feature_consistent": true,
+      "weekday_feature_consistent": true,
+      "target_equals_dropoff_minus_pickup": true,
+      "duration_finite_positive_at_most_180": true,
+      "both_zones_in_manhattan": true
+    }
+  },
+  "reproduction_gate": {
+    "training_rows": 100000,
+    "validation_rows": 25000,
+    "max_abs_prediction_difference_minutes": {
+      "global_median": 0.0,
+      "route_median": 0.0,
+      "route_hour_median": 0.0,
+      "route_block_weekend_median": 0.0,
+      "ridge": 0.0,
+      "boosting_leaves15": 0.0,
+      "boosting_leaves31": 0.0
+    },
+    "tolerance_minutes": 1e-09,
+    "passed": true
+  },
+  "gates": {
+    "Library versions equal development": "passed",
+    "Development inputs match recorded SHA-256": "passed",
+    "Stored development predictions reproduced exactly": "passed",
+    "Stand-in test file (May 2025 raw) matches development/source_manifest.json": "passed",
+    "FROZEN.json": "absent; final mode would refuse"
+  },
+  "final_mode_gate": {
+    "would_run": false,
+    "refusal": "FROZEN.json not found: the plan has not been frozen. Freeze it only after reading the staff feedback (README.md, section \"Freezing and running\")."
+  }
+}

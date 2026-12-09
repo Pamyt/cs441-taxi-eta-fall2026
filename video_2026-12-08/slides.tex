@@ -1,0 +1,306 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% CS441 final project video slides (2026-12-08). Structure follows the course's video slide template
+% (Problem Definition / Approach / Results / Demo). Every number comes from facts.tex (the report's generated
+% facts), generated/results_table.tex (from final_run/Results.json) or generated/demo_facts.tex (from the demo).
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tcolorbox}
+\usepackage{listings}
+
+\definecolor{uiucnavy}{HTML}{13294B}
+\definecolor{uiucorange}{HTML}{E84A27}
+\definecolor{slatebg}{HTML}{F5F7FA}
+\definecolor{slateborder}{HTML}{D0D7E2}
+\definecolor{mutedtext}{HTML}{4A5568}
+\definecolor{goodgreen}{HTML}{1B6B46}
+\definecolor{termbg}{HTML}{1E1E1E}
+\definecolor{termfg}{HTML}{E6E6E6}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.6cm, text margin right=0.6cm}
+\setbeamercolor{frametitle}{fg=uiucorange,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{structure}{fg=uiucnavy}
+\setbeamercolor{itemize item}{fg=uiucorange}
+\setbeamercolor{itemize subitem}{fg=uiucnavy}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.25cm}\insertframetitle\par\vspace*{0.06cm}%
+  {\color{uiucnavy}\hrule height 1pt}\vspace*{0.1cm}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.8\paperwidth,ht=2.5ex,dp=1.1ex,leftskip=0.6cm]{}%
+    \scriptsize\color{mutedtext}CS 441 Fall 2026 \textbar{} Pre-Trip Taxi Travel Time Estimation in Manhattan \textbar{} Jinwu Hu (jinwuhu2)
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1.1ex,rightskip=0.6cm]{}%
+    \hfill\scriptsize\color{uiucnavy}\textbf{\insertframenumber}
+  \end{beamercolorbox}}}
+
+\makeatletter
+\newcommand{\val}[1]{\@ifundefined{fact@#1}{\textbf{??#1??}}{\csname fact@#1\endcsname}}
+\newcommand{\inputrows}[1]{\@@input #1 }
+\makeatother
+\input{facts.tex}
+\input{generated/demo_facts.tex}
+
+\newcommand{\card}[2]{%
+  \begin{tcolorbox}[colback=slatebg,colframe=slateborder,boxrule=0.6pt,arc=3pt,
+    left=5pt,right=5pt,top=4pt,bottom=4pt,boxsep=0pt,width=#1]
+    \raggedright #2
+  \end{tcolorbox}}
+
+\newcommand{\divider}[2]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[uiucnavy] (current page.south west) rectangle (current page.north east);
+      \node[text=uiucorange,font=\Huge\bfseries] at ([yshift=0.35cm]current page.center) {#1};
+      \node[text=white,font=\large] at ([yshift=-0.55cm]current page.center) {#2};
+    \end{tikzpicture}
+  \end{frame}}
+
+\lstset{basicstyle=\ttfamily\fontsize{6.3}{7.8}\selectfont\color{termfg},
+  breaklines=true,breakatwhitespace=true,columns=fullflexible,keepspaces=true,frame=none,
+  aboveskip=0pt,belowskip=0pt,showstringspaces=false,upquote=true}
+\newtcolorbox{terminal}{colback=termbg,colframe=termbg,arc=3pt,left=7pt,right=7pt,top=6pt,bottom=6pt,boxsep=0pt}
+
+\tikzset{pstep/.style={draw=uiucnavy,fill=slatebg,rounded corners=3pt,align=center,text width=2.05cm,
+  minimum height=1.25cm,font=\scriptsize,inner sep=3pt},
+  model/.style={pstep,fill=uiucorange!15,draw=uiucorange},
+  arr/.style={-{Stealth[length=4pt]},thick,uiucnavy}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1. Title
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[uiucnavy] (current page.south west) rectangle (current page.north east);
+    \fill[uiucorange] ([yshift=0.95cm]current page.south west) rectangle ([yshift=1.03cm]current page.south east);
+    \node[text=uiucorange,font=\small\bfseries,align=center] at ([yshift=2.35cm]current page.center)
+      {CS 441 APPLIED MACHINE LEARNING \quad\textbar\quad FALL 2026 FINAL PROJECT};
+    \node[text=white,font=\huge\bfseries,align=center,text width=12cm] at ([yshift=0.95cm]current page.center)
+      {Pre-Trip Taxi Travel Time\\[2pt]Estimation in Manhattan};
+    \node[text=white!80!uiucnavy,font=\normalsize,align=center] at ([yshift=-0.55cm]current page.center)
+      {Estimating trip duration from the pickup zone, destination zone and departure time};
+    \node[text=white,font=\large\bfseries,align=center] at ([yshift=-1.55cm]current page.center)
+      {Jinwu Hu \quad (NetID: jinwuhu2)};
+    \node[text=white,font=\scriptsize,align=center] at ([yshift=0.5cm]current page.south)
+      {University of Illinois Urbana-Champaign \quad\textbar\quad individual project};
+  \end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 1. Problem definition
+\divider{1. Problem Definition}{What we predict, for whom, and why it is hard}
+
+\begin{frame}{Problem}
+\begin{columns}[T]
+  \begin{column}{0.56\textwidth}
+    \begin{itemize}\setlength{\itemsep}{6pt}
+      \item \textbf{Task:} before a Manhattan yellow-taxi ride starts, estimate how many \textbf{minutes} it will take.
+      \item \textbf{Users:} riders deciding when to leave; drivers and dispatchers planning when a cab is free again.
+      \item \textbf{Inputs known in advance only:} pickup zone, destination zone, departure time. No live traffic feed, no GPS route.
+      \item \textbf{Why it is hard:} duration depends on route $\times$ time of day, but most routes are rare. The \val{tp-routes} routes in the January--May training data have a \textbf{median of \val{tp-route-median} trips} each, so fine lookup tables run out of data.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.4\textwidth}
+    \card{\linewidth}{%
+      \small\textbf{\color{uiucnavy}Targets set in the proposal}\\[4pt]
+      \footnotesize On a held-out month:\\[2pt]
+      \textbf{1.} mean absolute error (MAE) $\le$ \val{target-mae} min\\[2pt]
+      \textbf{2.} $\ge$ \val{target-red} lower MAE than the strongest lookup-table baseline from development (B4)}
+    \vspace{0.2cm}
+    \card{\linewidth}{%
+      \footnotesize\textbf{\color{uiucnavy}Benefit:} a fast, cheap estimate that works for every zone pair, including rarely driven ones, and flags when the history behind it is thin.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 2. Approach
+\divider{2. Approach}{Pipeline, models and data}
+
+\begin{frame}{Machine Learning Pipeline}
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+  \node[pstep] (a) {\textbf{NYC TLC trip records}\\raw monthly files, Jan--Jun 2025};
+  \node[pstep,right=of a] (b) {\textbf{Curate \& sample}\\Manhattan only, 0--\val{max-duration} min, \val{sample-per-month} trips / month};
+  \node[pstep,right=of b] (c) {\textbf{5 pre-trip inputs}\\pickup zone, drop-off zone, hour, weekday, month};
+  \node[model,right=of c] (d) {\textbf{M3}: gradient boosting, absolute-error loss};
+  \node[pstep,right=of d] (e) {\textbf{Output}\\minutes + route-support flag};
+  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+\end{tikzpicture}
+
+\vspace{0.3cm}
+{\small\color{uiucnavy}\textbf{Two real June 2025 test trips} \color{mutedtext}(input $\rightarrow$ output; typical errors, not best cases)}\par\vspace{0.12cm}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \card{\linewidth}{%
+      \scriptsize\textbf{\color{uiucorange}A. Busy route, rush hour}\\[2pt]
+      \demoAWhen{} \quad \demoAPU{} $\rightarrow$ \demoADO\\
+      Route seen \textbf{\demoASupport} times in training\\[3pt]
+      \textbf{M3: \demoAMthree{} min} \quad B4: \demoABfour{} min \quad \textbf{Actual: \demoAActual{} min}}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \card{\linewidth}{%
+      \scriptsize\textbf{\color{uiucorange}B. Rare route}\\[2pt]
+      \demoBWhen{} \quad \demoBPU{} $\rightarrow$ \demoBDO\\
+      Route seen \textbf{\demoBSupport} time in training\\[3pt]
+      \textbf{M3: \demoBMthree{} min} \quad B4 (falls back to city median): \demoBBfour{} min \quad \textbf{Actual: \demoBActual{} min}}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proposed Solution}
+\begin{columns}[T]
+  \begin{column}{0.47\textwidth}
+    \textbf{\color{uiucnavy}Baselines}
+    {\small
+    \begin{itemize}\setlength{\itemsep}{3pt}
+      \item \textbf{B1} global median; \textbf{B2} route median; \textbf{B3} route + hour median
+      \item \textbf{B4} route + 3-hour block + weekend median, backing off to coarser tables when a cell has too few trips (strongest in development)
+      \item \textbf{B6} route median $\times$ city-wide hour-of-week factor (added after the proposal feedback)
+      \item \textbf{M1} ridge regression on one-hot inputs
+    \end{itemize}}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \card{\linewidth}{%
+      \small\textbf{\color{uiucorange}M3: histogram gradient boosting} \footnotesize(scikit-learn \val{sklearn})
+      \begin{itemize}\setlength{\itemsep}{3pt}\footnotesize
+        \item \textbf{Absolute-error loss:} optimizes MAE directly and is robust to extreme trips.
+        \item \textbf{Zones as categorical features:} a rare route borrows from trips sharing its pickup or drop-off zone; trees learn zone $\times$ time interactions.
+        \item \textbf{Settings fixed on May validation:} \val{leaves-large} leaves beat \val{leaves-small} (\val{mae-m3} vs.\ \val{mae-m2} min); \val{max-iter} iterations, learning rate \val{lr}.
+      \end{itemize}}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Data Collection / Curation}
+\begin{columns}[T]
+  \begin{column}{0.54\textwidth}
+    {\small
+    \begin{itemize}\setlength{\itemsep}{4pt}
+      \item \textbf{Source:} NYC Taxi \& Limousine Commission yellow-taxi trip records for 2025 (raw city records, not a dataset prepared for ML), plus the zone lookup table.
+      \item \textbf{Scale:} \val{raw-total} raw records for Jan--May (\val{eligible-total} eligible); \val{j-raw} for June (\val{j-eligible} eligible).
+      \item \textbf{Rules:} both zones in Manhattan, pickup in the file's month, complete fields, duration $>0$ and $\le$ \val{max-duration} min.
+      \item \textbf{Sampling:} \val{sample-per-month} uniform random trips per month, fixed seeds.
+    \end{itemize}}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \card{\linewidth}{%
+      \footnotesize\textbf{\color{uiucnavy}Splits (by time, no shuffling)}\\[3pt]
+      \textbf{Development:} train Jan--Apr (\val{train-n}), validate May (\val{valid-n}); rolling-origin folds Feb--May.\\[3pt]
+      \textbf{Final test:} train Jan--May, keeping trips that ended before June (\val{j-train-n}; \val{j-purged} removed); test on \val{june-n} June trips.}
+    \vspace{0.15cm}
+    \card{\linewidth}{%
+      \footnotesize\textbf{\color{uiucorange}Sealed test month:} the June file stayed unopened until the evaluation plan and script were frozen with SHA-256 hashes. The test ran once; an independent check passed \val{ic-passed} of \val{ic-passed} tests.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3. Results
+\divider{3. Results}{Held-out June 2025 test and analysis}
+
+\begin{frame}{Results}
+\begin{columns}[T]
+  \begin{column}{0.6\textwidth}
+    {\small\textbf{\color{uiucnavy}June 2025 test, \val{june-n} trips} \color{mutedtext}(all models trained on Jan--May)}\par\vspace{0.1cm}
+    {\fontsize{7}{8.6}\selectfont\setlength{\tabcolsep}{3.5pt}%
+    \begin{tabular}{@{}llrrr@{}}
+      \toprule
+      & Method & MAE & P90 error & Peak MAE \\
+      \midrule
+      \inputrows{generated/results_table.tex}
+      \bottomrule
+    \end{tabular}}\par
+    {\scriptsize\color{mutedtext}Minutes. P90: 90th percentile of absolute error. Peak: \val{peak-def}.}
+  \end{column}
+  \begin{column}{0.37\textwidth}
+    \card{\linewidth}{%
+      \footnotesize\textbf{\color{goodgreen}Both proposal targets met}\\[3pt]
+      M3 \val{j-mae-m3} vs.\ B4 \val{j-mae-b4} min: \textbf{\val{j-red-m3-b4} lower MAE}\\
+      difference \val{j-diff-m3-b4} min, 95\% CI \val{j-ci-m3-b4}, \val{j-p-m3-b4}\\[3pt]
+      Better on \textbf{\val{j-day-won}/\val{j-dates} days} and \textbf{\val{j-zone-won}/\val{j-zones} pickup zones}}
+    \vspace{0.15cm}
+    \card{\linewidth}{%
+      \footnotesize\textbf{\color{uiucnavy}Development check}\\[3pt]
+      Rolling-origin validation (Feb--May): M3 beat B4 in every fold, by \val{roll-red-min}--\val{roll-red-max}.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Analysis}
+\centering
+\includegraphics[width=0.86\textwidth]{fig_validation.pdf}\par
+{\scriptsize\color{mutedtext}Development (May 2025 validation): (a) rolling-origin folds, (b) MAE by pickup hour, (c) M3's MAE by training-set size.}\par
+\vspace{0.12cm}\raggedright
+\begin{columns}[T]
+  \begin{column}{0.49\textwidth}
+    {\scriptsize
+    \begin{itemize}\setlength{\itemsep}{3pt}
+      \item \textbf{Gains come from rare routes.} June routes with 1--4 training trips: M3 \textbf{\val{j-sup-14-m3}} vs.\ B4 \val{j-sup-14-b4} min.
+      \item \textbf{Busy routes: the table holds up.} Weekday 17:00 trips on routes with $\ge$200 training trips (\demoGroupAN): B4 \demoGroupABfour{} vs.\ M3 \demoGroupAMthree{} min.
+    \end{itemize}}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    {\scriptsize
+    \begin{itemize}\setlength{\itemsep}{3pt}
+      \item \textbf{Weekly cycles help:} B6 (\val{j-mae-b6}) beats B4; M3 still beats B6, but by \val{j-red-m3-b6}, short of 10\%.
+      \item \textbf{Interactions matter:} additive ridge (\val{j-mae-m1}) is worse than the route median (\val{j-mae-b2}).
+      \item \textbf{Month input:} no significant effect on June (\val{j-diff-month} min, \val{j-p-month}).
+    \end{itemize}}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Conclusion and Takeaways}
+\begin{columns}[T]
+  \begin{column}{0.48\textwidth}
+    \card{\linewidth}{%
+      \small\textbf{\color{goodgreen}Advantages}
+      \begin{itemize}\setlength{\itemsep}{3pt}\footnotesize
+        \item \val{j-mae-m3}-minute MAE with no live traffic data
+        \item Robust on rare and unseen routes
+        \item Retrains in seconds (every stored fit took \val{fit-min}--\val{fit-max} s)
+      \end{itemize}}
+    \vspace{0.12cm}
+    \card{\linewidth}{%
+      \small\textbf{\color{uiucorange}Limitations}
+      \begin{itemize}\setlength{\itemsep}{3pt}\footnotesize
+        \item One test month (June 2025)
+        \item Recorded drop-off zone stands in for the destination
+        \item Manhattan only, trips up to \val{max-duration} min
+      \end{itemize}}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \card{\linewidth}{%
+      \small\textbf{\color{uiucnavy}Next steps}
+      \begin{itemize}\setlength{\itemsep}{3pt}\footnotesize
+        \item Test on more months and seasons
+        \item Add weather and event features
+        \item Use more training data: June MAE still falls from \val{j-lc-q-m3} to \val{j-lc-h-m3} to \val{j-mae-m3} as training grows from \val{j-lc-q-n} to \val{j-lc-h-n} to \val{j-train-n} trips
+      \end{itemize}}
+    \vspace{0.12cm}
+    \card{\linewidth}{%
+      \small\textbf{\color{uiucnavy}Main challenge}\\[2pt]\footnotesize
+      Sparse routes, and keeping the test month truly unseen until every choice was fixed.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 4. Demo
+\divider{4. Demo}{Command-line estimator}
+
+\begin{frame}[fragile]{Demo: Command-Line Estimator}
+\begin{terminal}
+\only<1>{\lstinputlisting{generated/demo_part1.txt}}%
+\only<2>{\lstinputlisting{generated/demo_part2.txt}}
+\end{terminal}
+\vspace{0.1cm}
+{\footnotesize\color{mutedtext}\texttt{taxi\_eta.py} refits M3 with the frozen settings on the Jan--May training trips and reproduces all \demoVerTrips{} stored June test predictions exactly.}
+\end{frame}
+
+\end{document}

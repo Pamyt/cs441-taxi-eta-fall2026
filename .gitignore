@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+taxi/.runtime/
+taxi/data/raw/yellow_tripdata_*.parquet
+final_2026-11-21/plan/test_data/
+*.aux
+*.fls
+*.fdb_latexmk

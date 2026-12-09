@@ -1,0 +1,88 @@
+{
+  "completed_at": "2026-10-24T17:09:23.711048+00:00",
+  "training_n": 100000,
+  "validation_n": 25000,
+  "selected_model": "boosting_leaves31",
+  "selection_data": "May 2025 validation only",
+  "test_accessed": false,
+  "feature_columns": [
+    "PULocationID",
+    "DOLocationID",
+    "hour",
+    "weekday",
+    "month"
+  ],
+  "source_sha256": "41837cfcd1085e69d87dfe9058bff86d6905eb1c3e720a842a4128dd852e8df7",
+  "filters_by_month": [
+    {
+      "month": 1,
+      "raw": 3475226,
+      "valid": 2931690,
+      "sample": 25000
+    },
+    {
+      "month": 2,
+      "raw": 3577543,
+      "valid": 3003531,
+      "sample": 25000
+    },
+    {
+      "month": 3,
+      "raw": 4145257,
+      "valid": 3358278,
+      "sample": 25000
+    },
+    {
+      "month": 4,
+      "raw": 3970553,
+      "valid": 3209838,
+      "sample": 25000
+    },
+    {
+      "month": 5,
+      "raw": 4591845,
+      "valid": 3599328,
+      "sample": 25000
+    }
+  ],
+  "metrics": {
+    "global_median": {
+      "mae_minutes": 6.476688666666666,
+      "p90_absolute_error_minutes": 14.2,
+      "peak_mae_minutes": 6.782700927759826,
+      "offpeak_mae_minutes": 6.286153480019904,
+      "n": 25000
+    },
+    "route_median": {
+      "mae_minutes": 4.369240333333334,
+      "p90_absolute_error_minutes": 9.841666666666669,
+      "peak_mae_minutes": 4.531557733069253,
+      "offpeak_mae_minutes": 4.2681751801129355,
+      "n": 25000
+    },
+    "ridge": {
+      "mae_minutes": 6.03865886807449,
+      "p90_absolute_error_minutes": 12.526549416989708,
+      "peak_mae_minutes": 6.3190984690125065,
+      "offpeak_mae_minutes": 5.864046218512708,
+      "n": 25000,
+      "training_seconds": 0.4778087919999052
+    },
+    "boosting_leaves15": {
+      "mae_minutes": 3.755669055107735,
+      "p90_absolute_error_minutes": 8.122614765339497,
+      "peak_mae_minutes": 4.015148179585123,
+      "offpeak_mae_minutes": 3.5941072169100594,
+      "n": 25000,
+      "training_seconds": 14.180570999999873
+    },
+    "boosting_leaves31": {
+      "mae_minutes": 3.6476229933826567,
+      "p90_absolute_error_minutes": 7.892426244803355,
+      "peak_mae_minutes": 3.8819305092889174,
+      "offpeak_mae_minutes": 3.5017339818886124,
+      "n": 25000,
+      "training_seconds": 18.424968167000316
+    }
+  }
+}

@@ -1,0 +1,16 @@
+RUN START 2026-11-21T21:58:00.418353+00:00 mode=FINAL script_sha256=4e5129b135844d7c496bf71b1da6bf9e541da567c2aafc3ec8d4a2c629015c3e
+GATE development inputs: SHA-256 match recorded values
+GATE reproduction of stored development predictions: passed {"global_median": 0.0, "route_median": 0.0, "route_hour_median": 0.0, "route_block_weekend_median": 0.0, "ridge": 0.0, "boosting_leaves15": 0.0, "boosting_leaves31": 0.0, "zones_only": 0.0, "no_destination": 0.0, "no_origin": 0.0, "no_month": 0.0, "size_25000_seed441": 0.0, "size_50000_seed441": 0.0, "size_25000_seed442": 0.0, "size_50000_seed442": 0.0, "size_25000_seed443": 0.0, "size_50000_seed443": 0.0} subset row IDs equal: {"size_25000_seed441": true, "size_50000_seed441": true, "size_25000_seed442": true, "size_50000_seed442": true, "size_25000_seed443": true, "size_50000_seed443": true}
+GATE final training-set sizes equal the plan {"primary_rows": 124989, "primary_purged_at_cutoff": 11, "anchor_rows": 100000, "anchor_purged_at_cutoff": 0, "learning_curve_rows": {"1/4": 31247, "1/2": 62494}}
+GATE test source: size and SHA-256 match the record {"bytes": 61786764, "sha256": "4c905015b6e40dcce8ee23466e9b17833a91d7380898ae82c0002d6192e367fe"}
+RECORD written before the test data were read: Run_Record.json
+SAMPLE {"month": 6, "raw": 4591845, "valid": 3479928, "sample": 25000}
+RUN FAILED 2026-11-21T21:58:17.405567+00:00: RuntimeError: SCRATCH TEST: simulated technical failure after reading the test file
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-pamyt-Desktop-2026-Fall-Homework/5612c66e-b45b-4973-87f5-303d04291282/scratchpad/refreeze_test_2026-11-21/proj/final_2026-11-21/plan/run_final_evaluation.py", line 1803, in <module>
+    main()
+  File "/private/tmp/claude-501/-Users-pamyt-Desktop-2026-Fall-Homework/5612c66e-b45b-4973-87f5-303d04291282/scratchpad/refreeze_test_2026-11-21/proj/final_2026-11-21/plan/run_final_evaluation.py", line 1796, in main
+    run_pipeline(args.command, taxi, out)
+  File "/private/tmp/claude-501/-Users-pamyt-Desktop-2026-Fall-Homework/5612c66e-b45b-4973-87f5-303d04291282/scratchpad/refreeze_test_2026-11-21/proj/final_2026-11-21/plan/run_final_evaluation.py", line 1553, in run_pipeline
+    raise RuntimeError('SCRATCH TEST: simulated technical failure after reading the test file')
+RuntimeError: SCRATCH TEST: simulated technical failure after reading the test file

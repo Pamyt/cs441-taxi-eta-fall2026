@@ -1,0 +1,1447 @@
+{
+ "zones-manhattan": {
+  "tex": "69",
+  "text": "69",
+  "source": "Final_Project/taxi/data/raw/taxi_zone_lookup.csv: rows with Borough = Manhattan"
+ },
+ "max-duration": {
+  "tex": "180",
+  "text": "180",
+  "source": "Final_Project/taxi/development/plan.json: filters"
+ },
+ "seed-base": {
+  "tex": "44100",
+  "text": "44100",
+  "source": "Final_Project/taxi/development/plan.json: sampling"
+ },
+ "sample-per-month": {
+  "tex": "25,000",
+  "text": "25,000",
+  "source": "Final_Project/taxi/development/plan.json: sample_per_month"
+ },
+ "train-n": {
+  "tex": "100,000",
+  "text": "100,000",
+  "source": "Final_Project/taxi/development/development_summary.json: training_n"
+ },
+ "valid-n": {
+  "tex": "25,000",
+  "text": "25,000",
+  "source": "Final_Project/taxi/development/development_summary.json: validation_n"
+ },
+ "june-n": {
+  "tex": "25,000",
+  "text": "25,000",
+  "source": "Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 4b_test_data"
+ },
+ "target-mae": {
+  "tex": "5",
+  "text": "5",
+  "source": "Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 3b_required_performance"
+ },
+ "target-red": {
+  "tex": "10\\%",
+  "text": "10%",
+  "source": "Project_Proposal/Formal_Submission_2026-10-31/Submitted_Responses.txt: 3b_required_performance"
+ },
+ "peak-def": {
+  "tex": "07:00--09:59 and 16:00--19:59",
+  "text": "07:00-09:59 and 16:00-19:59",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/run_contrasts.py and Final_Project/taxi/run_development.py: peak hours"
+ },
+ "ridge-alpha": {
+  "tex": "1",
+  "text": "1",
+  "source": "Final_Project/taxi/development/plan.json: models"
+ },
+ "leaves-small": {
+  "tex": "15",
+  "text": "15",
+  "source": "Final_Project/taxi/development/plan.json: models"
+ },
+ "leaves-large": {
+  "tex": "31",
+  "text": "31",
+  "source": "Final_Project/taxi/development/plan.json: models; Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration"
+ },
+ "max-iter": {
+  "tex": "250",
+  "text": "250",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.max_iter"
+ },
+ "lr": {
+  "tex": "0.1",
+  "text": "0.1",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.learning_rate"
+ },
+ "seed-model": {
+  "tex": "441",
+  "text": "441",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/plan.json: model_configuration.random_state"
+ },
+ "thr-route": {
+  "tex": "5",
+  "text": "5",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks; Final_Project/taxi/contrasts_2026-10-25/plan.json: baseline_plan"
+ },
+ "thr-route-hour": {
+  "tex": "5",
+  "text": "5",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/plan.json: baseline_plan"
+ },
+ "thr-rbw": {
+  "tex": "10",
+  "text": "10",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks"
+ },
+ "thr-rb": {
+  "tex": "10",
+  "text": "10",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: baseline_fallbacks"
+ },
+ "draws": {
+  "tex": "10,000",
+  "text": "10,000",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: paired_date_bootstrap.draws; Final_Project/taxi/contrasts_2026-10-25/plan.json: uncertainty"
+ },
+ "boot-seed": {
+  "tex": "4411025",
+  "text": "4411025",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Plan.json: paired_date_bootstrap.seed; Final_Project/taxi/contrasts_2026-10-25/plan.json: uncertainty"
+ },
+ "sklearn": {
+  "tex": "1.7.2",
+  "text": "1.7.2",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: environment.sklearn"
+ },
+ "threads": {
+  "tex": "2",
+  "text": "2",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: environment.numeric_threads"
+ },
+ "fit-min": {
+  "tex": "0.4",
+  "text": "0.4",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/runs.json: training_seconds (minimum over all stored boosting fits; the June fits in Final_Project/final_2026-11-21/plan/final_run/Results.json fit_seconds lie inside the range)"
+ },
+ "fit-max": {
+  "tex": "18.4",
+  "text": "18.4",
+  "source": "Final_Project/taxi/development/development_summary.json: metrics.boosting_leaves31.training_seconds (maximum)"
+ },
+ "download-date": {
+  "tex": "October 24, 2026",
+  "text": "October 24, 2026",
+  "source": "Final_Project/taxi/development/plan.json: created_at"
+ },
+ "download-mb": {
+  "tex": "334.7",
+  "text": "334.7",
+  "source": "Final_Project/taxi/development/source_manifest.json: bytes of the five monthly files"
+ },
+ "raw-total": {
+  "tex": "19,760,424",
+  "text": "19,760,424",
+  "source": "Final_Project/taxi/development/development_summary.json: sum of filters_by_month.raw"
+ },
+ "eligible-total": {
+  "tex": "16,102,665",
+  "text": "16,102,665",
+  "source": "Final_Project/taxi/development/development_summary.json: sum of filters_by_month.valid"
+ },
+ "elig-min": {
+  "tex": "78.4\\%",
+  "text": "78.4%",
+  "source": "Final_Project/taxi/development/development_summary.json: filters_by_month valid/raw (lowest month)"
+ },
+ "elig-max": {
+  "tex": "84.4\\%",
+  "text": "84.4%",
+  "source": "Final_Project/taxi/development/development_summary.json: filters_by_month valid/raw (highest month)"
+ },
+ "mae-b1": {
+  "tex": "6.477",
+  "text": "6.477",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.mae_minutes"
+ },
+ "p90-b1": {
+  "tex": "14.200",
+  "text": "14.200",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.p90_absolute_error_minutes"
+ },
+ "peak-b1": {
+  "tex": "6.783",
+  "text": "6.783",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.peak_mae_minutes"
+ },
+ "off-b1": {
+  "tex": "6.286",
+  "text": "6.286",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.global_median.offpeak_mae_minutes"
+ },
+ "mae-b2": {
+  "tex": "4.369",
+  "text": "4.369",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.mae_minutes"
+ },
+ "p90-b2": {
+  "tex": "9.842",
+  "text": "9.842",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.p90_absolute_error_minutes"
+ },
+ "peak-b2": {
+  "tex": "4.532",
+  "text": "4.532",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.peak_mae_minutes"
+ },
+ "off-b2": {
+  "tex": "4.268",
+  "text": "4.268",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_median.offpeak_mae_minutes"
+ },
+ "mae-b3": {
+  "tex": "4.358",
+  "text": "4.358",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.mae_minutes"
+ },
+ "p90-b3": {
+  "tex": "9.717",
+  "text": "9.717",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.p90_absolute_error_minutes"
+ },
+ "peak-b3": {
+  "tex": "4.524",
+  "text": "4.524",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.peak_mae_minutes"
+ },
+ "off-b3": {
+  "tex": "4.255",
+  "text": "4.255",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_hour_median.offpeak_mae_minutes"
+ },
+ "mae-b4": {
+  "tex": "4.303",
+  "text": "4.303",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.mae_minutes"
+ },
+ "p90-b4": {
+  "tex": "9.559",
+  "text": "9.559",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.p90_absolute_error_minutes"
+ },
+ "peak-b4": {
+  "tex": "4.495",
+  "text": "4.495",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.peak_mae_minutes"
+ },
+ "off-b4": {
+  "tex": "4.184",
+  "text": "4.184",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.route_block_weekend_median.offpeak_mae_minutes"
+ },
+ "mae-m1": {
+  "tex": "6.039",
+  "text": "6.039",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.mae_minutes"
+ },
+ "p90-m1": {
+  "tex": "12.527",
+  "text": "12.527",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.p90_absolute_error_minutes"
+ },
+ "peak-m1": {
+  "tex": "6.319",
+  "text": "6.319",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.peak_mae_minutes"
+ },
+ "off-m1": {
+  "tex": "5.864",
+  "text": "5.864",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.ridge.offpeak_mae_minutes"
+ },
+ "mae-m2": {
+  "tex": "3.756",
+  "text": "3.756",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.mae_minutes"
+ },
+ "p90-m2": {
+  "tex": "8.123",
+  "text": "8.123",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.p90_absolute_error_minutes"
+ },
+ "peak-m2": {
+  "tex": "4.015",
+  "text": "4.015",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.peak_mae_minutes"
+ },
+ "off-m2": {
+  "tex": "3.594",
+  "text": "3.594",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves15.offpeak_mae_minutes"
+ },
+ "mae-m3": {
+  "tex": "3.648",
+  "text": "3.648",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.mae_minutes"
+ },
+ "p90-m3": {
+  "tex": "7.892",
+  "text": "7.892",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.p90_absolute_error_minutes"
+ },
+ "peak-m3": {
+  "tex": "3.882",
+  "text": "3.882",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.peak_mae_minutes"
+ },
+ "off-m3": {
+  "tex": "3.502",
+  "text": "3.502",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.boosting_leaves31.offpeak_mae_minutes"
+ },
+ "red-m3-b4": {
+  "tex": "15.2\\%",
+  "text": "15.2%",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.relative_mae_reduction_full"
+ },
+ "diff-m3-b4": {
+  "tex": "$-0.656$",
+  "text": "-0.656",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.difference_full_minus_comparator_minutes"
+ },
+ "ci-m3-b4": {
+  "tex": "[$-0.697$, $-0.611$]",
+  "text": "[-0.697, -0.611]",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.route_block_weekend_median.paired_day_bootstrap_95"
+ },
+ "diff-m3-m2": {
+  "tex": "$-0.108$",
+  "text": "-0.108",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "ci-m3-m2": {
+  "tex": "[$-0.131$, $-0.084$]",
+  "text": "[-0.131, -0.084]",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "days-m3-m2": {
+  "tex": "27",
+  "text": "27",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "bootp-m3-m2": {
+  "tex": "0.0042",
+  "text": "0.0042",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "signp-m3-m2": {
+  "tex": "$1.4\\times 10^{-4}$",
+  "text": "1.4e-4",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "diff-b4-b2": {
+  "tex": "$-0.066$",
+  "text": "-0.066",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "ci-b4-b2": {
+  "tex": "[$-0.098$, $-0.033$]",
+  "text": "[-0.098, -0.033]",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "days-b4-b2": {
+  "tex": "22",
+  "text": "22",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "bootp-b4-b2": {
+  "tex": "0.0042",
+  "text": "0.0042",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "signp-b4-b2": {
+  "tex": "0.059",
+  "text": "0.059",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "diff-b3-b2": {
+  "tex": "$-0.011$",
+  "text": "-0.011",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "ci-b3-b2": {
+  "tex": "[$-0.037$, $+0.015$]",
+  "text": "[-0.037, +0.015]",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "days-b3-b2": {
+  "tex": "17",
+  "text": "17",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "bootp-b3-b2": {
+  "tex": "0.40",
+  "text": "0.40",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "signp-b3-b2": {
+  "tex": "0.720",
+  "text": "0.720",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "diff-m1-b2": {
+  "tex": "$+1.669$",
+  "text": "+1.669",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "ci-m1-b2": {
+  "tex": "[$+1.588$, $+1.749$]",
+  "text": "[+1.588, +1.749]",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "days-m1-b2": {
+  "tex": "0",
+  "text": "0",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "bootp-m1-b2": {
+  "tex": "0.0042",
+  "text": "0.0042",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "signp-m1-b2": {
+  "tex": "$2.0\\times 10^{-8}$",
+  "text": "2.0e-8",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (computed by build_report_draft.py from Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet)"
+ },
+ "days-m3-b4": {
+  "tex": "31",
+  "text": "31",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv"
+ },
+ "may-dates": {
+  "tex": "31",
+  "text": "31",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/validation_predictions.parquet: distinct pickup dates"
+ },
+ "n-pairs": {
+  "tex": "21",
+  "text": "21",
+  "source": "build_report_draft.py: pairs of the seven May methods"
+ },
+ "alpha-fw": {
+  "tex": "5\\%",
+  "text": "5%",
+  "source": "build_report_draft.py: ALPHA (familywise level chosen for this report)"
+ },
+ "n-sig-boot": {
+  "tex": "20",
+  "text": "20",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv"
+ },
+ "n-sig-sign": {
+  "tex": "19",
+  "text": "19",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv"
+ },
+ "holm-max-sig": {
+  "tex": "0.0042",
+  "text": "0.0042",
+  "source": "Final_Project/final_2026-11-21/report/generated/pairwise_tests_may.csv (equals 21 x 2/(10000+1), the smallest attainable value)"
+ },
+ "cov-rbw": {
+  "tex": "8,826",
+  "text": "8,826",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route_block_weekend"
+ },
+ "cov-rb": {
+  "tex": "4,174",
+  "text": "4,174",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route_block"
+ },
+ "cov-route": {
+  "tex": "11,100",
+  "text": "11,100",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.route"
+ },
+ "cov-global": {
+  "tex": "900",
+  "text": "900",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage.route_block_weekend_median.global"
+ },
+ "cov-rbw-pct": {
+  "tex": "35.3\\%",
+  "text": "35.3%",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: baseline_coverage (share of validation_n)"
+ },
+ "repro-diff": {
+  "tex": "0",
+  "text": "0",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: reproduction_max_abs_prediction_difference"
+ },
+ "purged-feb": {
+  "tex": "9",
+  "text": "9",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].training_labels_purged_at_cutoff"
+ },
+ "roll-rbw-feb": {
+  "tex": "1,815",
+  "text": "1,815",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].baseline_fallback_counts.route_block_weekend"
+ },
+ "roll-global-feb": {
+  "tex": "3,947",
+  "text": "3,947",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].baseline_fallback_counts.global"
+ },
+ "roll-unseen-feb": {
+  "tex": "637",
+  "text": "637",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].unseen_validation_routes"
+ },
+ "roll-red-feb": {
+  "tex": "22.9\\%",
+  "text": "22.9%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-02].relative_mae_reduction"
+ },
+ "purged-mar": {
+  "tex": "16",
+  "text": "16",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].training_labels_purged_at_cutoff"
+ },
+ "roll-rbw-mar": {
+  "tex": "4,552",
+  "text": "4,552",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].baseline_fallback_counts.route_block_weekend"
+ },
+ "roll-global-mar": {
+  "tex": "1,995",
+  "text": "1,995",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].baseline_fallback_counts.global"
+ },
+ "roll-unseen-mar": {
+  "tex": "272",
+  "text": "272",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].unseen_validation_routes"
+ },
+ "roll-red-mar": {
+  "tex": "19.4\\%",
+  "text": "19.4%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-03].relative_mae_reduction"
+ },
+ "purged-apr": {
+  "tex": "4",
+  "text": "4",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].training_labels_purged_at_cutoff"
+ },
+ "roll-rbw-apr": {
+  "tex": "7,351",
+  "text": "7,351",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].baseline_fallback_counts.route_block_weekend"
+ },
+ "roll-global-apr": {
+  "tex": "1,121",
+  "text": "1,121",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].baseline_fallback_counts.global"
+ },
+ "roll-unseen-apr": {
+  "tex": "147",
+  "text": "147",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].unseen_validation_routes"
+ },
+ "roll-red-apr": {
+  "tex": "16.2\\%",
+  "text": "16.2%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-04].relative_mae_reduction"
+ },
+ "purged-may": {
+  "tex": "4",
+  "text": "4",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].training_labels_purged_at_cutoff"
+ },
+ "roll-rbw-may": {
+  "tex": "8,826",
+  "text": "8,826",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].baseline_fallback_counts.route_block_weekend"
+ },
+ "roll-global-may": {
+  "tex": "900",
+  "text": "900",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].baseline_fallback_counts.global"
+ },
+ "roll-unseen-may": {
+  "tex": "117",
+  "text": "117",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].unseen_validation_routes"
+ },
+ "roll-red-may": {
+  "tex": "14.9\\%",
+  "text": "14.9%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].relative_mae_reduction"
+ },
+ "roll-red-min": {
+  "tex": "14.9\\%",
+  "text": "14.9%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[].relative_mae_reduction (minimum)"
+ },
+ "roll-red-max": {
+  "tex": "22.9\\%",
+  "text": "22.9%",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[].relative_mae_reduction (maximum)"
+ },
+ "roll-dates-won": {
+  "tex": "120",
+  "text": "120",
+  "source": "Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv (computed from Final_Project/taxi/rolling_validation_2026-11-09/Fold_Predictions.parquet)"
+ },
+ "roll-dates": {
+  "tex": "120",
+  "text": "120",
+  "source": "Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv"
+ },
+ "roll-sign-pmax": {
+  "tex": "$7.5\\times 10^{-9}$",
+  "text": "7.5e-9",
+  "source": "Final_Project/final_2026-11-21/report/generated/rolling_date_signs.csv: largest sign-test p over the four folds"
+ },
+ "roll-may-mae": {
+  "tex": "3.662",
+  "text": "3.662",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: folds[2025-05].model_mae_minutes"
+ },
+ "roll-may-shift": {
+  "tex": "0.015",
+  "text": "0.015",
+  "source": "Final_Project/taxi/rolling_validation_2026-11-09/Results.json: may_comparison_to_october_25.current_minus_oct25_model_mae_minutes"
+ },
+ "feat-no-month-mae": {
+  "tex": "3.713",
+  "text": "3.713",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_month.mae_minutes"
+ },
+ "feat-no-month-diff": {
+  "tex": "$-0.066$",
+  "text": "-0.066",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_month.difference_full_minus_comparator_minutes"
+ },
+ "feat-no-month-ci": {
+  "tex": "[$-0.084$, $-0.045$]",
+  "text": "[-0.084, -0.045]",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_month.paired_day_bootstrap_95"
+ },
+ "feat-zones-only-mae": {
+  "tex": "4.104",
+  "text": "4.104",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.zones_only.mae_minutes"
+ },
+ "feat-zones-only-diff": {
+  "tex": "$-0.457$",
+  "text": "-0.457",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.zones_only.difference_full_minus_comparator_minutes"
+ },
+ "feat-zones-only-ci": {
+  "tex": "[$-0.528$, $-0.381$]",
+  "text": "[-0.528, -0.381]",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.zones_only.paired_day_bootstrap_95"
+ },
+ "feat-no-origin-mae": {
+  "tex": "6.086",
+  "text": "6.086",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_origin.mae_minutes"
+ },
+ "feat-no-origin-diff": {
+  "tex": "$-2.438$",
+  "text": "-2.438",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_origin.difference_full_minus_comparator_minutes"
+ },
+ "feat-no-origin-ci": {
+  "tex": "[$-2.507$, $-2.366$]",
+  "text": "[-2.507, -2.366]",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_origin.paired_day_bootstrap_95"
+ },
+ "feat-no-destination-mae": {
+  "tex": "6.157",
+  "text": "6.157",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: metrics.no_destination.mae_minutes"
+ },
+ "feat-no-destination-diff": {
+  "tex": "$-2.509$",
+  "text": "-2.509",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_destination.difference_full_minus_comparator_minutes"
+ },
+ "feat-no-destination-ci": {
+  "tex": "[$-2.576$, $-2.441$]",
+  "text": "[-2.576, -2.441]",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: comparisons.no_destination.paired_day_bootstrap_95"
+ },
+ "lc-25k-n": {
+  "tex": "25,000",
+  "text": "25,000",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n"
+ },
+ "lc-25k-mean": {
+  "tex": "3.856",
+  "text": "3.856",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae"
+ },
+ "lc-25k-range": {
+  "tex": "3.846--3.868",
+  "text": "3.846-3.868",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.min_mae, max_mae"
+ },
+ "lc-50k-n": {
+  "tex": "50,000",
+  "text": "50,000",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n"
+ },
+ "lc-50k-mean": {
+  "tex": "3.768",
+  "text": "3.768",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae"
+ },
+ "lc-50k-range": {
+  "tex": "3.759--3.782",
+  "text": "3.759-3.782",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.min_mae, max_mae"
+ },
+ "lc-100k-n": {
+  "tex": "100,000",
+  "text": "100,000",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.training_n"
+ },
+ "lc-100k-mean": {
+  "tex": "3.648",
+  "text": "3.648",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.mean_mae"
+ },
+ "lc-spread": {
+  "tex": "0.023",
+  "text": "0.023",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve max_mae - min_mae (largest)"
+ },
+ "lc-runs": {
+  "tex": "3",
+  "text": "3",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/summary.json: learning_curve.runs"
+ },
+ "lc-seeds": {
+  "tex": "441, 442, 443",
+  "text": "441, 442, 443",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/plan.json: size_plan.subsample_seeds"
+ },
+ "sup-20-label": {
+  "tex": "20 or more",
+  "text": "20 or more",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 20+"
+ },
+ "sup-20-n": {
+  "tex": "20,748",
+  "text": "20,748",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, n"
+ },
+ "sup-20-b2": {
+  "tex": "3.896",
+  "text": "3.896",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, route_median"
+ },
+ "sup-20-b4": {
+  "tex": "3.818",
+  "text": "3.818",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, route_block_weekend_median"
+ },
+ "sup-20-m3": {
+  "tex": "3.437",
+  "text": "3.437",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 20+, boosting_leaves31"
+ },
+ "sup-519-label": {
+  "tex": "5 to 19",
+  "text": "5 to 19",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 5-19"
+ },
+ "sup-519-n": {
+  "tex": "3,352",
+  "text": "3,352",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, n"
+ },
+ "sup-519-b2": {
+  "tex": "4.978",
+  "text": "4.978",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, route_median"
+ },
+ "sup-519-b4": {
+  "tex": "4.973",
+  "text": "4.973",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, route_block_weekend_median"
+ },
+ "sup-519-m3": {
+  "tex": "4.357",
+  "text": "4.357",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 5-19, boosting_leaves31"
+ },
+ "sup-14-label": {
+  "tex": "1 to 4",
+  "text": "1 to 4",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group 1-4"
+ },
+ "sup-14-n": {
+  "tex": "783",
+  "text": "783",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, n"
+ },
+ "sup-14-b2": {
+  "tex": "12.340",
+  "text": "12.340",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, route_median"
+ },
+ "sup-14-b4": {
+  "tex": "12.340",
+  "text": "12.340",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, route_block_weekend_median"
+ },
+ "sup-14-m3": {
+  "tex": "5.306",
+  "text": "5.306",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support 1-4, boosting_leaves31"
+ },
+ "sup-0-label": {
+  "tex": "0 (unseen)",
+  "text": "0 (unseen)",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support group unseen"
+ },
+ "sup-0-n": {
+  "tex": "117",
+  "text": "117",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, n"
+ },
+ "sup-0-b2": {
+  "tex": "17.458",
+  "text": "17.458",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, route_median"
+ },
+ "sup-0-b4": {
+  "tex": "17.458",
+  "text": "17.458",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, route_block_weekend_median"
+ },
+ "sup-0-m3": {
+  "tex": "9.515",
+  "text": "9.515",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: route_support unseen, boosting_leaves31"
+ },
+ "hour-worst": {
+  "tex": "16:00",
+  "text": "16:00",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour with the largest boosting_leaves31 MAE"
+ },
+ "hour-worst-mae": {
+  "tex": "4.495",
+  "text": "4.495",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour 16, boosting_leaves31"
+ },
+ "hour-best": {
+  "tex": "02:00",
+  "text": "02:00",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour with the smallest boosting_leaves31 MAE"
+ },
+ "hour-best-mae": {
+  "tex": "2.204",
+  "text": "2.204",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour 2, boosting_leaves31"
+ },
+ "hours-m3-lower": {
+  "tex": "24",
+  "text": "24",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hours with boosting_leaves31 below route_block_weekend_median"
+ },
+ "hours-n": {
+  "tex": "24",
+  "text": "24",
+  "source": "Final_Project/taxi/contrasts_2026-10-25/group_metrics.csv: hour groups"
+ },
+ "freeze-date": {
+  "tex": "November 21, 2026",
+  "text": "November 21, 2026",
+  "source": "Final_Project/final_2026-11-21/plan/FROZEN.json: frozen_utc (2026-11-21T22:08:55.715195+00:00), local date"
+ },
+ "final-run-date": {
+  "tex": "November 21, 2026",
+  "text": "November 21, 2026",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Completed.json: completed_utc (2026-11-21T22:10:01.147387+00:00), local date"
+ },
+ "june-download-date": {
+  "tex": "November 21, 2026",
+  "text": "November 21, 2026",
+  "source": "Final_Project/final_2026-11-21/plan/FROZEN.json: test_file_download_record.downloaded"
+ },
+ "june-mb": {
+  "tex": "73.5",
+  "text": "73.5",
+  "source": "Final_Project/final_2026-11-21/plan/Test_Source_Record.json: bytes (equal to the download record)"
+ },
+ "j-raw": {
+  "tex": "4,322,960",
+  "text": "4,322,960",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: sampling.raw"
+ },
+ "j-eligible": {
+  "tex": "3,341,131",
+  "text": "3,341,131",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: sampling.valid"
+ },
+ "j-dates": {
+  "tex": "30",
+  "text": "30",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.pickup_dates"
+ },
+ "j-zones": {
+  "tex": "64",
+  "text": "64",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.pickup_zones"
+ },
+ "j-train-n": {
+  "tex": "124,989",
+  "text": "124,989",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: training_sets.primary_expanding_window.rows"
+ },
+ "j-purged": {
+  "tex": "11",
+  "text": "11",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: training_sets.primary_expanding_window.purged_at_cutoff"
+ },
+ "ic-passed": {
+  "tex": "89",
+  "text": "89",
+  "source": "Final_Project/final_2026-11-21/independent_check/independent_check_output.json: checks with ok = true"
+ },
+ "ic-failed": {
+  "tex": "0",
+  "text": "0",
+  "source": "Final_Project/final_2026-11-21/independent_check/independent_check_output.json: checks with ok = false"
+ },
+ "ic-refit": {
+  "tex": "13",
+  "text": "13",
+  "source": "Final_Project/final_2026-11-21/independent_check/independent_check_output.json: reproduction.max_abs_difference_vs_stored_predictions (all 0.0)"
+ },
+ "j-mae-b1": {
+  "tex": "6.076",
+  "text": "6.076",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.global_median.mae_minutes"
+ },
+ "j-mae-b2": {
+  "tex": "3.934",
+  "text": "3.934",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_median.mae_minutes"
+ },
+ "j-mae-b3": {
+  "tex": "3.930",
+  "text": "3.930",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_hour_median.mae_minutes"
+ },
+ "j-mae-b4": {
+  "tex": "3.868",
+  "text": "3.868",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.mae_minutes"
+ },
+ "j-mae-m1": {
+  "tex": "5.734",
+  "text": "5.734",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.ridge.mae_minutes"
+ },
+ "j-mae-m2": {
+  "tex": "3.435",
+  "text": "3.435",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves15.mae_minutes"
+ },
+ "j-mae-m3": {
+  "tex": "3.324",
+  "text": "3.324",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.mae_minutes"
+ },
+ "j-mae-b5": {
+  "tex": "3.869",
+  "text": "3.869",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_hour_of_week_median.mae_minutes"
+ },
+ "j-mae-b6": {
+  "tex": "3.601",
+  "text": "3.601",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_median_weekly_factor.mae_minutes"
+ },
+ "j-mae-m3nm": {
+  "tex": "3.320",
+  "text": "3.320",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.mae_minutes"
+ },
+ "j-p90-b4": {
+  "tex": "8.267",
+  "text": "8.267",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.p90_absolute_error_minutes"
+ },
+ "j-mse-b4": {
+  "tex": "$-1.121$",
+  "text": "-1.121",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.route_block_weekend_median.mean_signed_error_minutes"
+ },
+ "j-p90-m3": {
+  "tex": "6.800",
+  "text": "6.800",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.p90_absolute_error_minutes"
+ },
+ "j-mse-m3": {
+  "tex": "$-0.376$",
+  "text": "-0.376",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.boosting_leaves31.mean_signed_error_minutes"
+ },
+ "j-p90-m3nm": {
+  "tex": "6.932",
+  "text": "6.932",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.p90_absolute_error_minutes"
+ },
+ "j-mse-m3nm": {
+  "tex": "$-1.088$",
+  "text": "-1.088",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_month.mean_signed_error_minutes"
+ },
+ "j-red-m3-b4": {
+  "tex": "14.1\\%",
+  "text": "14.1%",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.relative_mae_reduction"
+ },
+ "j-diff-m3-b4": {
+  "tex": "$-0.543$",
+  "text": "-0.543",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-m3-b4": {
+  "tex": "[$-0.574$, $-0.513$]",
+  "text": "[-0.574, -0.513]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-m3-b4": {
+  "tex": "[$-0.592$, $-0.498$]",
+  "text": "[-0.592, -0.498]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-p-m3-b4": {
+  "tex": "$p < 10^{-16}$",
+  "text": "p < 10^-16",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.paired_by_trip.p_value_two_sided"
+ },
+ "j-day-won": {
+  "tex": "30",
+  "text": "30",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.day_cluster_bootstrap.clusters_model_better"
+ },
+ "j-zone-ci-m3-b4": {
+  "tex": "[$-0.645$, $-0.465$]",
+  "text": "[-0.645, -0.465]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.pickup_zone_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-zone-won": {
+  "tex": "63",
+  "text": "63",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.pickup_zone_cluster_bootstrap.clusters_model_better"
+ },
+ "j-tb-red-lo": {
+  "tex": "13.4\\%",
+  "text": "13.4%",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: primary_comparison.trip_bootstrap.relative_reduction_ci95[0]"
+ },
+ "j-statement": {
+  "tex": "The proposal's targets were met on held-out June 2025 data, and the improvement over the strongest baseline selected on May in development (route + 3-hour block + weekend median) is statistically significant. Robust to day and zone clustering: R1 and R2 also hold.",
+  "text": "The proposal's targets were met on held-out June 2025 data, and the improvement over the strongest baseline selected on May in development (route + 3-hour block + weekend median) is statistically significant. Robust to day and zone clustering: R1 and R2 also hold.",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: result_statement.statement (chosen by the script, plan Section 7)"
+ },
+ "j-red-m3-b6": {
+  "tex": "7.7\\%",
+  "text": "7.7%",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.relative_mae_reduction"
+ },
+ "j-diff-m3-b6": {
+  "tex": "$-0.277$",
+  "text": "-0.277",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-m3-b6": {
+  "tex": "[$-0.304$, $-0.250$]",
+  "text": "[-0.304, -0.250]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-m3-b6": {
+  "tex": "[$-0.324$, $-0.232$]",
+  "text": "[-0.324, -0.232]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-diff-b6-b4": {
+  "tex": "$-0.267$",
+  "text": "-0.267",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-b6-b4": {
+  "tex": "[$-0.287$, $-0.246$]",
+  "text": "[-0.287, -0.246]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-b6-b4": {
+  "tex": "[$-0.305$, $-0.228$]",
+  "text": "[-0.305, -0.228]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_primary_comparator.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-diff-b6-b2": {
+  "tex": "$-0.333$",
+  "text": "-0.333",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-b6-b2": {
+  "tex": "[$-0.352$, $-0.314$]",
+  "text": "[-0.352, -0.314]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-b6-b2": {
+  "tex": "[$-0.392$, $-0.272$]",
+  "text": "[-0.392, -0.272]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.pooled_weekly_vs_route_median.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-diff-b5-b4": {
+  "tex": "$+0.001$",
+  "text": "+0.001",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-b5-b4": {
+  "tex": "[$-0.000$, $+0.002$]",
+  "text": "[-0.000, +0.002]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-b5-b4": {
+  "tex": "[$-0.000$, $+0.002$]",
+  "text": "[-0.000, +0.002]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.cyclical_vs_primary_comparator.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "dry-mae-b6": {
+  "tex": "4.000",
+  "text": "4.000",
+  "source": "Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.route_median_weekly_factor.mae_minutes (May, dry run)"
+ },
+ "dry-mae-b4": {
+  "tex": "4.303",
+  "text": "4.303",
+  "source": "Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.route_block_weekend_median.mae_minutes (May, dry run)"
+ },
+ "dry-red-m3-b6": {
+  "tex": "8.4\\%",
+  "text": "8.4%",
+  "source": "Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: exploratory.pooled_weekly_cycle_baseline.primary_model_vs_pooled_weekly.relative_mae_reduction"
+ },
+ "dry-mse-m3": {
+  "tex": "$-1.512$",
+  "text": "-1.512",
+  "source": "Final_Project/final_2026-11-21/plan/dry_run_2026-11-21_v3/DRY_RUN_Results.json: metrics.boosting_leaves31.mean_signed_error_minutes (May, dry run)"
+ },
+ "a-mae-m3": {
+  "tex": "3.357",
+  "text": "3.357",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.mae_model_minutes"
+ },
+ "a-mae-b4": {
+  "tex": "3.980",
+  "text": "3.980",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.mae_comparator_minutes"
+ },
+ "a-red-m3-b4": {
+  "tex": "15.6\\%",
+  "text": "15.6%",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.relative_mae_reduction"
+ },
+ "a-ci-m3-b4": {
+  "tex": "[$-0.653$, $-0.593$]",
+  "text": "[-0.653, -0.593]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.booster_vs_baseline.paired_by_trip.ci95_minutes"
+ },
+ "j-diff-m3-a": {
+  "tex": "$-0.033$",
+  "text": "-0.033",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-m3-a": {
+  "tex": "[$-0.047$, $-0.019$]",
+  "text": "[-0.047, -0.019]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-m3-a": {
+  "tex": "[$-0.058$, $-0.010$]",
+  "text": "[-0.058, -0.010]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.anchor_january_april_training.primary_booster_vs_anchor_booster.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "a-mae-m3nm": {
+  "tex": "3.386",
+  "text": "3.386",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.mae_comparator_minutes"
+ },
+ "j-diff-a-month": {
+  "tex": "$-0.029$",
+  "text": "-0.029",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-a-month": {
+  "tex": "[$-0.037$, $-0.020$]",
+  "text": "[-0.037, -0.020]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-a-month": {
+  "tex": "[$-0.044$, $-0.012$]",
+  "text": "[-0.044, -0.012]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_input_january_april_training.anchor_booster_vs_anchor_no_month.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-diff-month": {
+  "tex": "$+0.004$",
+  "text": "+0.004",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-month": {
+  "tex": "[$-0.009$, $+0.017$]",
+  "text": "[-0.009, +0.017]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-month": {
+  "tex": "[$-0.021$, $+0.028$]",
+  "text": "[-0.021, +0.028]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-p-month": {
+  "tex": "$p = 0.559$",
+  "text": "p = 0.559",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.paired_by_trip.p_value_two_sided"
+ },
+ "j-month-statement": {
+  "tex": "No significant difference between the primary model and the same model without month on the test month (paired t-test by trip).",
+  "text": "No significant difference between the primary model and the same model without month on the test month (paired t-test by trip).",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: secondary_month_comparison.reading.statement (chosen by the script, plan Section 6.3)"
+ },
+ "j-month-val": {
+  "tex": "6",
+  "text": "6",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_feature_diagnostic.test_month_value"
+ },
+ "j-month-latest": {
+  "tex": "5",
+  "text": "5",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.month_feature_diagnostic.latest_training_month_value"
+ },
+ "j-diff-m3-m2": {
+  "tex": "$-0.111$",
+  "text": "-0.111",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.paired_by_trip.mean_difference_minutes"
+ },
+ "j-ci-m3-m2": {
+  "tex": "[$-0.124$, $-0.099$]",
+  "text": "[-0.124, -0.099]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.paired_by_trip.ci95_minutes"
+ },
+ "j-day-ci-m3-m2": {
+  "tex": "[$-0.129$, $-0.093$]",
+  "text": "[-0.129, -0.093]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: comparisons_with_primary_model.boosting_leaves15.day_cluster_bootstrap.difference_ci95_minutes"
+ },
+ "j-n-pairs": {
+  "tex": "21",
+  "text": "21",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm (pairs)"
+ },
+ "j-n-sig": {
+  "tex": "20",
+  "text": "20",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm.significantly_better"
+ },
+ "j-diff-b3-b2": {
+  "tex": "$-0.004$",
+  "text": "-0.004",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median] (sign reversed: B3 minus B2)"
+ },
+ "j-ci-b3-b2": {
+  "tex": "[$-0.019$, $+0.010$]",
+  "text": "[-0.019, +0.010]",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median].ci95_minutes (reversed)"
+ },
+ "j-holm-b3-b2": {
+  "tex": "0.545",
+  "text": "0.545",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_paired_t_tests_holm[route_median, route_hour_median].holm_adjusted_p_value"
+ },
+ "j-days-b4-b2": {
+  "tex": "21",
+  "text": "21",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_table2_method_robustness[route_median, route_block_weekend_median].dates_b_lower"
+ },
+ "j-signp-b4-b2": {
+  "tex": "0.086",
+  "text": "0.086",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: pairwise_table2_method_robustness[route_median, route_block_weekend_median].sign_test_p_holm"
+ },
+ "j-hours-m3-lower": {
+  "tex": "24",
+  "text": "24",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: hours with boosting_leaves31 below route_block_weekend_median"
+ },
+ "j-sup-14-b4": {
+  "tex": "12.018",
+  "text": "12.018",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support 1-4, route_block_weekend_median"
+ },
+ "j-sup-14-m3": {
+  "tex": "4.789",
+  "text": "4.789",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support 1-4, boosting_leaves31"
+ },
+ "j-sup-0-b4": {
+  "tex": "16.532",
+  "text": "16.532",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support unseen, route_block_weekend_median"
+ },
+ "j-sup-0-m3": {
+  "tex": "8.370",
+  "text": "8.370",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Group_Metrics.csv: route_support unseen, boosting_leaves31"
+ },
+ "j-feat-no-destination-mae": {
+  "tex": "5.862",
+  "text": "5.862",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_destination.mae_minutes"
+ },
+ "j-feat-no-origin-mae": {
+  "tex": "5.747",
+  "text": "5.747",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.no_origin.mae_minutes"
+ },
+ "j-feat-zones-only-mae": {
+  "tex": "3.729",
+  "text": "3.729",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: metrics.zones_only.mae_minutes"
+ },
+ "j-cov-rbw": {
+  "tex": "10,411",
+  "text": "10,411",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: baseline_fallback_counts.route_block_weekend_median.route_block_weekend"
+ },
+ "j-b5-hw": {
+  "tex": "269",
+  "text": "269",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.fallback_counts.route_hour_of_week"
+ },
+ "j-b5-same": {
+  "tex": "24,731",
+  "text": "24,731",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: test_sample.rows minus exploratory.cyclical_baseline.fallback_counts.route_hour_of_week"
+ },
+ "j-b5-same-pct": {
+  "tex": "98.9\\%",
+  "text": "98.9%",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: share of the test trips outside the hour-of-week level"
+ },
+ "thr-b5": {
+  "tex": "10",
+  "text": "10",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.cyclical_baseline.definition"
+ },
+ "j-slots": {
+  "tex": "168",
+  "text": "168",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.slots"
+ },
+ "j-slot-min": {
+  "tex": "23",
+  "text": "23",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.training_trips_per_slot.min"
+ },
+ "j-factor-min": {
+  "tex": "0.608",
+  "text": "0.608",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.factor_min"
+ },
+ "j-factor-max": {
+  "tex": "1.241",
+  "text": "1.241",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.pooled_weekly_cycle_baseline.factor_estimation.factor_max"
+ },
+ "tp-routes": {
+  "tex": "3,510",
+  "text": "3,510",
+  "source": "Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_distinct_routes"
+ },
+ "tp-route-median": {
+  "tex": "15",
+  "text": "15",
+  "source": "Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_trips_per_route.median"
+ },
+ "tp-hours": {
+  "tex": "3,624",
+  "text": "3,624",
+  "source": "Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_calendar_hours"
+ },
+ "tp-cells": {
+  "tex": "83,884",
+  "text": "83,884",
+  "source": "Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_route_hour_of_week_cells"
+ },
+ "tp-cells-10": {
+  "tex": "157",
+  "text": "157",
+  "source": "Final_Project/final_2026-11-21/plan/Training_Set_Preview.json: primary_training_route_hour_of_week_cells_with_at_least_10_trips"
+ },
+ "j-lc-runs": {
+  "tex": "3",
+  "text": "3",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].runs"
+ },
+ "j-lc-q-n": {
+  "tex": "31,247",
+  "text": "31,247",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].training_rows"
+ },
+ "j-lc-q-m3": {
+  "tex": "3.543",
+  "text": "3.543",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].primary_model_mae_mean"
+ },
+ "j-lc-q-b4": {
+  "tex": "4.519",
+  "text": "4.519",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].comparator_mae_mean"
+ },
+ "j-lc-h-n": {
+  "tex": "62,494",
+  "text": "62,494",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].training_rows"
+ },
+ "j-lc-h-m3": {
+  "tex": "3.423",
+  "text": "3.423",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].primary_model_mae_mean"
+ },
+ "j-lc-h-b4": {
+  "tex": "4.164",
+  "text": "4.164",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].comparator_mae_mean"
+ },
+ "j-gap-q": {
+  "tex": "0.976",
+  "text": "0.976",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/4].mean_difference_minutes (sign reversed: M3's advantage)"
+ },
+ "j-gap-h": {
+  "tex": "0.741",
+  "text": "0.741",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/2].mean_difference_minutes (sign reversed: M3's advantage)"
+ },
+ "j-gap-f": {
+  "tex": "0.543",
+  "text": "0.543",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve.rows[1/1].mean_difference_minutes (sign reversed: M3's advantage)"
+ },
+ "j-lc-spread": {
+  "tex": "0.059",
+  "text": "0.059",
+  "source": "Final_Project/final_2026-11-21/plan/final_run/Results.json: exploratory.learning_curve, largest primary_model_mae_max - primary_model_mae_min (the 1/4 subsets)"
+ }
+}
